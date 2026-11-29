@@ -3,13 +3,16 @@ using Farm360.Domain.Livestock;
 
 namespace Farm360.Application.Health.Tasks;
 
-/// <summary>The weight a dose is worked out from: the animal's latest weight, else the farm's fallback (estimated).</summary>
+/// <summary>
+/// The weight a dose is worked out from: the animal's latest recorded weight (scale or tape). An animal
+/// that was never weighed has none (WeightKg 0), so a weight-based dose comes out as NoWeight and the
+/// user is asked to weigh the animal or set the dose by hand. A guessed weight is never used for a
+/// medicine dose: a 300 kg animal dosed for an assumed 150 kg would get half the dewormer it needs.
+/// </summary>
 public readonly record struct DoseWeight(decimal WeightKg, bool Estimated)
 {
-    public static DoseWeight For(decimal? latestWeightKg, decimal fallbackWeightKg) =>
-        latestWeightKg is > 0
-            ? new DoseWeight(latestWeightKg.Value, false)
-            : new DoseWeight(fallbackWeightKg > 0 ? fallbackWeightKg : 150m, true);
+    public static DoseWeight For(decimal? latestWeightKg) =>
+        latestWeightKg is > 0 ? new DoseWeight(latestWeightKg.Value, false) : new DoseWeight(0m, false);
 }
 
 /// <summary>Turns a protocol into dated health tasks for an animal.</summary>
@@ -28,7 +31,8 @@ public static class HealthTaskScheduling
         DateOnly startDate,
         DoseWeight weight,
         DateOnly? skipPastOneOffsBefore = null,
-        DateOnly? today = null)
+        DateOnly? today = null,
+        IReadOnlyDictionary<Guid, DosePlan>? medicinePlans = null)
     {
         ArgumentNullException.ThrowIfNull(protocol);
         var events = new List<VaccinationEvent>();
@@ -45,7 +49,9 @@ public static class HealthTaskScheduling
             var @event = VaccinationEvent.ScheduleFromStep(
                 tenantId, animalId, protocol.Id, step, date,
                 $"Scheduled from protocol '{protocol.Title}' - Step '{step.StepName}'");
-            @event.ApplyWeight(weight.WeightKg, weight.Estimated);
+            DosePlan? medicinePlan = null;
+            if (step.InventoryItemId is { } itemId) medicinePlans?.TryGetValue(itemId, out medicinePlan);
+            @event.ApplyWeight(weight.WeightKg, weight.Estimated, medicinePlan);
             events.Add(@event);
         }
 
@@ -61,7 +67,8 @@ public static class HealthTaskScheduling
         Animal? animal,
         IEnumerable<VaccinationEvent> animalEvents,
         DoseWeight weight,
-        DateOnly? notBefore = null)
+        DateOnly? notBefore = null,
+        DosePlan? medicinePlan = null)
     {
         ArgumentNullException.ThrowIfNull(closed);
         ArgumentNullException.ThrowIfNull(animalEvents);
@@ -74,7 +81,7 @@ public static class HealthTaskScheduling
             return null;
 
         var next = closed.CreateNextOccurrence(notBefore);
-        next?.ApplyWeight(weight.WeightKg, weight.Estimated);
+        next?.ApplyWeight(weight.WeightKg, weight.Estimated, medicinePlan);
         return next;
     }
 }

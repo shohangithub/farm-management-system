@@ -60,6 +60,9 @@ public sealed class MedicalTreatmentConfiguration : IEntityTypeConfiguration<Med
                 .IsRequired();
         });
 
+        builder.Ignore(mt => mt.IsWithholding);
+        builder.Ignore(mt => mt.LastDoseDate);
+
         // Foreign Key Constraints
         builder.HasOne<Animal>()
             .WithMany()

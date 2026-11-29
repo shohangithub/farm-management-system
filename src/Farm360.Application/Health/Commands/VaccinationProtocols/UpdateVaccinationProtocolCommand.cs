@@ -4,6 +4,7 @@ using Farm360.Domain.Health;
 using Farm360.Domain.Health.Enums;
 using Farm360.Domain.Health.Interfaces.Repositories;
 using Farm360.Domain.Livestock.Enums;
+using Farm360.Application.Health.Dosing;
 using FluentValidation;
 using MediatR;
 
@@ -36,7 +37,13 @@ public sealed record UpdateVaccinationProtocolStepDto(
     decimal? DoseMax = null,
     string? DoseUnit = null,
     Guid? DoseUnitId = null,
-    string? ActionLink = null
+    string? ActionLink = null,
+    // Fixed (default) | Linear | WeightBands | FromMedicine (the linked medicine's own plan). Null = inferred.
+    DoseMethod? DoseMethod = null,
+    IReadOnlyList<Farm360.Application.Health.Dosing.DoseBandDto>? DoseBands = null,
+    // Null = take the linked medicine's withdrawal days ("override for this step" when set).
+    int? MeatWithdrawalDays = null,
+    int? MilkWithdrawalDays = null
 );
 
 public sealed class UpdateVaccinationProtocolCommandValidator : AbstractValidator<UpdateVaccinationProtocolCommand>
@@ -66,6 +73,16 @@ public sealed class UpdateVaccinationProtocolCommandValidator : AbstractValidato
                 .WithMessage("The maximum dose cannot be less than the minimum dose.");
             step.RuleFor(s => s.DoseUnit).MaximumLength(30);
             step.RuleFor(s => s.ActionLink).MaximumLength(50);
+            step.RuleFor(s => s.DoseMethod).IsInEnum().When(s => s.DoseMethod.HasValue);
+            step.RuleFor(s => s.DoseBands).NotEmpty()
+                .When(s => s.Kind != HealthTaskKind.CareTask && s.DoseMethod == DoseMethod.WeightBands)
+                .WithMessage("Add at least one row to the dose table.");
+            step.RuleFor(s => s.DoseBands).ValidBands();
+            step.RuleFor(s => s.InventoryItemId).NotEmpty()
+                .When(s => s.Kind != HealthTaskKind.CareTask && s.DoseMethod == DoseMethod.FromMedicine)
+                .WithMessage("Link the medicine to use the dose from its leaflet.");
+            step.RuleFor(s => s.MeatWithdrawalDays).InclusiveBetween(0, 3650).When(s => s.MeatWithdrawalDays.HasValue);
+            step.RuleFor(s => s.MilkWithdrawalDays).InclusiveBetween(0, 3650).When(s => s.MilkWithdrawalDays.HasValue);
         });
     }
 }
@@ -106,9 +123,16 @@ internal sealed class UpdateVaccinationProtocolCommandHandler : IRequestHandler<
                 new ProtocolStepOptions(
                     step.Kind,
                     step.RepeatEveryDays,
-                    WeightDoseRule.From(step.DoseAmount, step.DosePerKg, step.DoseRounding, step.DoseMin, step.DoseMax, step.DoseUnit),
+                    step.DoseMethod is null or DoseMethod.Linear
+                        ? WeightDoseRule.From(step.DoseAmount, step.DosePerKg, step.DoseRounding, step.DoseMin, step.DoseMax, step.DoseUnit)
+                        : null,
                     step.DoseUnitId,
-                    step.ActionLink));
+                    step.ActionLink,
+                    step.DoseMethod,
+                    step.DoseMethod == DoseMethod.WeightBands ? Farm360.Application.Health.Dosing.DosePlanFields.Table(step.DoseBands) : null,
+                    step.DoseUnit,
+                    step.MeatWithdrawalDays,
+                    step.MilkWithdrawalDays));
         }
 
         _repository.UpdateProtocol(protocol);

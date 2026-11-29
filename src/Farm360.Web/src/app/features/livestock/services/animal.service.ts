@@ -22,6 +22,7 @@ import {
   RecordMatingRequest
 } from '../models/animal.models';
 import { FatteningPlan, FatteningPlanOverrides, SellOrKeepAdvice } from '../models/sell-or-keep.models';
+import { AnimalWithdrawalDto } from '../models/withdrawal.models';
 
 /**
  * Livestock API service.
@@ -94,6 +95,18 @@ export class AnimalService {
   /** Undo a sale or death recorded by mistake. */
   reverseExit(id: string, reason: string): Observable<ReverseAnimalExitResult> {
     return this.http.post<ReverseAnimalExitResult>(`${this.base}/${id}/reverse-exit`, { reason });
+  }
+
+  /** The animal's medicine withdrawal on `asOf` (default: the farm's today). */
+  getWithdrawal(animalId: string, asOf?: string | null): Observable<AnimalWithdrawalDto> {
+    let params = new HttpParams();
+    if (asOf) params = params.set('asOf', asOf);
+    return this.http.get<AnimalWithdrawalDto>(`/api/v1/health/animals/${animalId}/withdrawal`, { params });
+  }
+
+  /** Every on-farm animal whose meat or milk is not safe today. */
+  getFarmWithdrawals(farmId: string): Observable<AnimalWithdrawalDto[]> {
+    return this.http.get<AnimalWithdrawalDto[]>('/api/v1/health/withdrawals', { params: new HttpParams().set('farmId', farmId) });
   }
 
   recordDeath(id: string, request: RecordDeathRequest): Observable<void> {

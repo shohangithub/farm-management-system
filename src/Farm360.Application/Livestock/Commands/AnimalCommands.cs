@@ -480,7 +480,7 @@ public sealed class SellAnimalCommandHandler(
     MediatR.IPublisher publisher,
     Farm360.Application.Finance.Services.ITradeCreditService? credit = null,
     Farm360.Application.Feeding.Services.IAnimalExitService? exitService = null,
-    Farm360.Domain.Health.Interfaces.Repositories.IMedicalTreatmentRepository? treatments = null,
+    Farm360.Application.Health.Withdrawals.IWithdrawalStatusService? withdrawals = null,
     Farm360.Application.Finance.Services.IMoneyAccountService? money = null) : IRequestHandler<SellAnimalCommand>
 {
     public async Task Handle(SellAnimalCommand request, CancellationToken cancellationToken)
@@ -488,32 +488,13 @@ public sealed class SellAnimalCommandHandler(
         var animal = await repository.GetByIdAsync(request.AnimalId, cancellationToken)
             ?? throw new NotFoundException(nameof(Animal), request.AnimalId);
 
-        // Food safety: an animal still inside a medicine's meat withdrawal period must not be sold
-        // for meat. The seller can override (e.g. sold live to another farm) after being told.
-        if (!request.AllowDuringMeatWithdrawal && treatments is not null)
+        // Food safety: an animal still inside a medicine's meat withdrawal period (a treatment or a
+        // protocol / deworming dose) must not be sold for meat. The seller can go ahead after being
+        // told (e.g. sold live to another farm); the confirmation is enforced here, not only in the UI.
+        if (withdrawals is not null)
         {
-            DateOnly? clearOn = null;
-            string? medicine = null;
-            foreach (var t in await treatments.GetByAnimalIdAsync(animal.Id, cancellationToken))
-            {
-                if (t.WithdrawalPeriod.MeatDays <= 0 || t.StartDate > request.SaleDate)
-                    continue;
-                var position = Farm360.Application.Reporting.Definitions.Health.Withdrawal.Evaluate(
-                    t.StartDate, t.EndDate, t.Status, t.WithdrawalPeriod.MeatDays, t.WithdrawalPeriod.MilkDays, request.SaleDate);
-                if (!position.MeatWithheld)
-                    continue;
-                var clear = position.MeatClearDate ?? DateOnly.MaxValue;
-                if (clearOn is null || clear > clearOn)
-                {
-                    clearOn = clear;
-                    medicine = t.MedicationName;
-                }
-            }
-
-            if (clearOn is { } until)
-                throw new Farm360.Domain.Exceptions.DomainException(until == DateOnly.MaxValue
-                    ? $"{animal.Tag.TagId} is still on {medicine}, so its meat is not safe yet. Finish the treatment first, or confirm the sale anyway."
-                    : $"{animal.Tag.TagId} is in the meat withdrawal period of {medicine} until {until:dd MMM yyyy}. Sell on or after that day, or confirm the sale anyway.");
+            await withdrawals.EnsureMeatSafeOrConfirmedAsync(animal.Id, animal.Tag.TagId, request.SaleDate,
+                request.AllowDuringMeatWithdrawal, cancellationToken);
         }
 
         animal.Sell(request.SalePriceBdt, request.SaleDate, currentUser.UserId ?? Guid.Empty, request.BuyerName, request.SaleWeightKg);
@@ -620,7 +601,8 @@ public sealed record RecordAnimalDeathCommand(
     Guid AnimalId,
     DisposalReason Cause,
     DateOnly DeathDate,
-    string? Notes) : IRequest, Farm360.Application.Common.Behaviors.ITransactionalCommand;
+    string? Notes,
+    bool AllowDuringMeatWithdrawal = false) : IRequest, Farm360.Application.Common.Behaviors.ITransactionalCommand;
 
 public sealed class RecordAnimalDeathCommandValidator : AbstractValidator<RecordAnimalDeathCommand>
 {
@@ -661,7 +643,8 @@ public sealed class RecordAnimalDeathCommandHandler(ISender sender) : IRequestHa
             DiseaseName: cause == Farm360.Domain.Health.Enums.CauseOfDeath.Disease ? "Not specified" : null,
             PostMortemNotes: request.Notes,
             EstimatedEconomicLossBdt: null,
-            DiseaseIncidentId: null), cancellationToken);
+            DiseaseIncidentId: null,
+            AllowDuringMeatWithdrawal: request.AllowDuringMeatWithdrawal), cancellationToken);
     }
 }
 

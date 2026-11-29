@@ -2740,10 +2740,16 @@ namespace Farm360.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<DateOnly?>("MeatSafeFrom")
+                        .HasColumnType("date");
+
                     b.Property<string>("MedicationName")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateOnly?>("MilkSafeFrom")
+                        .HasColumnType("date");
 
                     b.Property<DateTime?>("ModifiedAtUtc")
                         .HasColumnType("datetime2");
@@ -2899,9 +2905,20 @@ namespace Farm360.Persistence.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
 
+                    b.Property<string>("DoseBands")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
                     b.Property<decimal?>("DoseMax")
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("DoseMethod")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Fixed");
 
                     b.Property<decimal?>("DoseMin")
                         .HasPrecision(18, 4)
@@ -2948,6 +2965,18 @@ namespace Farm360.Persistence.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)")
                         .HasDefaultValue("Medicine");
+
+                    b.Property<DateOnly?>("MeatSafeFrom")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("MeatWithdrawalDays")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("MilkSafeFrom")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("MilkWithdrawalDays")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("ModifiedAtUtc")
                         .HasColumnType("datetime2");
@@ -3004,10 +3033,11 @@ namespace Farm360.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AnimalId");
-
                     b.HasIndex("PreviousEventId")
                         .HasDatabaseName("IX_VaccinationEvents_PreviousEventId");
+
+                    b.HasIndex("AnimalId", "MeatSafeFrom")
+                        .HasDatabaseName("IX_VaccinationEvents_Animal_MeatSafeFrom");
 
                     b.HasIndex("TenantId", "Status", "ScheduledDate")
                         .HasDatabaseName("IX_VaccinationEvents_Tenant_Status_Date");
@@ -3804,6 +3834,45 @@ namespace Farm360.Persistence.Migrations
                     b.Property<Guid?>("DeletedBy")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<decimal?>("DoseAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("DoseBands")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<decimal?>("DoseFixedAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal?>("DoseMax")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("DoseMethod")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal?>("DoseMin")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal?>("DosePerKg")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("DoseRounding")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)")
+                        .HasDefaultValue("None");
+
+                    b.Property<string>("DoseUnitLabel")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
                     b.Property<Guid>("FarmId")
                         .HasColumnType("uniqueidentifier");
 
@@ -3812,6 +3881,12 @@ namespace Farm360.Persistence.Migrations
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<int?>("MeatWithdrawalDays")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MilkWithdrawalDays")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("ModifiedAtUtc")
                         .HasColumnType("datetime2");
@@ -6236,9 +6311,20 @@ namespace Farm360.Persistence.Migrations
                                 .HasPrecision(18, 4)
                                 .HasColumnType("decimal(18,4)");
 
+                            b1.Property<string>("DoseBands")
+                                .HasMaxLength(1000)
+                                .HasColumnType("nvarchar(1000)");
+
                             b1.Property<decimal?>("DoseMax")
                                 .HasPrecision(18, 4)
                                 .HasColumnType("decimal(18,4)");
+
+                            b1.Property<string>("DoseMethod")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(20)
+                                .HasColumnType("nvarchar(20)")
+                                .HasDefaultValue("Fixed");
 
                             b1.Property<decimal?>("DoseMin")
                                 .HasPrecision(18, 4)
@@ -6271,6 +6357,12 @@ namespace Farm360.Persistence.Migrations
                                 .HasMaxLength(20)
                                 .HasColumnType("nvarchar(20)")
                                 .HasDefaultValue("Medicine");
+
+                            b1.Property<int?>("MeatWithdrawalDays")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("MilkWithdrawalDays")
+                                .HasColumnType("int");
 
                             b1.Property<Guid>("ProtocolId")
                                 .HasColumnType("uniqueidentifier");

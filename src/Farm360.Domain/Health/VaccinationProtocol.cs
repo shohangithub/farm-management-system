@@ -42,14 +42,42 @@ public sealed class VaccinationProtocolStep : BaseEntity
         InventoryItemId = inventoryItemId;
         DosageQuantity = dosageQuantity;
         DoseUnitId = inventoryItemId is null ? null : options.DoseUnitId;
-        if (options.DoseRule is { } rule)
+
+        Farm360.Domain.Health.WithdrawalDays.Validate(options.MeatWithdrawalDays, options.MilkWithdrawalDays);
+        MeatWithdrawalDays = options.MeatWithdrawalDays;
+        MilkWithdrawalDays = options.MilkWithdrawalDays;
+
+        // Existing steps: a linear rule means "by weight", anything else a fixed amount.
+        DoseMethod = options.Method ?? (options.DoseRule is not null ? DoseMethod.Linear : DoseMethod.Fixed);
+        switch (DoseMethod)
         {
-            DoseAmount = rule.Amount;
-            DosePerKg = rule.PerKg;
-            DoseRounding = rule.Rounding;
-            DoseMin = rule.Min;
-            DoseMax = rule.Max;
-            DoseUnit = rule.Unit;
+            case DoseMethod.Linear:
+                var rule = options.DoseRule
+                    ?? throw new Farm360.Domain.Exceptions.DomainException("Give the dose per body weight (e.g. 1 per 150 kg).");
+                DoseAmount = rule.Amount;
+                DosePerKg = rule.PerKg;
+                DoseRounding = rule.Rounding;
+                DoseMin = rule.Min;
+                DoseMax = rule.Max;
+                DoseUnit = rule.Unit;
+                break;
+            case DoseMethod.WeightBands:
+                DoseBands = (options.DoseBands
+                    ?? throw new Farm360.Domain.Exceptions.DomainException("Add at least one row to the dose table.")).Serialize();
+                DoseUnit = string.IsNullOrWhiteSpace(options.DoseUnit) ? null : options.DoseUnit.Trim();
+                break;
+            case DoseMethod.Fixed:
+                // A label only for a medicine not linked to stock; a linked one is counted in its stock unit.
+                DoseUnit = inventoryItemId is null && !string.IsNullOrWhiteSpace(options.DoseUnit) ? options.DoseUnit.Trim() : null;
+                break;
+            case DoseMethod.FromMedicine:
+                if (inventoryItemId is null)
+                    throw new Farm360.Domain.Exceptions.DomainException(
+                        $"Step '{stepName}' takes its dose from the medicine: link the stock item, or set the dose here.");
+                // The medicine's plan is counted in its own stock unit.
+                DoseUnitId = null;
+                DosageQuantity = null;
+                break;
         }
     }
 
@@ -82,7 +110,30 @@ public sealed class VaccinationProtocolStep : BaseEntity
     /// <summary>An in-app shortcut for the task, e.g. "sell-or-keep" opens the animal's Sell or Keep card.</summary>
     public string? ActionLink { get; private set; }
 
+    /// <summary>Fixed amount, by weight (linear or a band table), or the linked medicine's own plan.</summary>
+    public DoseMethod DoseMethod { get; private set; } = DoseMethod.Fixed;
+
+    /// <summary>The step's own weight-band table (<see cref="DoseBandTable.Serialize"/>).</summary>
+    public string? DoseBands { get; private set; }
+
+    /// <summary>Withdrawal days set on this step; null = the linked medicine's.</summary>
+    public int? MeatWithdrawalDays { get; private set; }
+    public int? MilkWithdrawalDays { get; private set; }
+
     public WeightDoseRule? DoseRule => WeightDoseRule.From(DoseAmount, DosePerKg, DoseRounding, DoseMin, DoseMax, DoseUnit);
+
+    /// <summary>The step's own dose plan; null when it takes the dose from the medicine.</summary>
+    public DosePlan? OwnDosePlan => DoseMethod == DoseMethod.FromMedicine
+        ? null
+        : DosePlan.From(DoseMethod, DosageQuantity, DoseRule, DoseBands, DoseUnit) ?? DosePlan.Fixed(DosageQuantity, DoseUnit);
+
+    /// <summary>The plan this step doses by: its own, or the linked medicine's (<paramref name="medicinePlan"/>).</summary>
+    public DosePlan EffectiveDosePlan(DosePlan? medicinePlan) =>
+        OwnDosePlan ?? medicinePlan ?? DosePlan.Fixed(null);
+
+    /// <summary>The withdrawal this step gives: its own days, else the medicine's.</summary>
+    public WithdrawalDays EffectiveWithdrawal(int? medicineMeatDays, int? medicineMilkDays) =>
+        WithdrawalDays.Resolve(MeatWithdrawalDays, MilkWithdrawalDays, medicineMeatDays, medicineMilkDays);
 }
 
 /// <summary>Optional settings of a protocol step beyond name, day and medicine.</summary>
@@ -91,7 +142,15 @@ public sealed record ProtocolStepOptions(
     int? RepeatEveryDays = null,
     WeightDoseRule? DoseRule = null,
     Guid? DoseUnitId = null,
-    string? ActionLink = null)
+    string? ActionLink = null,
+    // Null = inferred (a linear rule → Linear, otherwise Fixed), so older callers keep working.
+    DoseMethod? Method = null,
+    DoseBandTable? DoseBands = null,
+    // The label of a band-table dose ("bolus"); a linear rule carries its own.
+    string? DoseUnit = null,
+    // Null = take the linked medicine's withdrawal days.
+    int? MeatWithdrawalDays = null,
+    int? MilkWithdrawalDays = null)
 {
     public static readonly ProtocolStepOptions Default = new();
 }

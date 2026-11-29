@@ -1,3 +1,4 @@
+import { DoseBand, DoseMethod, DoseStatus } from '../utils/dose-plan';
 export enum VaccinationStatus {
   Scheduled = 'Scheduled',
   Administered = 'Administered',
@@ -135,6 +136,12 @@ export interface VaccinationProtocolStepDto {
   doseUnitId?: string | null;
   /** 'sell-or-keep' opens the animal's Sell or Keep card. */
   actionLink?: string | null;
+  /** Fixed amount | linear by weight | a weight table | the linked medicine's own leaflet plan. */
+  doseMethod?: DoseMethod;
+  doseBands?: DoseBand[] | null;
+  /** Withdrawal set on this step; null = the linked medicine's. */
+  meatWithdrawalDays?: number | null;
+  milkWithdrawalDays?: number | null;
 }
 
 export interface VaccinationProtocolDto {
@@ -188,6 +195,14 @@ export interface HealthTaskDto {
   repeatEveryDays?: number | null;
   actionLink?: string | null;
   protocolId?: string | null;
+  /** NoWeight / OutOfRange: weigh the animal or set the dose by hand. */
+  doseStatus?: DoseStatus;
+  doseMethod?: DoseMethod;
+  doseTableMinKg?: number | null;
+  doseTableMaxKg?: number | null;
+  /** The withdrawal giving this dose starts (days; 0 = none). */
+  meatWithdrawalDays?: number;
+  milkWithdrawalDays?: number;
 }
 
 export interface HealthTasksDto {
@@ -214,6 +229,17 @@ export interface VaccinationEventDto {
   doseWeightKg?: number | null;
   doseWeightEstimated?: boolean;
   repeatEveryDays?: number | null;
+  skippedDate?: string | null;
+  skipReason?: string | null;
+  doseStatus?: DoseStatus;
+  doseTableMinKg?: number | null;
+  doseTableMaxKg?: number | null;
+  inventoryItemId?: string | null;
+  /** Once given: the first day the meat / milk is safe again. */
+  meatSafeFrom?: string | null;
+  milkSafeFrom?: string | null;
+  meatWithdrawalDays?: number;
+  milkWithdrawalDays?: number;
 }
 
 export interface MedicalTreatmentDto {
@@ -315,6 +341,15 @@ export interface DewormingCalendarDto {
   vaccineName: string;
   scheduledDate: string;
   status: string;
+  dose?: number | null;
+  doseUnit?: string | null;
+  weightBased?: boolean;
+  doseWeightKg?: number | null;
+  doseWeightEstimated?: boolean;
+  doseStatus?: DoseStatus;
+  administeredDate?: string | null;
+  meatSafeFrom?: string | null;
+  milkSafeFrom?: string | null;
 }
 
 export interface MilkWithdrawalDto {
@@ -325,6 +360,12 @@ export interface MilkWithdrawalDto {
   treatmentStartDate: string;
   milkWithdrawalDays: number;
   safeToMilkDate: string;
+  /** The server's name for the days. */
+  withdrawalDays?: number;
+  /** 'treatment' (logged by hand) or 'task' (a protocol / deworming dose given). */
+  source?: 'treatment' | 'task';
+  /** A treatment course still running: withheld until it ends. */
+  ongoing?: boolean;
 }
 
 export type DiseaseIncident = DiseaseIncidentDto;

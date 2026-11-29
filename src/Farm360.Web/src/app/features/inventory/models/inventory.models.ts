@@ -1,3 +1,4 @@
+import { MedicineInfo } from '../../health/utils/dose-plan';
 import type { CreditTerms } from '../../finance/models/finance.model';
 export enum InventoryCategory {
   Feed = 'Feed',
@@ -130,7 +131,8 @@ export interface SupplierParams {
   sortDesc?: boolean;
 }
 
-export interface InventoryItem {
+/** A stock item; a medicine / vaccine may carry its leaflet's dose plan and withdrawal (MedicineInfo). */
+export interface InventoryItem extends MedicineInfo {
   id: string;
   farmId: string;
   name: string;
@@ -203,7 +205,7 @@ export interface CurrentStockSummary {
   outOfStockCount: number;
 }
 
-export interface CreateInventoryItemRequest {
+export interface CreateInventoryItemRequest extends MedicineInfo {
   farmId: string;
   name: string;
   category: InventoryCategory;

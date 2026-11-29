@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -12,6 +12,10 @@ import { WorkingContextService } from '../../../../../core/services/working-cont
 import { parseApiError } from '../../../../../core/utils/error-parser';
 import { toLocalIsoDate } from '../../../../../shared/utils/local-date';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, debounceTime, of, startWith, switchMap } from 'rxjs';
+import { AnimalService } from '../../../../livestock/services/animal.service';
+import { AnimalWithdrawalDto, meatWithheldOn } from '../../../../livestock/models/withdrawal.models';
+import { MeatWithdrawalWarningComponent } from '../../../../livestock/components/meat-withdrawal-warning/meat-withdrawal-warning.component';
 import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../../core/i18n/i18n.service';
 
@@ -27,7 +31,8 @@ import { I18nService } from '../../../../../core/i18n/i18n.service';
     MatIconModule,
     MatSnackBarModule,
     AnimalPickerComponent,
-    TranslatePipe
+    TranslatePipe,
+    MeatWithdrawalWarningComponent
   ],
   template: `
     <div class="bg-white dark:bg-surface-dark rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
@@ -79,6 +84,12 @@ import { I18nService } from '../../../../../core/i18n/i18n.service';
             </div>
           </div>
 
+          <!-- Slaughtered for meat while a medicine's meat withdrawal still runs -->
+          @if (withdrawalApplies()) {
+            <app-meat-withdrawal-warning [withdrawal]="withdrawal()" action="slaughter"
+              [confirmed]="confirmWithdrawal()" (confirmedChange)="confirmWithdrawal.set($event)"></app-meat-withdrawal-warning>
+          }
+
           <div *ngIf="form.get('causeOfDeath')?.value === CauseOfDeath.Disease" class="space-y-1.5">
             <label class="block text-xs font-bold uppercase tracking-wider text-gray-500">{{ 'Disease Name' | t }} <span class="text-red-500">*</span></label>
             <input type="text" formControlName="diseaseName" [placeholder]="'e.g. Foot and Mouth Disease' | t"
@@ -106,7 +117,7 @@ import { I18nService } from '../../../../../core/i18n/i18n.service';
             class="px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-50 transition-colors shadow-sm">
             {{ 'Cancel' | t }}
           </button>
-          <button type="submit" [disabled]="form.invalid || isSubmitting()"
+          <button type="submit" [disabled]="form.invalid || isSubmitting() || (withdrawalApplies() && !confirmWithdrawal())"
                   class="px-4 py-2 text-sm font-semibold text-white bg-primary-600 rounded-xl hover:bg-primary-700 transition-colors shadow-sm shadow-primary-500/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
             <mat-icon *ngIf="isSubmitting()" class="animate-spin !w-[18px] !h-[18px] !text-[18px]">autorenew</mat-icon>
             <span>{{ (isSubmitting() ? 'Recording...' : 'Record Death') | t }}</span>
@@ -137,6 +148,7 @@ export class RecordMortalityDialog {
   private contextService = inject(WorkingContextService);
   private dialogRef = inject(MatDialogRef<RecordMortalityDialog>);
   private readonly i18n = inject(I18nService);
+  private readonly animals = inject(AnimalService);
   /** Opened from an animal's page: that animal is preselected. */
   private data = inject<{ animalId?: string } | null>(MAT_DIALOG_DATA, { optional: true });
 
@@ -144,6 +156,13 @@ export class RecordMortalityDialog {
   readonly CauseOfDeath = CauseOfDeath;
   isSubmitting = signal(false);
   error = signal('');
+  /** The animal's withdrawal on the chosen date, read only when the cause is Slaughter. */
+  readonly withdrawal = signal<AnimalWithdrawalDto | null>(null);
+  private readonly checkedDate = signal<string>('');
+  private readonly slaughter = signal(false);
+  readonly withdrawalApplies = computed(() => this.slaughter() && meatWithheldOn(this.withdrawal(), this.checkedDate()));
+  readonly confirmWithdrawal = signal(false);
+
   causes = [
     { value: CauseOfDeath.Disease, label: 'Disease' },
     { value: CauseOfDeath.Accident, label: 'Accident' },
@@ -173,6 +192,21 @@ export class RecordMortalityDialog {
       }
       diseaseName.updateValueAndValidity();
     });
+
+    // Slaughter: warn while the animal's meat is not safe yet on that day.
+    this.form.valueChanges.pipe(
+      startWith(this.form.value),
+      debounceTime(200),
+      switchMap(v => {
+        const slaughter = v.causeOfDeath === CauseOfDeath.Slaughter && !!v.animalId;
+        this.slaughter.set(slaughter);
+        this.checkedDate.set(v.deathDate || '');
+        return slaughter
+          ? this.animals.getWithdrawal(v.animalId, v.deathDate || null).pipe(catchError(() => of(null)))
+          : of(null);
+      }),
+      takeUntilDestroyed(),
+    ).subscribe(w => this.withdrawal.set(w));
   }
 
   onSubmit() {
@@ -204,7 +238,8 @@ export class RecordMortalityDialog {
       diseaseName: val.causeOfDeath === CauseOfDeath.Disease ? (val.diseaseName ?? '').trim() : null,
       postMortemNotes: val.postMortemNotes,
       estimatedEconomicLossBdt: val.estimatedEconomicLossBdt,
-      recordedByUserId: '00000000-0000-0000-0000-000000000000'
+      recordedByUserId: '00000000-0000-0000-0000-000000000000',
+      allowDuringMeatWithdrawal: this.confirmWithdrawal()
     };
 
     this.healthService.recordMortality(request).subscribe({
@@ -213,6 +248,10 @@ export class RecordMortalityDialog {
         this.dialogRef.close(true);
       },
       error: (err) => {
+        if (err?.error?.code === 'meat-withdrawal') {
+          this.confirmWithdrawal.set(false);
+          this.animals.getWithdrawal(val.animalId, val.deathDate || null).subscribe({ next: w => this.withdrawal.set(w), error: () => {} });
+        }
         const parsedMsg = parseApiError(err, 'Failed to record mortality.');
         this.error.set(parsedMsg);
         this.isSubmitting.set(false);

@@ -262,6 +262,8 @@ export interface RecordDeathRequest {
   cause: DisposalReason;
   deathDate: string;
   notes?: string;
+  /** Slaughter while a medicine's meat withdrawal still runs: the user confirmed it. */
+  allowDuringMeatWithdrawal?: boolean;
 }
 
 export interface TransferAnimalRequest {

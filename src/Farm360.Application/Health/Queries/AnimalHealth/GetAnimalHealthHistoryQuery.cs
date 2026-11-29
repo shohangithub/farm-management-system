@@ -25,7 +25,8 @@ public sealed class GetAnimalHealthHistoryQueryValidator : AbstractValidator<Get
 internal sealed class GetAnimalHealthHistoryQueryHandler(
     IVaccinationRepository vaccinationRepository,
     IMedicalTreatmentRepository medicalTreatmentRepository,
-    IAnimalTagNames? tags = null) : IRequestHandler<GetAnimalHealthHistoryQuery, AnimalHealthHistoryDto>
+    IAnimalTagNames? tags = null,
+    Farm360.Application.Health.Tasks.IHealthDoseLookup? doses = null) : IRequestHandler<GetAnimalHealthHistoryQuery, AnimalHealthHistoryDto>
 {
     public async Task<AnimalHealthHistoryDto> Handle(GetAnimalHealthHistoryQuery request, CancellationToken cancellationToken)
     {
@@ -33,8 +34,12 @@ internal sealed class GetAnimalHealthHistoryQueryHandler(
         var treatments = await medicalTreatmentRepository.GetByAnimalIdAsync(request.AnimalId, cancellationToken);
         var tag = (await tags.TagsForAsync([request.AnimalId], cancellationToken)).GetValueOrDefault(request.AnimalId);
 
+        var doseInfo = doses is null
+            ? new Dictionary<Guid, Farm360.Application.Health.Tasks.TaskDoseInfo>()
+            : await doses.ForEventsAsync(vaccinations.ToList(), cancellationToken);
+
         return new AnimalHealthHistoryDto(
-            vaccinations.Select(v => v.ToDto(tag)).ToList(),
+            vaccinations.Select(v => v.ToDto(tag, doseInfo.GetValueOrDefault(v.Id))).ToList(),
             treatments.Select(t => t.ToDto(tag)).ToList()
         );
     }

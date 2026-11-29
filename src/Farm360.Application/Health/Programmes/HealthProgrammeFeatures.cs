@@ -78,7 +78,6 @@ public sealed record PurchasedAnimalRegisteredNotification(
 public sealed class AutoStartHealthProgrammesHandler(
     IVaccinationRepository repository,
     IAnimalRepository animals,
-    IFarmBusinessRulesProvider rules,
     IUnitOfWork unitOfWork,
     ILogger<AutoStartHealthProgrammesHandler> logger,
     IFarmClock? clock = null) : INotificationHandler<PurchasedAnimalRegisteredNotification>
@@ -96,7 +95,7 @@ public sealed class AutoStartHealthProgrammesHandler(
         if (animal is null || animal.HasLeftFarm)
             return;
 
-        var weight = DoseWeight.For(animal.LatestWeightKg, rules.For(notification.TenantId, notification.FarmId).FallbackAnimalWeightKg);
+        var weight = DoseWeight.For(animal.LatestWeightKg);
         // Registered some days after purchase: the last week stays (to record what was done); older
         // one-off steps are not created as a flood of overdue work.
         var today = _clock.TodayForFarm(notification.TenantId, notification.FarmId);

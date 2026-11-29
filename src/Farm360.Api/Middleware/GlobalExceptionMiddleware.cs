@@ -130,6 +130,22 @@ public sealed class GlobalExceptionMiddleware(
                     Extensions = new Dictionary<string, object?> { ["correlationId"] = correlationId },
                 }),
 
+            // Allowed after the user confirms a warning → 422 with the warning's code.
+            ConfirmationRequiredException confirmEx => (
+                HttpStatusCode.UnprocessableEntity,
+                new ProblemDetails
+                {
+                    Type = "https://farm360.ai/errors/confirmation-required",
+                    Title = "Please confirm",
+                    Status = (int)HttpStatusCode.UnprocessableEntity,
+                    Detail = confirmEx.Message,
+                    Extensions = new Dictionary<string, object?>
+                    {
+                        ["code"] = confirmEx.Code,
+                        ["correlationId"] = correlationId,
+                    },
+                }),
+
             // Domain rule violation → 422
             DomainException domainEx => (
                 HttpStatusCode.UnprocessableEntity,

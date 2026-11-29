@@ -202,7 +202,7 @@ public static class HealthEndpoints
             [FromServices] ISender sender,
             CancellationToken ct) =>
         {
-            var command = new RecordVaccinationAdministrationCommand(id, request.AdministeredDate, request.Notes);
+            var command = new RecordVaccinationAdministrationCommand(id, request.AdministeredDate, request.Notes, request.Dose, request.AllowWithoutStock);
             await sender.Send(command, ct);
             return Results.NoContent();
         })
@@ -467,6 +467,29 @@ public static class HealthEndpoints
         .RequireAuthorization($"Permission:{PermissionConstants.HealthModule.View}")
         .WithSummary("Get active milk/meat withdrawal records for a farm");
 
+        group.MapGet("/withdrawals", async (
+            [FromQuery] Guid farmId,
+            [FromServices] ISender sender,
+            CancellationToken ct) =>
+        {
+            var result = await sender.Send(new Farm360.Application.Health.Withdrawals.GetFarmWithdrawalsQuery(farmId), ct);
+            return Results.Ok(result);
+        })
+        .RequireAuthorization($"Permission:{PermissionConstants.HealthModule.View}|animals.view")
+        .WithSummary("Animals on the farm whose meat or milk is not safe today (medicine withdrawal)");
+
+        group.MapGet("/animals/{animalId:guid}/withdrawal", async (
+            [FromRoute] Guid animalId,
+            [FromQuery] DateOnly? asOf,
+            [FromServices] ISender sender,
+            CancellationToken ct) =>
+        {
+            var result = await sender.Send(new Farm360.Application.Health.Withdrawals.GetAnimalWithdrawalQuery(animalId, asOf), ct);
+            return Results.Ok(result);
+        })
+        .RequireAuthorization($"Permission:{PermissionConstants.HealthModule.View}|animals.view")
+        .WithSummary("An animal's medicine withdrawal: safe for meat / milk from");
+
         // ── Animal Specific ──────────────────────────────────────────────────────
 
         group.MapGet("/animals/{animalId:guid}/summary", async (
@@ -484,7 +507,7 @@ public static class HealthEndpoints
     }
 }
 
-public record AdministerVaccinationRequest(DateOnly AdministeredDate, string? Notes);
+public record AdministerVaccinationRequest(DateOnly AdministeredDate, string? Notes, decimal? Dose = null, bool AllowWithoutStock = false);
 public record AddMarketCattleProgrammeRequest(int? RepeatEveryDays, bool? AutoStartForPurchased);
 public record SkipHealthTaskRequest(DateOnly Date, string Reason);
 public record RescheduleHealthTaskRequest(DateOnly NewDate);

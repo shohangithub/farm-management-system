@@ -46,12 +46,22 @@ public sealed class VaccinationEventConfiguration : IEntityTypeConfiguration<Vac
         builder.Property(ve => ve.ActionLink).HasMaxLength(50);
         builder.Property(ve => ve.DoseWeightKg).HasPrecision(10, 2);
         builder.Property(ve => ve.SkipReason).HasMaxLength(500);
+        builder.Property(ve => ve.DoseMethod)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .HasDefaultValue(Farm360.Domain.Health.Enums.DoseMethod.Fixed);
+        builder.Property(ve => ve.DoseBands).HasMaxLength(Farm360.Domain.Health.DoseBandTable.MaxStoredLength);
 
         builder.Ignore(ve => ve.DoseRule);
         builder.Ignore(ve => ve.IsRecurring);
         builder.Ignore(ve => ve.IsPending);
         builder.Ignore(ve => ve.IsCareTask);
         builder.Ignore(ve => ve.ClosedOn);
+        builder.Ignore(ve => ve.OwnDosePlan);
+
+        // Withdrawal look-ups: an animal's given doses whose meat/milk is not safe yet.
+        builder.HasIndex(ve => new { ve.AnimalId, ve.MeatSafeFrom })
+            .HasDatabaseName("IX_VaccinationEvents_Animal_MeatSafeFrom");
 
         // Today's tasks / reminders: pending work by date; the next dose of a chain by its parent.
         builder.HasIndex(ve => new { ve.TenantId, ve.Status, ve.ScheduledDate })

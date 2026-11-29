@@ -24,6 +24,19 @@ public sealed record InventoryItemDto(
 
     /// <summary>The unit it is usually bought or issued in (e.g. "Bag (50 kg)").</summary>
     public Guid? DefaultUnitId { get; init; }
+
+    // ── Medicine information from the leaflet (medicine / vaccine) ──
+    public int? MeatWithdrawalDays { get; init; }
+    public int? MilkWithdrawalDays { get; init; }
+    public Farm360.Domain.Health.Enums.DoseMethod? DoseMethod { get; init; }
+    public decimal? DoseFixedAmount { get; init; }
+    public decimal? DoseAmount { get; init; }
+    public decimal? DosePerKg { get; init; }
+    public Farm360.Domain.Health.Enums.DoseRounding DoseRounding { get; init; }
+    public decimal? DoseMin { get; init; }
+    public decimal? DoseMax { get; init; }
+    public IReadOnlyList<Farm360.Application.Health.Dosing.DoseBandDto>? DoseBands { get; init; }
+    public string? DoseUnitLabel { get; init; }
 }
 
 public sealed record SupplierDto(

@@ -58,6 +58,22 @@ public sealed class InventoryItemConfiguration : IEntityTypeConfiguration<Invent
         builder.Property(x => x.StorageLocation)
             .HasMaxLength(150);
 
+        // Medicine information from the leaflet (dose plan and withdrawal); all optional.
+        builder.Property(x => x.DoseMethod).HasConversion<string>().HasMaxLength(20);
+        builder.Property(x => x.DoseFixedAmount).HasPrecision(18, 4);
+        builder.Property(x => x.DoseAmount).HasPrecision(18, 4);
+        builder.Property(x => x.DosePerKg).HasPrecision(18, 4);
+        builder.Property(x => x.DoseMin).HasPrecision(18, 4);
+        builder.Property(x => x.DoseMax).HasPrecision(18, 4);
+        builder.Property(x => x.DoseRounding)
+            .HasConversion<string>()
+            .HasMaxLength(10)
+            .HasDefaultValue(Farm360.Domain.Health.Enums.DoseRounding.None);
+        builder.Property(x => x.DoseBands).HasMaxLength(Farm360.Domain.Health.DoseBandTable.MaxStoredLength);
+        builder.Property(x => x.DoseUnitLabel).HasMaxLength(30);
+        builder.Ignore(x => x.MedicineDosePlan);
+        builder.Ignore(x => x.IsMedicine);
+
         builder.HasIndex(x => new { x.TenantId, x.FarmId, x.Sku })
             .IsUnique();
     }

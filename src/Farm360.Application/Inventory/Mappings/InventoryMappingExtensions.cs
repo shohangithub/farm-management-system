@@ -31,6 +31,17 @@ public static class InventoryMappingExtensions
         {
             BaseUnitId = item.BaseUnitId,
             DefaultUnitId = item.DefaultUnitId,
+            MeatWithdrawalDays = item.MeatWithdrawalDays,
+            MilkWithdrawalDays = item.MilkWithdrawalDays,
+            DoseMethod = item.DoseMethod,
+            DoseFixedAmount = item.DoseFixedAmount,
+            DoseAmount = item.DoseAmount,
+            DosePerKg = item.DosePerKg,
+            DoseRounding = item.DoseRounding,
+            DoseMin = item.DoseMin,
+            DoseMax = item.DoseMax,
+            DoseBands = Farm360.Application.Health.Dosing.DosePlanFields.ToDtos(item.DoseBands),
+            DoseUnitLabel = item.DoseUnitLabel,
         };
     }
 

@@ -18,7 +18,8 @@ import { FinanceService } from '../../../finance/services/finance.service';
 import { ShedList } from '../../../farms/models/shed.model';
 import { PenList } from '../../../farms/models/pen.model';
 import { AnimalCostLedger } from '../../../finance/models/finance.model';
-import { AnimalHealthHistoryDto, VaccinationStatus, TreatmentStatus } from '../../../health/models/health.models';
+import { AnimalHealthHistoryDto, VaccinationStatus, TreatmentStatus, VaccinationEventDto } from '../../../health/models/health.models';
+import { WithdrawalBadgeComponent } from '../../components/withdrawal-badge/withdrawal-badge.component';
 import {
   AnimalDto, AnimalStatus, AnimalSex, AnimalSpecies, TagType,
   SPECIES_LABELS, STATUS_LABELS, SEX_LABELS, DisposalReason, isOnFarm,
@@ -86,7 +87,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
     PageHeaderComponent, LoadingComponent, DatePipe, DecimalPipe,
     MatButtonModule, MatIconModule, MatDialogModule, MatTabsModule, MatSnackBarModule, MatMenuModule, MatDividerModule, MatTooltipModule, HasPermissionDirective,
     NgxEchartsModule,
-    FatteningPlanComponent, TranslatePipe, SellOrKeepCardComponent
+    FatteningPlanComponent, TranslatePipe, SellOrKeepCardComponent, WithdrawalBadgeComponent
   ],
   templateUrl: './animal-detail.component.html',
   styleUrl: './animal-detail.component.scss'
@@ -182,6 +183,7 @@ export class AnimalDetailComponent {
               ledger: animal.farmId ? this.financeSvc.getAnimalCostLedger(animal.farmId, animal.id).pipe(catchError(() => of(null))) : of(null),
               projectionDefaults: this.intelligenceSvc.getProjectionDefaults(animal.id).pipe(catchError(() => of(null))),
               healthHistory: this.healthSvc.getAnimalHealthHistory(animal.id).pipe(catchError(() => of(null))),
+              withdrawal: this.svc.getWithdrawal(animal.id).pipe(catchError(() => of(null))),
               feedingSummary: this.feedingSvc.getAnimalFeedingSummary(animal.id).pipe(catchError(() => of(null))),
               farmName: animal.farmId ? this.farmSvc.getFarmById(animal.farmId).pipe(map(f => f.farmName), catchError(() => of(null))) : of(null),
               availableBatches: animal.farmId ? this.batchSvc.getBatches(animal.farmId).pipe(map(b => b.items), catchError(() => of([]))) : of([]),
@@ -254,6 +256,11 @@ export class AnimalDetailComponent {
   readonly animal = computed(() => this.animalDataResult()?.animal ?? null);
   readonly ledger = computed(() => this.animalDataResult()?.ledger ?? null);
   readonly healthHistory = computed(() => this.animalDataResult()?.healthHistory ?? null);
+  /** Medicine withdrawal today: "safe for meat / milk from …" (null when clear or not loaded). */
+  readonly withdrawal = computed(() => {
+    const w = this.animalDataResult()?.withdrawal ?? null;
+    return w && (w.meatWithheld || w.milkWithheld) ? w : null;
+  });
   readonly feedingSummary = computed(() => this.animalDataResult()?.feedingSummary ?? null);
   readonly feedingEntries = computed(() => this.animalDataResult()?.feedingSummary?.entries ?? []);
   readonly activeFeedingPlan = computed(() => this.animalDataResult()?.feedingSummary?.activePlan ?? null);
@@ -941,4 +948,29 @@ export class AnimalDetailComponent {
     }
     this.notify.error(msg);
   }
+
+  /** "2 টি (ওজন ২০০ কেজি)" for a vaccination / deworming row; a prompt when the dose needs a weight or a hand entry. */
+  doseText(v: VaccinationEventDto & DoseFields): string | null {
+    if (v.kind === 'CareTask') return null;
+    if (v.doseStatus === 'NoWeight' || v.doseStatus === 'OutOfRange') return this.i18n.t('Weigh the animal or set the dose by hand');
+    if (v.dosageQuantity == null) return null;
+    const n = (x: number) => new Intl.NumberFormat(this.i18n.isBangla ? 'bn-BD' : 'en-US', { maximumFractionDigits: 2 }).format(x);
+    const dose = `${n(v.dosageQuantity)} ${v.doseUnit ? this.i18n.t(v.doseUnit) : ''}`.trim();
+    if (v.doseWeightKg) {
+      return this.i18n.t(v.doseWeightEstimated ? '{dose} (estimated weight {kg} kg)' : '{dose} (weight {kg} kg)', { dose, kg: n(v.doseWeightKg) });
+    }
+    return dose;
+  }
+
+  /** The new optional fields of a vaccination row (dose status and safe dates). */
+  asDose(v: VaccinationEventDto): VaccinationEventDto & DoseFields {
+    return v as VaccinationEventDto & DoseFields;
+  }
+}
+
+/** Fields the API sends with each vaccination row for the dose and withdrawal. */
+interface DoseFields {
+  doseStatus?: string | null;
+  meatSafeFrom?: string | null;
+  milkSafeFrom?: string | null;
 }

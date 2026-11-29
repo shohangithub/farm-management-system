@@ -558,4 +558,13 @@ export const BN_INVENTORY: Record<string, string> = {
   "Choose the partner who paid.": "কোন অংশীদার টাকা দিয়েছেন তা বেছে নিন।",
   "Return {ret}: {n} item(s) leave stock now; the supplier refunds {amount}.": "ফেরত {ret}: {n}টি পণ্য এখনই মজুদ থেকে বের হবে; সরবরাহকারী {amount} ফেরত দেবেন।",
   "If the order is still unpaid on credit, the refund is taken off the supplier bill instead and no money moves.": "অর্ডারটি বাকিতে কেনা ও এখনও অপরিশোধিত হলে ফেরতের টাকা সরবরাহকারীর বিল থেকে কাটা যাবে, কোনো টাকা হাতবদল হবে না।",
+  // ── Medicine dose by weight table and withdrawal ──
+  "Dose & withdrawal (from the medicine leaflet)": "মাত্রা ও প্রত্যাহারকাল (ঔষধের লিফলেট থেকে)",
+  "Enter it once; health protocols that use this medicine take the dose and withdrawal from here.": "একবার লিখুন; এই ঔষধ ব্যবহার করা স্বাস্থ্য প্রোটোকল মাত্রা ও প্রত্যাহারকাল এখান থেকে নেবে।",
+  "e.g. 28": "যেমন ২৮",
+  "e.g. 10": "যেমন ১০",
+  "Dose per animal": "প্রতি পশুর মাত্রা",
+  "What one dose is called": "একটি মাত্রার নাম",
+  "Doses are taken from stock in {unit}.": "মাত্রা মজুদ থেকে {unit} হিসেবে কাটা হয়।",
+  "No dose plan": "মাত্রা দেওয়া নেই",
 };

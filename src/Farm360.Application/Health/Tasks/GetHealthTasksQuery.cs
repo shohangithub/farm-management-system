@@ -16,8 +16,16 @@ public sealed record HealthTaskRow(
     Guid? PenId,
     decimal? LatestWeightKg);
 
-/// <summary>A medicine's stock, in its base unit.</summary>
-public sealed record HealthTaskStockItem(Guid Id, string Name, string Unit, decimal CurrentStock, bool IsActive);
+/// <summary>A medicine's stock, in its base unit, with the leaflet's dose plan and withdrawal days.</summary>
+public sealed record HealthTaskStockItem(
+    Guid Id,
+    string Name,
+    string Unit,
+    decimal CurrentStock,
+    bool IsActive,
+    DosePlan? DosePlan = null,
+    int? MeatWithdrawalDays = null,
+    int? MilkWithdrawalDays = null);
 
 /// <summary>A stock unit (unit conversion): its name and how many base units one of it holds.</summary>
 public sealed record HealthTaskUnit(Guid Id, string Name, decimal Factor);
@@ -31,7 +39,13 @@ public interface IHealthTaskSource
     Task<IReadOnlyDictionary<Guid, HealthTaskStockItem>> GetStockItemsAsync(IReadOnlyCollection<Guid> itemIds, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyDictionary<Guid, HealthTaskUnit>> GetUnitsAsync(IReadOnlyCollection<Guid> unitIds, CancellationToken cancellationToken = default);
+
+    /// <summary>Each animal's latest weight (scale or tape) and farm.</summary>
+    Task<IReadOnlyDictionary<Guid, HealthTaskAnimalWeight>> GetAnimalWeightsAsync(IReadOnlyCollection<Guid> animalIds, CancellationToken cancellationToken = default);
 }
+
+/// <summary>An animal's latest weight (null = never weighed) and the farm it is on.</summary>
+public sealed record HealthTaskAnimalWeight(Guid AnimalId, decimal? LatestWeightKg, Guid FarmId);
 
 /// <summary>Which list a task falls in, relative to the farm's today.</summary>
 public static class HealthTaskBuckets
@@ -71,7 +85,15 @@ public sealed record HealthTaskDto(
     bool NeedsStockLink,
     int? RepeatEveryDays,
     string? ActionLink,
-    Guid? ProtocolId);
+    Guid? ProtocolId,
+    // How the dose came out: Fixed, ByWeight, or NoWeight / OutOfRange (weigh the animal or set the dose by hand).
+    DoseStatus DoseStatus = DoseStatus.NotSet,
+    DoseMethod DoseMethod = DoseMethod.Fixed,
+    decimal? DoseTableMinKg = null,
+    decimal? DoseTableMaxKg = null,
+    // The withdrawal giving this dose starts (days; 0 = none).
+    int MeatWithdrawalDays = 0,
+    int MilkWithdrawalDays = 0);
 
 public sealed record HealthTasksDto(DateOnly Today, IReadOnlyList<HealthTaskDto> Items);
 
@@ -93,7 +115,6 @@ public sealed class GetHealthTasksQueryValidator : AbstractValidator<GetHealthTa
 internal sealed class GetHealthTasksQueryHandler(
     IHealthTaskSource source,
     ITenantService tenantService,
-    IFarmBusinessRulesProvider rules,
     IFarmClock? clock = null,
     IAnimalLocationNames? locations = null) : IRequestHandler<GetHealthTasksQuery, HealthTasksDto>
 {
@@ -107,7 +128,6 @@ internal sealed class GetHealthTasksQueryHandler(
         if (rows.Count == 0)
             return new HealthTasksDto(today, []);
 
-        var fallbackKg = rules.For(tenantId, request.FarmId).FallbackAnimalWeightKg;
         var items = await source.GetStockItemsAsync(
             rows.Where(r => r.Event.InventoryItemId is not null).Select(r => r.Event.InventoryItemId!.Value).Distinct().ToList(), cancellationToken);
         var units = await source.GetUnitsAsync(
@@ -134,21 +154,23 @@ internal sealed class GetHealthTasksQueryHandler(
         foreach (var row in ordered)
         {
             var e = row.Event;
-            var weight = DoseWeight.For(row.LatestWeightKg, fallbackKg);
-            var rule = e.DoseRule;
-            var dose = rule is not null ? rule.DoseFor(weight.WeightKg) : e.DosageQuantity;
+            var weight = DoseWeight.For(row.LatestWeightKg);
 
             HealthTaskStockItem? item = null;
             if (e.InventoryItemId is { } itemId) items.TryGetValue(itemId, out item);
             HealthTaskUnit? unit = null;
             if (e.DoseUnitId is { } unitId) units.TryGetValue(unitId, out unit);
 
-            var doseUnit = rule?.Unit ?? unit?.Name ?? item?.Unit;
+            var info = TaskDose.Resolve(e, item, unit, weight);
+            var resolution = info.Resolution;
+            var dose = resolution.Quantity;
+            var weightBased = resolution.IsWeightBased;
+            var doseUnit = info.Unit;
 
             var stockShort = false;
             if (!e.IsCareTask && item is not null && dose is > 0)
             {
-                var baseNeed = dose.Value * (unit?.Factor ?? 1m);
+                var baseNeed = dose.Value * info.StockFactor;
                 var need = runningNeed.GetValueOrDefault(item.Id) + baseNeed;
                 runningNeed[item.Id] = need;
                 stockShort = !item.IsActive || item.CurrentStock < need;
@@ -170,9 +192,9 @@ internal sealed class GetHealthTasksQueryHandler(
                 e.ScheduledDate < today ? today.DayNumber - e.ScheduledDate.DayNumber : 0,
                 e.IsCareTask ? null : dose,
                 e.IsCareTask ? null : doseUnit,
-                rule is not null,
-                rule is not null ? weight.WeightKg : null,
-                rule is not null && weight.Estimated,
+                weightBased,
+                weightBased ? resolution.WeightKg : null,
+                weightBased && resolution.WeightEstimated,
                 e.InventoryItemId,
                 item?.Name,
                 item?.CurrentStock,
@@ -181,7 +203,13 @@ internal sealed class GetHealthTasksQueryHandler(
                 e.Kind == HealthTaskKind.Medicine && e.InventoryItemId is null,
                 e.RepeatEveryDays,
                 e.ActionLink,
-                e.ProtocolId));
+                e.ProtocolId,
+                e.IsCareTask ? DoseStatus.NotSet : resolution.Status,
+                e.DoseMethod,
+                resolution.TableMinKg,
+                resolution.TableMaxKg,
+                info.Withdrawal.MeatDays,
+                info.Withdrawal.MilkDays));
         }
 
         // Overdue first (oldest first), then today, then tomorrow.

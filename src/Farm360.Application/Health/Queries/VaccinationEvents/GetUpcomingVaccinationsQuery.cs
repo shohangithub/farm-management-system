@@ -22,7 +22,8 @@ public sealed class GetUpcomingVaccinationsQueryValidator : AbstractValidator<Ge
 
 internal sealed class GetUpcomingVaccinationsQueryHandler(
     IVaccinationRepository vaccinationRepository,
-    IAnimalTagNames? tags = null) : IRequestHandler<GetUpcomingVaccinationsQuery, IReadOnlyList<VaccinationEventDto>>
+    IAnimalTagNames? tags = null,
+    Farm360.Application.Health.Tasks.IHealthDoseLookup? doses = null) : IRequestHandler<GetUpcomingVaccinationsQuery, IReadOnlyList<VaccinationEventDto>>
 {
     public async Task<IReadOnlyList<VaccinationEventDto>> Handle(GetUpcomingVaccinationsQuery request, CancellationToken cancellationToken)
     {
@@ -30,6 +31,9 @@ internal sealed class GetUpcomingVaccinationsQueryHandler(
 
         // Ear tags for the whole list in one lookup.
         var tagById = await tags.TagsForAsync(events.Select(e => e.AnimalId), cancellationToken);
-        return events.Select(e => e.ToDto(tagById.GetValueOrDefault(e.AnimalId))).ToList();
+        var doseInfo = doses is null
+            ? new Dictionary<Guid, Farm360.Application.Health.Tasks.TaskDoseInfo>()
+            : await doses.ForEventsAsync(events.ToList(), cancellationToken);
+        return events.Select(e => e.ToDto(tagById.GetValueOrDefault(e.AnimalId), doseInfo.GetValueOrDefault(e.Id))).ToList();
     }
 }

@@ -47,10 +47,24 @@ internal sealed class HealthTaskSource(ApplicationDbContext context) : IHealthTa
             return new Dictionary<Guid, HealthTaskStockItem>();
 
         var ids = itemIds.Distinct().ToList();
-        return await context.InventoryItems.AsNoTracking()
+        var items = await context.InventoryItems.AsNoTracking()
             .Where(i => ids.Contains(i.Id))
-            .Select(i => new HealthTaskStockItem(i.Id, i.Name, i.UnitOfMeasure, i.CurrentStock, i.IsActive))
-            .ToDictionaryAsync(i => i.Id, cancellationToken);
+            .ToListAsync(cancellationToken);
+        return items.ToDictionary(i => i.Id, i => new HealthTaskStockItem(i.Id, i.Name, i.UnitOfMeasure, i.CurrentStock, i.IsActive,
+            i.MedicineDosePlan, i.MeatWithdrawalDays, i.MilkWithdrawalDays));
+    }
+
+    public async Task<IReadOnlyDictionary<Guid, HealthTaskAnimalWeight>> GetAnimalWeightsAsync(IReadOnlyCollection<Guid> animalIds, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(animalIds);
+        if (animalIds.Count == 0)
+            return new Dictionary<Guid, HealthTaskAnimalWeight>();
+
+        var ids = animalIds.Distinct().ToList();
+        return await context.Animals.AsNoTracking()
+            .Where(a => ids.Contains(a.Id))
+            .Select(a => new HealthTaskAnimalWeight(a.Id, a.LatestWeightKg, a.FarmId))
+            .ToDictionaryAsync(a => a.AnimalId, cancellationToken);
     }
 
     public async Task<IReadOnlyDictionary<Guid, HealthTaskUnit>> GetUnitsAsync(IReadOnlyCollection<Guid> unitIds, CancellationToken cancellationToken = default)

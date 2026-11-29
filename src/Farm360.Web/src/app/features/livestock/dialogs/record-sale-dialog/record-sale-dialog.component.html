@@ -16,16 +16,14 @@
     <!-- Error State inside Dialog -->
     <div *ngIf="error()" class="mx-6 mt-4 p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-sm whitespace-pre-wrap">
       {{ error() }}
-      <div *ngIf="withdrawalWarning()" class="mt-2 flex flex-wrap items-center gap-2">
-        <span class="text-xs text-red-600">{{ 'Only if it is not going for meat (for example, sold live to another farm):' | t }}</span>
-        <button type="button" (click)="submit(true)" [disabled]="submitting()"
-          class="h-7 px-3 rounded-md text-xs font-semibold bg-white border border-red-300 text-red-700 hover:bg-red-100 disabled:opacity-50">
-          {{ 'Sell anyway' | t }}
-        </button>
-      </div>
     </div>
 
     <div class="p-6 space-y-4 overflow-y-auto">
+      <!-- Medicine withdrawal: the meat is not safe on the sale date -->
+      @if (withdrawalApplies()) {
+        <app-meat-withdrawal-warning [withdrawal]="withdrawal()" action="sale"
+          [confirmed]="confirmWithdrawal()" (confirmedChange)="confirmWithdrawal.set($event)"></app-meat-withdrawal-warning>
+      }
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-1.5">
           <label class="block text-xs font-bold uppercase tracking-wider text-gray-500">{{ 'Sale Price (BDT)' | t }} <span class="text-red-500">*</span></label>
@@ -82,7 +80,7 @@
         class="px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-50 transition-colors shadow-sm">
         {{ 'Cancel' | t }}
       </button>
-      <button type="submit" [disabled]="submitting()"
+      <button type="submit" [disabled]="submitting() || (withdrawalApplies() && !confirmWithdrawal())"
         class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 transition-colors shadow-sm shadow-blue-500/30 disabled:opacity-50 disabled:cursor-not-allowed">
         <span *ngIf="!submitting()">{{ 'Confirm Sale' | t }}</span>
         <span *ngIf="submitting()">{{ 'Processing...' | t }}</span>

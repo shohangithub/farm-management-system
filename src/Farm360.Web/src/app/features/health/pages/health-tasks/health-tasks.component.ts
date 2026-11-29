@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 
@@ -23,6 +24,7 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
 import { HealthNavComponent } from '../../components/health-nav/health-nav.component';
 import { WeatherBannerComponent, isHeatSensitiveTask, isHotMidday } from '../../../weather/components/weather-banner/weather-banner.component';
 import { WeatherService } from '../../../weather/services/weather.service';
+import { AdministerDoseDialogComponent, AdministerDoseData, doseLabel, manualDoseReason } from '../../components/dialogs/administer-dose-dialog/administer-dose-dialog.component';
 
 type Focus = 'all' | 'overdue' | 'today' | 'tomorrow';
 type GroupBy = 'animal' | 'task';
@@ -46,7 +48,7 @@ interface TaskGroup {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CommonModule, FormsModule, RouterModule, MatIconModule, PageHeaderComponent, EmptyStateComponent, LoadingComponent,
+    CommonModule, FormsModule, RouterModule, MatIconModule, MatDialogModule, PageHeaderComponent, EmptyStateComponent, LoadingComponent,
     ErrorStateComponent, HasPermissionDirective, CanPipe, TranslatePipe, HealthNavComponent, WeatherBannerComponent,
   ],
   templateUrl: './health-tasks.component.html',
@@ -61,6 +63,10 @@ export class HealthTasksComponent {
   private readonly i18n = inject(I18nService);
   private readonly route = inject(ActivatedRoute);
   private readonly weatherService = inject(WeatherService);
+  private readonly dialog = inject(MatDialog);
+
+  /** The server said stock does not cover the doses: the user chooses to record anyway or stock in first. */
+  readonly stockPrompt = signal<{ message: string; ids: string[] } | null>(null);
 
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
@@ -177,15 +183,37 @@ export class HealthTasksComponent {
     return [t.shedName, t.penName ? this.i18n.t('Pen {pen}', { pen: t.penName }) : null].filter(Boolean).join(' · ');
   }
 
-  /** "Dose: 2 tablet for 290 kg" (+ "estimated" when the animal was never weighed). */
+  /** "Dose: 2 টি (ওজন ২০০ কেজি)" (+ "estimated" when the animal was never weighed). */
   doseText(t: HealthTaskDto): string | null {
-    if (t.dose == null) return null;
-    const unit = t.doseUnit ? this.i18n.t(t.doseUnit) : '';
-    const dose = this.formatNumber(t.dose);
-    if (t.weightBased && t.doseWeightKg) {
-      return this.i18n.t('Dose: {dose} {unit} for {kg} kg', { dose, unit, kg: this.formatNumber(t.doseWeightKg) });
-    }
-    return this.i18n.t('Dose: {dose} {unit}', { dose, unit });
+    const label = doseLabel(this.i18n, t.dose, t.doseUnit, t.weightBased ? t.doseWeightKg : null);
+    return label ? this.i18n.t('Dose: {dose}', { dose: label }) : null;
+  }
+
+  /** No weight, or outside the dose table: the dose is set by hand (never a silent zero). */
+  needsManualDose(t: HealthTaskDto): boolean {
+    return t.kind !== 'CareTask' && (t.doseStatus === 'NoWeight' || t.doseStatus === 'OutOfRange');
+  }
+
+  manualReason(t: HealthTaskDto): string {
+    return manualDoseReason(this.i18n, t);
+  }
+
+  withdrawalText(t: HealthTaskDto): string | null {
+    const meat = t.meatWithdrawalDays ?? 0, milk = t.milkWithdrawalDays ?? 0;
+    if (t.kind === 'CareTask' || (!meat && !milk)) return null;
+    return this.i18n.t('Withdrawal after giving: meat {meat} days · milk {milk} days', { meat, milk });
+  }
+
+  /** Give one task with its dose shown (and editable); also the way to set a dose by hand. */
+  openDose(t: HealthTaskDto): void {
+    const data: AdministerDoseData = {
+      eventId: t.eventId, animalId: t.animalId, animalTag: t.animalTag, taskName: t.stepName || t.taskName,
+      dose: t.dose, doseUnit: t.doseUnit, doseWeightKg: t.doseWeightKg, doseWeightEstimated: t.doseWeightEstimated,
+      doseStatus: t.doseStatus, doseTableMinKg: t.doseTableMinKg, doseTableMaxKg: t.doseTableMaxKg,
+      meatWithdrawalDays: t.meatWithdrawalDays, milkWithdrawalDays: t.milkWithdrawalDays, fromStock: !!t.inventoryItemId,
+    };
+    this.dialog.open(AdministerDoseDialogComponent, { data, width: '480px', maxWidth: '95vw' })
+      .afterClosed().subscribe(done => { if (done) this.refresh.update(v => v + 1); });
   }
 
   stockText(t: HealthTaskDto): string {
@@ -224,17 +252,27 @@ export class HealthTasksComponent {
   }
 
   completeOne(t: HealthTaskDto): void {
+    if (this.needsManualDose(t)) { this.openDose(t); return; }
     this.complete([t.eventId]);
   }
 
   completeSelected(): void {
-    this.complete([...this.selected()]);
+    const ids = [...this.selected()];
+    // A dose that could not be worked out is set one by one first.
+    const manual = this.all().filter(t => ids.includes(t.eventId) && this.needsManualDose(t));
+    if (manual.length) {
+      this.notify.error(this.i18n.t('Set the dose by hand first for: {tags}', { tags: manual.map(t => t.animalTag).join(', ') }));
+      return;
+    }
+    this.complete(ids);
   }
 
-  private complete(ids: string[]): void {
+  /** Records the tasks; when stock is short the server asks first, and the user may record anyway. */
+  complete(ids: string[], allowWithoutStock = false): void {
     if (!ids.length || this.saving()) return;
     this.saving.set(true);
-    this.health.completeHealthTasks(ids, toLocalIsoDate()).subscribe({
+    this.stockPrompt.set(null);
+    this.health.completeHealthTasks(ids, toLocalIsoDate(), undefined, undefined, allowWithoutStock).subscribe({
       next: () => {
         this.saving.set(false);
         this.notify.success(ids.length === 1 ? this.i18n.t('Task recorded.') : this.i18n.t('{count} tasks recorded.', { count: ids.length }));
@@ -242,6 +280,10 @@ export class HealthTasksComponent {
       },
       error: err => {
         this.saving.set(false);
+        if (err?.error?.code === 'stock-short') {
+          this.stockPrompt.set({ message: err.error.detail ?? parseApiError(err), ids });
+          return;
+        }
         this.notify.error(parseApiError(err, 'Could not record the task.'));
       },
     });

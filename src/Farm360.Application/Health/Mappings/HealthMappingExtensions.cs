@@ -32,15 +32,20 @@ public static class HealthMappingExtensions
                 s.DoseMax,
                 s.DoseUnit,
                 s.DoseUnitId,
-                s.ActionLink
+                s.ActionLink,
+                s.DoseMethod,
+                Farm360.Application.Health.Dosing.DosePlanFields.ToDtos(s.DoseBands),
+                s.MeatWithdrawalDays,
+                s.MilkWithdrawalDays
             )).ToList(),
             protocol.AutoStartForPurchased,
             protocol.SpanDays
         );
     }
 
-    public static VaccinationEventDto ToDto(this VaccinationEvent @event, string? animalTag = null)
+    public static VaccinationEventDto ToDto(this VaccinationEvent @event, string? animalTag = null, Farm360.Application.Health.Tasks.TaskDoseInfo? dose = null)
     {
+        var r = dose?.Resolution;
         return new VaccinationEventDto(
             @event.Id,
             @event.AnimalId,
@@ -53,14 +58,22 @@ public static class HealthMappingExtensions
             animalTag,
             @event.Kind,
             @event.StepName,
-            @event.IsCareTask ? null : @event.DosageQuantity,
-            @event.DoseUnit,
-            @event.DoseRule is not null,
-            @event.DoseWeightKg,
-            @event.DoseWeightEstimated,
+            @event.IsCareTask ? null : r is not null ? r.Quantity : @event.DosageQuantity,
+            dose?.Unit ?? @event.DoseUnit,
+            r?.IsWeightBased ?? @event.DoseRule is not null,
+            r is not null ? r.WeightKg : @event.DoseWeightKg,
+            r?.WeightEstimated ?? @event.DoseWeightEstimated,
             @event.RepeatEveryDays,
             @event.SkippedDate,
-            @event.SkipReason
+            @event.SkipReason,
+            @event.IsCareTask ? Farm360.Domain.Health.Enums.DoseStatus.NotSet : r?.Status ?? Farm360.Domain.Health.Enums.DoseStatus.NotSet,
+            r?.TableMinKg,
+            r?.TableMaxKg,
+            @event.InventoryItemId,
+            @event.MeatSafeFrom,
+            @event.MilkSafeFrom,
+            dose?.Withdrawal.MeatDays ?? 0,
+            dose?.Withdrawal.MilkDays ?? 0
         );
     }
 

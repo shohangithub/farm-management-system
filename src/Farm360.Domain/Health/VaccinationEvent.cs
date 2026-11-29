@@ -69,6 +69,20 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
     public Guid? DoseUnitId { get; private set; }
     public string? ActionLink { get; private set; }
 
+    /// <summary>Fixed, by weight (linear / band table) or the linked medicine's own plan (read when the dose is worked out).</summary>
+    public DoseMethod DoseMethod { get; private set; } = DoseMethod.Fixed;
+
+    /// <summary>The task's own weight-band table (<see cref="DoseBandTable.Serialize"/>).</summary>
+    public string? DoseBands { get; private set; }
+
+    /// <summary>Withdrawal days set on the protocol step; null = the linked medicine's.</summary>
+    public int? MeatWithdrawalDays { get; private set; }
+    public int? MilkWithdrawalDays { get; private set; }
+
+    /// <summary>Once given: the first day the animal's meat / milk is safe again (null = no withdrawal).</summary>
+    public DateOnly? MeatSafeFrom { get; private set; }
+    public DateOnly? MilkSafeFrom { get; private set; }
+
     /// <summary>The weight the dose was worked out from, and whether it was the farm's fallback weight.</summary>
     public decimal? DoseWeightKg { get; private set; }
     public bool DoseWeightEstimated { get; private set; }
@@ -80,6 +94,20 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
     public string? SkipReason { get; private set; }
 
     public WeightDoseRule? DoseRule => WeightDoseRule.From(DoseAmount, DosePerKg, DoseRounding, DoseMin, DoseMax, DoseUnit);
+
+    /// <summary>The task's own dose plan; null when it takes the dose from the linked medicine.</summary>
+    public DosePlan? OwnDosePlan => DoseMethod == DoseMethod.FromMedicine
+        ? null
+        : DosePlan.From(DoseMethod, DosageQuantity, DoseRule, DoseBands, DoseUnit) ?? DosePlan.Fixed(DosageQuantity, DoseUnit);
+
+    /// <summary>The plan the dose is worked out by: the task's own, else the medicine's (<paramref name="medicinePlan"/>).</summary>
+    public DosePlan EffectiveDosePlan(DosePlan? medicinePlan) =>
+        IsCareTask ? DosePlan.Fixed(null) : OwnDosePlan ?? medicinePlan ?? DosePlan.Fixed(null);
+
+    /// <summary>The withdrawal giving this dose starts: the step's days, else the medicine's.</summary>
+    public WithdrawalDays EffectiveWithdrawal(int? medicineMeatDays, int? medicineMilkDays) =>
+        IsCareTask ? WithdrawalDays.None : WithdrawalDays.Resolve(MeatWithdrawalDays, MilkWithdrawalDays, medicineMeatDays, medicineMilkDays);
+
     public bool IsRecurring => RepeatEveryDays is > 0;
     public bool IsPending => Status is VaccinationStatus.Scheduled or VaccinationStatus.Overdue;
     public bool IsCareTask => Kind == HealthTaskKind.CareTask;
@@ -120,6 +148,10 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
         @event.DoseUnit = step.DoseUnit;
         @event.DoseUnitId = step.DoseUnitId;
         @event.ActionLink = step.ActionLink;
+        @event.DoseMethod = step.DoseMethod;
+        @event.DoseBands = step.DoseBands;
+        @event.MeatWithdrawalDays = step.MeatWithdrawalDays;
+        @event.MilkWithdrawalDays = step.MilkWithdrawalDays;
         return @event;
     }
 
@@ -128,14 +160,30 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
     /// (<paramref name="estimated"/> = the farm's fallback weight, the animal was never weighed).
     /// Does nothing for a fixed dose. Returns the dose.
     /// </summary>
-    public decimal? ApplyWeight(decimal weightKg, bool estimated)
+    /// <param name="medicinePlan">The linked medicine's dose plan, used when the task takes its dose from the medicine.</param>
+    public decimal? ApplyWeight(decimal weightKg, bool estimated, DosePlan? medicinePlan = null) =>
+        ApplyDose(EffectiveDosePlan(medicinePlan).Resolve(weightKg > 0 ? weightKg : null, estimated));
+
+    /// <summary>
+    /// Stores a worked-out dose. A weight-based dose that could not be worked out (no weight, or outside
+    /// the dose table) leaves no quantity, so it is never given as zero by mistake. Returns the dose.
+    /// </summary>
+    public decimal? ApplyDose(DoseResolution resolution)
     {
-        if (DoseRule is not { } rule || weightKg <= 0)
+        ArgumentNullException.ThrowIfNull(resolution);
+        if (IsCareTask)
             return DosageQuantity;
 
-        DosageQuantity = rule.DoseFor(weightKg);
-        DoseWeightKg = weightKg;
-        DoseWeightEstimated = estimated;
+        if (!resolution.IsWeightBased)
+        {
+            // A medicine's fixed amount replaces the copied one; a task's own fixed amount is already stored.
+            if (DoseMethod == DoseMethod.FromMedicine) DosageQuantity = resolution.Quantity;
+            return DosageQuantity;
+        }
+
+        DosageQuantity = resolution.Quantity;
+        DoseWeightKg = resolution.WeightKg;
+        DoseWeightEstimated = resolution.WeightEstimated;
         return DosageQuantity;
     }
 
@@ -153,7 +201,7 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
         if (notBefore is { } floor && date < floor) date = floor;
 
         var next = new VaccinationEvent(Guid.NewGuid(), TenantId, AnimalId, ProtocolStepId, VaccineName, string.Empty,
-            date, null, InventoryItemId, DoseRule is null ? DosageQuantity : null)
+            date, null, InventoryItemId, DoseMethod == DoseMethod.Fixed ? DosageQuantity : null)
         {
             ProtocolId = ProtocolId,
             StepName = StepName,
@@ -168,6 +216,10 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
             DoseUnit = DoseUnit,
             DoseUnitId = DoseUnitId,
             ActionLink = ActionLink,
+            DoseMethod = DoseMethod,
+            DoseBands = DoseBands,
+            MeatWithdrawalDays = MeatWithdrawalDays,
+            MilkWithdrawalDays = MilkWithdrawalDays,
             PreviousEventId = Id,
         };
 
@@ -247,7 +299,10 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
 
     /// <param name="today">The farm's local date (IFarmClock); UTC date when omitted.</param>
     /// <param name="stockQuantity">The quantity to take from stock, in the item's base unit; defaults to <see cref="DosageQuantity"/>.</param>
-    public void RecordAdministration(DateOnly administeredDate, Guid administeredBy, string? notes = null, DateOnly? today = null, decimal? stockQuantity = null)
+    /// <param name="dose">The dose actually given (in the task's dose unit), when it was set by hand.</param>
+    /// <param name="withdrawal">The medicine's withdrawal: the meat- and milk-safe dates are counted from <paramref name="administeredDate"/>.</param>
+    public void RecordAdministration(DateOnly administeredDate, Guid administeredBy, string? notes = null, DateOnly? today = null,
+        decimal? stockQuantity = null, decimal? dose = null, WithdrawalDays withdrawal = default)
     {
         if (administeredDate > (today ?? DateOnly.FromDateTime(DateTime.UtcNow)))
             throw new FutureVaccinationDateException(administeredDate);
@@ -258,10 +313,19 @@ public sealed class VaccinationEvent : AuditableEntity, IAggregateRoot
         if (Status == VaccinationStatus.Skipped)
             throw new Farm360.Domain.Exceptions.DomainException($"This {VaccineName} dose was skipped.");
 
+        if (dose is < 0)
+            throw new Farm360.Domain.Exceptions.DomainException("The dose given cannot be negative.");
+
         AdministeredDate = administeredDate;
         AdministeredBy = administeredBy;
         Status = VaccinationStatus.Completed;
         if (!string.IsNullOrWhiteSpace(notes)) Notes = notes;
+        if (dose is { } given && !IsCareTask) DosageQuantity = given;
+        if (!IsCareTask)
+        {
+            MeatSafeFrom = withdrawal.MeatSafeFrom(administeredDate);
+            MilkSafeFrom = withdrawal.MilkSafeFrom(administeredDate);
+        }
 
         RaiseDomainEvent(new VaccinationAdministeredEvent(
             Guid.NewGuid(),

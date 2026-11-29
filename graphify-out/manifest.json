@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Api/Endpoints/Health/HealthEndpoints.cs": {
-    "mtime": 1795794488.8592677,
-    "ast_hash": "17020f0215a4a5c9a07c24b021defac0",
+    "mtime": 1795934695.6886966,
+    "ast_hash": "5c4fce1afffad2d2b3dd066496833aaa",
     "semantic_hash": ""
   },
   "src/Farm360.Api/Endpoints/IntelligenceEndpoints.cs": {
@@ -100,8 +100,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Api/Endpoints/Livestock/LivestockEndpoints.cs": {
-    "mtime": 1795844194.3000596,
-    "ast_hash": "013138dd897491614f39a25a06985baa",
+    "mtime": 1795934545.7263725,
+    "ast_hash": "d151ba7e20c01761535d525890b2b38f",
     "semantic_hash": ""
   },
   "src/Farm360.Api/Endpoints/MasterData/LocationEndpoints.cs": {
@@ -140,8 +140,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Api/Middleware/GlobalExceptionMiddleware.cs": {
-    "mtime": 1795714621.9484358,
-    "ast_hash": "6709a765d0527e206426c4b551da4b60",
+    "mtime": 1795934142.5168972,
+    "ast_hash": "55da447ae4ab446bd6bc4409c893fb54",
     "semantic_hash": ""
   },
   "src/Farm360.Api/OpenApi/OpenApiConfiguration.cs": {
@@ -280,8 +280,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/DependencyInjection/ApplicationServiceExtensions.cs": {
-    "mtime": 1795844425.5890045,
-    "ast_hash": "08594606d5a7bdc452ff3d344ef54ed1",
+    "mtime": 1795934695.7080698,
+    "ast_hash": "544b85da2c76ecf8cee28f55631c6656",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Farm360.Application.csproj": {
@@ -705,8 +705,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/MortalityRecords/RecordMortalityCommand.cs": {
-    "mtime": 1795080931.4911232,
-    "ast_hash": "1b00f1ee4dd1f2a9bafd7af189b92bad",
+    "mtime": 1795934695.7243152,
+    "ast_hash": "87f148f5f3dfa8ab99f16588b08dafb6",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/VaccinationEvents/BatchRecordVaccinationCommand.cs": {
@@ -715,8 +715,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/VaccinationEvents/RecordVaccinationAdministrationCommand.cs": {
-    "mtime": 1795771032.0254471,
-    "ast_hash": "1aec80092683094642f257121ebfd23c",
+    "mtime": 1795934454.7658246,
+    "ast_hash": "23ef8074d539558494d86e3398aafe56",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/VaccinationEvents/ScheduleVaccinationCommand.cs": {
@@ -725,18 +725,18 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/VaccinationProtocols/AssignProtocolToAnimalsCommand.cs": {
-    "mtime": 1795771025.0169194,
-    "ast_hash": "dda60b42ce4f8cac537b1c8ab2db2e0e",
+    "mtime": 1795938041.4138823,
+    "ast_hash": "eb00a40ebbbb4f8744dec86940240f26",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/VaccinationProtocols/CreateVaccinationProtocolCommand.cs": {
-    "mtime": 1795771025.012421,
-    "ast_hash": "40acd3f7d978e69fa2263d74432a036b",
+    "mtime": 1795934627.4892347,
+    "ast_hash": "cc494ade039bc3f2f8653383d1ceb23c",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/VaccinationProtocols/UpdateVaccinationProtocolCommand.cs": {
-    "mtime": 1795771025.0169194,
-    "ast_hash": "8ad021f9880ae6fb49ef29864ff93b92",
+    "mtime": 1795934627.5160048,
+    "ast_hash": "9a5e5fcef5eb13dd4482320ba6534a4f",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Commands/VetVisits/CreateVetVisitCommand.cs": {
@@ -750,8 +750,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/DTOs/HealthDtos.cs": {
-    "mtime": 1795771050.513661,
-    "ast_hash": "047f463d685ca709c4a871b6f7253822",
+    "mtime": 1795934659.9001122,
+    "ast_hash": "c2ac19bc864d63943d994974493c36bc",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/EventHandlers/TreatmentLoggedStockDeductionHandler.cs": {
@@ -760,13 +760,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Mappings/HealthMappingExtensions.cs": {
-    "mtime": 1795771050.513661,
-    "ast_hash": "bece0867126c5f7ed9837c2132df1829",
+    "mtime": 1795934659.9122064,
+    "ast_hash": "5ec6beb3f2e0d26a92e8dc69eca80974",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Queries/AnimalHealth/GetAnimalHealthHistoryQuery.cs": {
-    "mtime": 1795710197.8353415,
-    "ast_hash": "ea01de5cd3870ca0f045d73cdf21f288",
+    "mtime": 1795934659.9342463,
+    "ast_hash": "d7f0f9f88a2ba105976039ab2adb7c09",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Queries/Dashboard/GetHealthDashboardQuery.cs": {
@@ -775,9 +775,9 @@
     "semantic_hash": "99705b53d653a7f0f6a14bed7416a536"
   },
   "src/Farm360.Application/Health/Queries/Deworming/GetDewormingCalendarQuery.cs": {
-    "mtime": 1787119675.453541,
-    "ast_hash": "fa0907410e20fd1c83ba3bdd0e86e83a",
-    "semantic_hash": "fa0907410e20fd1c83ba3bdd0e86e83a"
+    "mtime": 1795934659.966792,
+    "ast_hash": "66caf1d4cf29d0a9e70d0468b01e4321",
+    "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Queries/DiseaseIncidents/GetDiseaseIncidentDetailQuery.cs": {
     "mtime": 1785134263.6470492,
@@ -800,18 +800,18 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Queries/Reports/GetAnimalHealthReportQuery.cs": {
-    "mtime": 1795710197.8364873,
-    "ast_hash": "5af6ddafd83a844d35e7ae7a09a57e4a",
+    "mtime": 1795934659.952675,
+    "ast_hash": "5f8835203d05717d7ba588b7cb2f71c2",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Queries/Reports/GetMilkWithdrawalAnimalsQuery.cs": {
-    "mtime": 1785134613.4563236,
-    "ast_hash": "645a0cbab3601d3dc5f5e09f6ca88b7d",
-    "semantic_hash": "645a0cbab3601d3dc5f5e09f6ca88b7d"
+    "mtime": 1795934695.7424476,
+    "ast_hash": "607d0916f1e715987b3780ac3d9ce9e2",
+    "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Queries/VaccinationEvents/GetUpcomingVaccinationsQuery.cs": {
-    "mtime": 1795710197.8343334,
-    "ast_hash": "0ed0d059921f53e6d57ed0ddcea9b9d1",
+    "mtime": 1795934659.9620936,
+    "ast_hash": "3b03b5d3334439b602c9837b63c928ec",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Queries/VaccinationProtocols/GetVaccinationProtocolDetailQuery.cs": {
@@ -905,8 +905,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Inventory/Commands/InventoryItems/CreateInventoryItemCommand.cs": {
-    "mtime": 1794910027.5133986,
-    "ast_hash": "1de6af41b6fe11b8959c81beb9380c50",
+    "mtime": 1795934606.771943,
+    "ast_hash": "75c2472e4384c6d252a260347363bf66",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Inventory/Commands/InventoryItems/DeleteInventoryItemCommand.cs": {
@@ -915,8 +915,8 @@
     "semantic_hash": "c0b1810fef9ca9c768440e78a1d011c2"
   },
   "src/Farm360.Application/Inventory/Commands/InventoryItems/UpdateInventoryItemCommand.cs": {
-    "mtime": 1792421293.012982,
-    "ast_hash": "199530de2256f3d74f768db106536eaf",
+    "mtime": 1795934606.815056,
+    "ast_hash": "3d128332c1b16c1a90dc77f2e910be0e",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Inventory/Commands/PurchaseOrders/ApprovePurchaseOrderCommand.cs": {
@@ -980,8 +980,8 @@
     "semantic_hash": "b61eb7b1bf0a895d080afb7b898ab91c"
   },
   "src/Farm360.Application/Inventory/DTOs/InventoryDtos.cs": {
-    "mtime": 1792421293.0495725,
-    "ast_hash": "663270b6e7ff462329bbe3f6aec627b3",
+    "mtime": 1795934597.3199298,
+    "ast_hash": "e4cf75243d05b4b326bc75c6e2d4c079",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Inventory/EventHandlers/FeedConsumptionLoggedEventHandler.cs": {
@@ -1000,8 +1000,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Inventory/Mappings/InventoryMappingExtensions.cs": {
-    "mtime": 1792421293.062063,
-    "ast_hash": "920a28ea1c930f6f073e5558113e783f",
+    "mtime": 1795934597.3199298,
+    "ast_hash": "2c19362d724036f26c08ee3aa0c04676",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Inventory/Queries/GetExpiringItems/GetExpiringItemsQuery.cs": {
@@ -1080,8 +1080,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Livestock/Commands/AnimalCommands.cs": {
-    "mtime": 1795844194.2838247,
-    "ast_hash": "578de7d3f7a0dc67c8e03a61a78c1839",
+    "mtime": 1795934695.7714982,
+    "ast_hash": "143a88e5afcda97aa216d1d3db4e7125",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Livestock/Commands/AssignAnimalsToBatchCommand.cs": {
@@ -1645,8 +1645,8 @@
     "semantic_hash": "6544a7fbbe14d5dbcf06c251a8bb83ac"
   },
   "src/Farm360.Domain/Health/Enums/HealthEnums.cs": {
-    "mtime": 1795770631.88097,
-    "ast_hash": "238953d6ad4122f876f477da46c1f0ff",
+    "mtime": 1795933982.8635888,
+    "ast_hash": "3e8ed6f213200e3ebcc8440c21d168ff",
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Health/Events/HealthEvents.cs": {
@@ -1665,8 +1665,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Health/MedicalTreatment.cs": {
-    "mtime": 1795083583.783606,
-    "ast_hash": "3d56ea963c9ea4ec99f55acc0378b076",
+    "mtime": 1795934134.706206,
+    "ast_hash": "7a848e3e5a0fd8044675759b75417987",
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Health/MortalityRecord.cs": {
@@ -1675,13 +1675,13 @@
     "semantic_hash": "6c765b3d591cea8de42871f3ab843880"
   },
   "src/Farm360.Domain/Health/VaccinationEvent.cs": {
-    "mtime": 1795770729.6578348,
-    "ast_hash": "849532a26d5c8dea91bb4c0ac529536d",
+    "mtime": 1795934090.646999,
+    "ast_hash": "398f9644855f5c9a3ac2c17f687f54f7",
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Health/VaccinationProtocol.cs": {
-    "mtime": 1795770660.573797,
-    "ast_hash": "0d06f9c01f71a058fe6d14f95e96680a",
+    "mtime": 1795934061.608589,
+    "ast_hash": "4c77f0b18452ac87053e241e0c8b6cdf",
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Health/ValueObjects/HealthValueObjects.cs": {
@@ -1815,8 +1815,8 @@
     "semantic_hash": "21f0ed60f68f6d2d5b640a47e86c8231"
   },
   "src/Farm360.Domain/Inventory/InventoryItem.cs": {
-    "mtime": 1794727244.2487051,
-    "ast_hash": "575b9bdd018dc397d976236af9e372b2",
+    "mtime": 1795934035.6918967,
+    "ast_hash": "f27c6548aa22763989937bff4b580b41",
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Inventory/PurchaseOrder.cs": {
@@ -2295,9 +2295,9 @@
     "semantic_hash": "6b1a4ac38dd7977d204ac3ef8d9171e0"
   },
   "src/Farm360.Persistence/Configurations/Health/MedicalTreatmentConfiguration.cs": {
-    "mtime": 1784147785.4681008,
-    "ast_hash": "70064e41c0be235a61c8ad7180baa0b9",
-    "semantic_hash": "70064e41c0be235a61c8ad7180baa0b9"
+    "mtime": 1795934157.4447796,
+    "ast_hash": "ee5008fc0fb8daf4fddc1a91f9c81404",
+    "semantic_hash": ""
   },
   "src/Farm360.Persistence/Configurations/Health/MortalityRecordConfiguration.cs": {
     "mtime": 1785131270.3486607,
@@ -2305,13 +2305,13 @@
     "semantic_hash": "8166163a3b5fe6f26c6e07096651c0b7"
   },
   "src/Farm360.Persistence/Configurations/Health/VaccinationEventConfiguration.cs": {
-    "mtime": 1795770763.664961,
-    "ast_hash": "7ce525c1e47e8262fcc764fe655bbf55",
+    "mtime": 1795934157.4447796,
+    "ast_hash": "9a0893b84824b13f2d942424f8d52822",
     "semantic_hash": ""
   },
   "src/Farm360.Persistence/Configurations/Health/VaccinationProtocolConfiguration.cs": {
-    "mtime": 1795770763.664961,
-    "ast_hash": "9407f50a2d274e70c1229134d8dfa00e",
+    "mtime": 1795934157.4447796,
+    "ast_hash": "8711d104cf1be2eb5d0437c537340e15",
     "semantic_hash": ""
   },
   "src/Farm360.Persistence/Configurations/Health/VetVisitConfiguration.cs": {
@@ -2330,8 +2330,8 @@
     "semantic_hash": "9f46514b26865caf5a3bcdb9ea8c26fd"
   },
   "src/Farm360.Persistence/Configurations/Inventory/InventoryItemConfiguration.cs": {
-    "mtime": 1794909695.156193,
-    "ast_hash": "476148db32a32d0c0572e0da0ea9aada",
+    "mtime": 1795934157.4447796,
+    "ast_hash": "c58e0621eae7be945bd4ab08c6c7dada",
     "semantic_hash": ""
   },
   "src/Farm360.Persistence/Configurations/Inventory/PurchaseOrderConfiguration.cs": {
@@ -2450,8 +2450,8 @@
     "semantic_hash": "06ccdd1e7ff9cc39157584cb69aa34dc"
   },
   "src/Farm360.Persistence/DependencyInjection/PersistenceServiceExtensions.cs": {
-    "mtime": 1795844263.297577,
-    "ast_hash": "742e4f0f8327727d7e443ef64f5a0369",
+    "mtime": 1795934695.8044817,
+    "ast_hash": "c51cc5823b4846c5326e4e32feed8038",
     "semantic_hash": ""
   },
   "src/Farm360.Persistence/Farm360.Persistence.csproj": {
@@ -2565,8 +2565,8 @@
     "semantic_hash": "c498405e853c06a050269123669aa152"
   },
   "src/Farm360.Persistence/Migrations/ApplicationDbContextModelSnapshot.cs": {
-    "mtime": 1795844679.4321704,
-    "ast_hash": "775da5a7d66b9ffc86431fbcbacd7f7d",
+    "mtime": 1795934796.31038,
+    "ast_hash": "e2639921ebc9a74319640d9870bad73b",
     "semantic_hash": ""
   },
   "src/Farm360.Persistence/Migrations/ApplicationDb/20260715203750_AddHealthModule.Designer.cs": {
@@ -3355,13 +3355,13 @@
     "semantic_hash": "9a4f47ccda502c03e052815db48d8512"
   },
   "src/Farm360.Web/src/app/features/health/components/dialogs/create-protocol-dialog/create-protocol-dialog.component.ts": {
-    "mtime": 1795772195.9344153,
-    "ast_hash": "3ba39511de47999dd7041a657587ac9c",
+    "mtime": 1795935914.178741,
+    "ast_hash": "46b210f3436435c6fa02176b2e2ff72a",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/components/dialogs/log-treatment-dialog/log-treatment-dialog.component.ts": {
-    "mtime": 1795530435.9528234,
-    "ast_hash": "94c966078c7e936b5c07e2e4367dcd32",
+    "mtime": 1795935377.3291574,
+    "ast_hash": "7c6227e4dfebba3d0a68d781f2bc16a9",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/components/dialogs/log-treatment-dialog/log-treatment-dialog.spec.ts": {
@@ -3380,8 +3380,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/components/dialogs/record-mortality-dialog/record-mortality-dialog.component.ts": {
-    "mtime": 1795530484.569482,
-    "ast_hash": "d877597eb3bf14e8b2dca3b026e034e2",
+    "mtime": 1795935302.0844283,
+    "ast_hash": "fa7171dcf67c7e59580624d2a70d37cf",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/components/dialogs/record-mortality-dialog/record-mortality-dialog.spec.ts": {
@@ -3420,13 +3420,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/models/health.models.ts": {
-    "mtime": 1795771824.7752347,
-    "ast_hash": "248104370b955684af62bf25da4e1e18",
+    "mtime": 1795935641.0680401,
+    "ast_hash": "59b96ed56788f245bcc00d81e7481209",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/deworming-calendar/deworming-calendar.component.ts": {
-    "mtime": 1795755974.9276624,
-    "ast_hash": "d7147285421d323f7d4a87d5d4f342c9",
+    "mtime": 1795936158.0212564,
+    "ast_hash": "404be520b38bd5d40d1eb495581f07d5",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/health-dashboard/health-dashboard.component.ts": {
@@ -3450,8 +3450,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/milk-withdrawal/milk-withdrawal.component.ts": {
-    "mtime": 1795710236.7646458,
-    "ast_hash": "c370ea2e6145b902b3f3c2c94ce105bb",
+    "mtime": 1795935415.4123664,
+    "ast_hash": "23dc1c53e4ccea2f484d39424365014a",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/mortality-list/mortality-list.component.ts": {
@@ -3475,8 +3475,8 @@
     "semantic_hash": "35bd8d782d183c5e879f39ea2c0257f0"
   },
   "src/Farm360.Web/src/app/features/health/pages/vaccination-due-list/vaccination-due-list.component.ts": {
-    "mtime": 1795772257.3950818,
-    "ast_hash": "89e29b516d9aed32c0b13e66212d5d5b",
+    "mtime": 1795936153.1945746,
+    "ast_hash": "e6e8310969a72af7ac6f57dd1a7f03ac",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/vaccination-protocol-detail/vaccination-protocol-detail.component.ts": {
@@ -3510,8 +3510,8 @@
     "semantic_hash": "c116cf188fab65479599069ea6592c2d"
   },
   "src/Farm360.Web/src/app/features/health/services/health.service.ts": {
-    "mtime": 1795771843.6234858,
-    "ast_hash": "14acb81904760795da872b40d77324cb",
+    "mtime": 1795935641.0680401,
+    "ast_hash": "474a825723c5e41a1992833cbdeabea7",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/intelligence/models/projection.model.ts": {
@@ -3525,8 +3525,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/inventory/components/dialogs/create-item-dialog/create-item-dialog.component.ts": {
-    "mtime": 1795753752.644559,
-    "ast_hash": "0114bc71b0d1e10b14dc851be6a88d90",
+    "mtime": 1795935769.2348058,
+    "ast_hash": "e07c1b9734ab851eaec27ea07253d3dc",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/inventory/components/dialogs/create-supplier-dialog/create-supplier-dialog.component.ts": {
@@ -3575,8 +3575,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/inventory/models/inventory.models.ts": {
-    "mtime": 1795845238.2642064,
-    "ast_hash": "b46cc91c369cb913a5f597ff085192b1",
+    "mtime": 1795935641.0680401,
+    "ast_hash": "b5c7d8942352fe8a2df39cc533e00c69",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/inventory/pages/current-stock/current-stock.component.ts": {
@@ -3680,8 +3680,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/dialogs/record-sale-dialog/record-sale-dialog.component.ts": {
-    "mtime": 1795845322.0529287,
-    "ast_hash": "0b0b7e41ceda7f8955253a571e2eabbf",
+    "mtime": 1795935280.4394417,
+    "ast_hash": "5abd50529d69a9eac1c02b0306ae6592",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/dialogs/record-weight-dialog/record-weight-dialog.component.ts": {
@@ -3705,8 +3705,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/models/animal.models.ts": {
-    "mtime": 1795845328.2360568,
-    "ast_hash": "45b4c90bde981218d256323035bdb5b8",
+    "mtime": 1795935230.026217,
+    "ast_hash": "27b0d32a6032fe79baa66be4236f4e82",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/models/batch.models.ts": {
@@ -3720,13 +3720,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-detail/animal-detail.component.ts": {
-    "mtime": 1795794420.854245,
-    "ast_hash": "769529d0a7d4e5c4959130fbf952f484",
+    "mtime": 1795935331.6242802,
+    "ast_hash": "2b3a6d0a8ed49613c637aad75f24282b",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-list/animal-list.component.ts": {
-    "mtime": 1795763834.6748621,
-    "ast_hash": "f29dcc740cc8870519ffd86366eac8e2",
+    "mtime": 1795935360.9729106,
+    "ast_hash": "aea87f260b05fd946ae01cb1e4d6ca44",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-register/animal-register.component.ts": {
@@ -3750,8 +3750,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/services/animal.service.ts": {
-    "mtime": 1795790304.5293636,
-    "ast_hash": "82a63e387845237c1c53c54740349fa2",
+    "mtime": 1795935230.025186,
+    "ast_hash": "e90b5bb7bf7681cee7e8a2c4e8d89dda",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/services/batch.service.ts": {
@@ -5220,13 +5220,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/vaccination-due-list/vaccination-due-list.component.html": {
-    "mtime": 1795772267.1262844,
-    "ast_hash": "fbd753ec92dc68c6cd9169d07d657a0b",
+    "mtime": 1795936153.1965652,
+    "ast_hash": "6ba6e36e0d1aeaa21f3e28d10a33464c",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/vaccination-protocol-detail/vaccination-protocol-detail.html": {
-    "mtime": 1795772244.8958206,
-    "ast_hash": "f9580ae434c2f97a8094c5df51facf2f",
+    "mtime": 1795936232.9682536,
+    "ast_hash": "848de8b464409c551f883f0dfa74094f",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/vaccination-protocol-list/vaccination-protocol-list.html": {
@@ -5300,8 +5300,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/dialogs/record-sale-dialog/record-sale-dialog.component.html": {
-    "mtime": 1795845322.053936,
-    "ast_hash": "ab5261c4bdb88241a32621b143a0c3a6",
+    "mtime": 1795935280.4384425,
+    "ast_hash": "619a4154271ee28693033803592b35c7",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/dialogs/record-weight-dialog/record-weight-dialog.component.html": {
@@ -5320,13 +5320,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-detail/animal-detail.component.html": {
-    "mtime": 1795797394.533853,
-    "ast_hash": "ea62c72f8e58aefedf96875da1c9fd49",
+    "mtime": 1795935331.626797,
+    "ast_hash": "fc3fdd5c9500ccb41b0d11ab2eeec3d8",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-list/animal-list.component.html": {
-    "mtime": 1795763834.6785254,
-    "ast_hash": "230a452176d3e7ef70f0bcc0b78d4d82",
+    "mtime": 1795935360.9729106,
+    "ast_hash": "cae2cfd5192718956564c9e8aebfcb1b",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-register/animal-register.component.html": {
@@ -6830,8 +6830,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Health/TreatmentWithdrawalReportDefinition.cs": {
-    "mtime": 1795861183.1883647,
-    "ast_hash": "048432b1552fe200fc117513b963217b",
+    "mtime": 1795934695.792017,
+    "ast_hash": "fff59af1cab6b7029f85317eb068b7a5",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Livestock/BatchPerformanceReportDefinition.cs": {
@@ -7345,8 +7345,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/EventHandlers/AnimalExitReversedHealthHandler.cs": {
-    "mtime": 1795771092.076303,
-    "ast_hash": "9fd64852f1c078a09354f4d32e868f7f",
+    "mtime": 1795938072.1739128,
+    "ast_hash": "e768c22f336ed2edb7e5d14596e98a3b",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Livestock/Commands/ReverseAnimalExitCommand.cs": {
@@ -7575,8 +7575,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/health.ts": {
-    "mtime": 1795794628.8700106,
-    "ast_hash": "452cf87efc20d6a4f6a667269686b008",
+    "mtime": 1795936287.3164797,
+    "ast_hash": "4ef12ae79b65bfc837053feaee92db3c",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/index.ts": {
@@ -7590,8 +7590,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/inventory.ts": {
-    "mtime": 1795845337.7528975,
-    "ast_hash": "04ea13004a3965af5286b90e226d7b85",
+    "mtime": 1795936287.3187153,
+    "ast_hash": "1187f891b4047f727d6d836c0af65d81",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/layout.ts": {
@@ -7600,8 +7600,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/livestock.ts": {
-    "mtime": 1795845337.7528975,
-    "ast_hash": "a3e5fcd6f8ef9cf5267cdb14e677ae67",
+    "mtime": 1795935431.916733,
+    "ast_hash": "33131af02231abb330ee8a130a456424",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/organizations.ts": {
@@ -7795,8 +7795,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Common/Localization/BanglaMessageCatalogue.cs": {
-    "mtime": 1795844743.2969756,
-    "ast_hash": "61328550427d79aa89650953d288b1c6",
+    "mtime": 1795934843.9143612,
+    "ast_hash": "4198d0a1449d5e85f664bc54e318eca4",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Common/Localization/IMessageTranslator.cs": {
@@ -7920,8 +7920,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/components/sell-or-keep-card/sell-or-keep-card.component.ts": {
-    "mtime": 1795790543.3816369,
-    "ast_hash": "587b2f314db44134627a8c13de538ea4",
+    "mtime": 1795935346.6960583,
+    "ast_hash": "b8282f24c66f3f8aad08ee3d6e41f9fc",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/models/sell-or-keep.models.ts": {
@@ -7950,8 +7950,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Programmes/HealthProgrammeFeatures.cs": {
-    "mtime": 1795771202.6440897,
-    "ast_hash": "04247f2a0be44e505d8b6fd9fbc4518b",
+    "mtime": 1795938072.1749108,
+    "ast_hash": "0a5a7d11c16bb5c8ef95cd214c356717",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Programmes/MarketCattleProgrammeTemplate.cs": {
@@ -7960,23 +7960,23 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Tasks/GetHealthTasksQuery.cs": {
-    "mtime": 1795771202.6440897,
-    "ast_hash": "ce08e28127958447eb876a0fa6f6421d",
+    "mtime": 1795938072.1789122,
+    "ast_hash": "5c9cbcee11b45476abfa3231cfeee82d",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Tasks/HealthTaskCommands.cs": {
-    "mtime": 1795770883.3119042,
-    "ast_hash": "6c37327aa113486b4ee630cbd2366217",
+    "mtime": 1795934454.7334237,
+    "ast_hash": "3f83fcaaab6019551db1f1b967f6c627",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Tasks/HealthTaskCompletionService.cs": {
-    "mtime": 1795770869.816882,
-    "ast_hash": "3c79f6bfd2cda1631325c93fd3980052",
+    "mtime": 1795938072.1809108,
+    "ast_hash": "b9539d0c117f9c44fc4f9f5b8d840923",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Health/Tasks/HealthTaskScheduling.cs": {
-    "mtime": 1795770985.049962,
-    "ast_hash": "a44954fb266dfc285d67fee0c230d976",
+    "mtime": 1795938025.1674156,
+    "ast_hash": "5f173d1d33e2b54eca031505d84dbc1d",
     "semantic_hash": ""
   },
   "src/Farm360.Application/InAppNotifications/HealthReminderService.cs": {
@@ -8005,8 +8005,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Persistence/Queries/HealthTaskSource.cs": {
-    "mtime": 1795771275.8071358,
-    "ast_hash": "7edc0afb206a588636580c4c5d98247d",
+    "mtime": 1795934320.9009762,
+    "ast_hash": "08b6cbf4804f4e5baac42ae769e7cf86",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/services/notification-center.service.ts": {
@@ -8020,8 +8020,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/health-tasks/health-tasks.component.ts": {
-    "mtime": 1795794596.4742045,
-    "ast_hash": "975a68f8886009b764d70816e56e5122",
+    "mtime": 1795936116.9418466,
+    "ast_hash": "f0e673201a15ca7cb9c878cadb0ea684",
     "semantic_hash": ""
   },
   "tests/Farm360.Application.IntegrationTests/Persistence/HealthScheduleNotificationTests.cs": {
@@ -8035,8 +8035,8 @@
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Health/HealthScheduleFeatureTests.cs": {
-    "mtime": 1795771604.0147488,
-    "ast_hash": "4dae562a8a503598f81c755209859cb6",
+    "mtime": 1795938406.227666,
+    "ast_hash": "4d7970281af9d1aa49ca1688998d52e2",
     "semantic_hash": ""
   },
   "tests/Farm360.Domain.UnitTests/Health/HealthScheduleTests.cs": {
@@ -8045,8 +8045,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/health-tasks/health-tasks.component.html": {
-    "mtime": 1795794591.6603124,
-    "ast_hash": "3860e093c2d94b82c6aee62a197f2509",
+    "mtime": 1795936116.9429753,
+    "ast_hash": "621420ab775bb4f57cbc5b9e65615a31",
     "semantic_hash": ""
   },
   "src/Farm360.Api/Endpoints/Weather/WeatherEndpoints.cs": {
@@ -8467,6 +8467,91 @@
   "tests/Farm360.Application.IntegrationTests/Scenario/ScenarioHost.cs": {
     "mtime": 1795848724.467939,
     "ast_hash": "fff3f99017a720c301d5cd28ce119f20",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Health/Dosing/DosePlanFields.cs": {
+    "mtime": 1795934573.4283507,
+    "ast_hash": "d3542868bf6d19f8f65e72356d390d55",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Health/Tasks/TaskDose.cs": {
+    "mtime": 1795938072.1809108,
+    "ast_hash": "c53ac13f2113456d0f858ac4bd060fb4",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Health/Withdrawals/WithdrawalStatus.cs": {
+    "mtime": 1795934695.7578242,
+    "ast_hash": "e2bdb693d5c4660f46e06f66b9f050e3",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Domain/Exceptions/ConfirmationRequiredException.cs": {
+    "mtime": 1795934142.3725276,
+    "ast_hash": "22c81fdaa2e1f4200a7a68e4855257c3",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Domain/Health/DosePlan.cs": {
+    "mtime": 1795934105.2158594,
+    "ast_hash": "11434661723a9465bee4f70f81b33b69",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Persistence/Migrations/20261129064636_AddMedicineDosePlansAndWithdrawal.Designer.cs": {
+    "mtime": 1795934796.3093832,
+    "ast_hash": "96c10f83fbdee2c5b6106b0a62b4eeeb",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Persistence/Migrations/20261129064636_AddMedicineDosePlansAndWithdrawal.cs": {
+    "mtime": 1795937144.1866682,
+    "ast_hash": "d50067777589b38e2dcf2e4ec0b1ae06",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Persistence/Queries/WithdrawalRecordSource.cs": {
+    "mtime": 1795934695.8185706,
+    "ast_hash": "329b9c91252f6fd2ecb3e6d7f57de832",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/app/features/health/components/dialogs/administer-dose-dialog/administer-dose-dialog.component.ts": {
+    "mtime": 1795936077.1039908,
+    "ast_hash": "3f79b39474ae36ac7796e79f47c5f106",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/app/features/health/components/dose-band-editor/dose-band-editor.component.ts": {
+    "mtime": 1795936816.593734,
+    "ast_hash": "abeec839be441bdb14e6605504eda77d",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/app/features/health/utils/dose-plan.ts": {
+    "mtime": 1795935622.302287,
+    "ast_hash": "a5e32b92e50b5067e6e13aea82156853",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/app/features/livestock/components/meat-withdrawal-warning/meat-withdrawal-warning.component.ts": {
+    "mtime": 1795935262.747487,
+    "ast_hash": "0d61d874420781e67454fcd20283a936",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/app/features/livestock/components/withdrawal-badge/withdrawal-badge.component.ts": {
+    "mtime": 1795938122.91059,
+    "ast_hash": "6e9e6d57f6370137399d6603b96c282d",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/app/features/livestock/models/withdrawal.models.ts": {
+    "mtime": 1795935229.9585536,
+    "ast_hash": "ac921d5914133fc835c9dff3cf7fa7f7",
+    "semantic_hash": ""
+  },
+  "tests/Farm360.Application.IntegrationTests/Scenario/DewormerDosingTests.cs": {
+    "mtime": 1795935116.0134017,
+    "ast_hash": "02e41b07afd2f5b6ab1c935c6129ff02",
+    "semantic_hash": ""
+  },
+  "tests/Farm360.Application.UnitTests/Health/DoseAndWithdrawalTests.cs": {
+    "mtime": 1795938102.639956,
+    "ast_hash": "336feee39a9355ae8d41b4c8fe56292c",
+    "semantic_hash": ""
+  },
+  "tests/Farm360.Domain.UnitTests/Health/DosePlanTests.cs": {
+    "mtime": 1795934956.9845543,
+    "ast_hash": "2ef90771ed8361857ced1f7c618530f2",
     "semantic_hash": ""
   }
 }

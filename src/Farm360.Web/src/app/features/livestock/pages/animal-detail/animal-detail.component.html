@@ -325,6 +325,13 @@
                 {{ ageLabel(animal()!.dateOfBirth) }}
               </span>
             </div>
+            <!-- Medicine withdrawal: meat / milk not safe yet -->
+            @if (withdrawal()) {
+              <div class="mt-3">
+                <app-withdrawal-badge [withdrawal]="withdrawal()"></app-withdrawal-badge>
+                <p class="mt-1 mb-0 text-[11px] text-gray-500 dark:text-gray-400">{{ 'Withdrawal period: meat/milk must not be eaten or sold during this time.' | t }}</p>
+              </div>
+            }
           </div>
 
           <dl class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100 dark:border-gray-800">
@@ -924,6 +931,7 @@
                   <thead>
                     <tr class="bg-gray-50 dark:bg-gray-800/60">
                       <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap">{{ 'Vaccine' | t }}</th>
+                      <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap">{{ 'Dose' | t }}</th>
                       <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap">{{ 'Batch' | t }}</th>
                       <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap">{{ 'Scheduled' | t }}</th>
                       <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap">{{ 'Status' | t }}</th>
@@ -933,6 +941,17 @@
                     <tr *ngFor="let v of healthHistory()!.vaccinations"
                       class="align-top hover:bg-gray-50 dark:hover:bg-gray-800/40">
                       <td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">{{ v.vaccineName }}</td>
+                      <td class="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
+                        @if (doseText(asDose(v)); as dose) {
+                          <span [ngClass]="asDose(v).doseStatus === 'NoWeight' || asDose(v).doseStatus === 'OutOfRange' ? 'text-amber-700 dark:text-amber-300 text-xs font-semibold' : ''">{{ dose }}</span>
+                        } @else { <span class="text-gray-400">—</span> }
+                        @if (asDose(v).meatSafeFrom) {
+                          <div class="text-[11px] text-rose-600 dark:text-rose-300 mt-0.5">{{ 'Safe for meat from {date}' | t: { date: (asDose(v).meatSafeFrom | date:'d MMM yyyy') } }}</div>
+                        }
+                        @if (asDose(v).milkSafeFrom) {
+                          <div class="text-[11px] text-amber-700 dark:text-amber-300">{{ 'Safe for milk from {date}' | t: { date: (asDose(v).milkSafeFrom | date:'d MMM yyyy') } }}</div>
+                        }
+                      </td>
                       <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{{ v.batchNumber }}</td>
                       <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">{{ v.scheduledDate | date:'mediumDate' }}</td>
                       <td class="px-4 py-3 text-sm">

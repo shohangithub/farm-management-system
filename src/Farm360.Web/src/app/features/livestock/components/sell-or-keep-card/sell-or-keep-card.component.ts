@@ -1,3 +1,4 @@
+import { AnimalWithdrawalDto } from '../../models/withdrawal.models';
 import { Component, ChangeDetectionStrategy, computed, effect, inject, input, output, signal } from '@angular/core';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -46,6 +47,23 @@ import { ChartMark, placeChartMarks, shortTaka } from './chart-marks';
 
       <p *ngIf="loading()" class="text-sm text-gray-500 dark:text-gray-400 mt-3">{{ 'Working out the best day to sell…' | t }}</p>
       <p *ngIf="!loading() && !advice()" class="text-sm text-gray-500 dark:text-gray-400 mt-3">{{ 'Advice is not available for this animal.' | t }}</p>
+
+      <!-- Medicine withdrawal: do not sell for meat yet -->
+      @if (withdrawal(); as w) {
+        <div class="mt-3 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 px-3 py-2.5 flex items-start gap-2" role="alert">
+          <mat-icon class="!text-[20px] !w-[20px] !h-[20px] shrink-0" aria-hidden="true">no_food</mat-icon>
+          <div class="min-w-0 text-sm">
+            <p class="m-0 font-semibold">
+              @if (w.meatUntilTreatmentEnds) {
+                {{ 'Do not sell for meat until the {medicine} treatment ends' | t: { medicine: w.meatMedicine || '' } }}
+              } @else {
+                {{ 'Do not sell for meat before {date} — {medicine} withdrawal' | t: { date: (w.meatSafeFrom | date:'d MMM yyyy'), medicine: w.meatMedicine || '' } }}
+              }
+            </p>
+            <p class="m-0 text-xs opacity-80">{{ 'Withdrawal period: meat/milk must not be eaten or sold during this time.' | t }}</p>
+          </div>
+        </div>
+      }
 
       <ng-container *ngIf="advice() as a">
         <!-- Verdict -->
@@ -181,6 +199,8 @@ export class SellOrKeepCardComponent {
   private readonly i18n = inject(I18nService);
 
   readonly advice = signal<SellOrKeepAdvice | null>(null);
+  /** The animal's meat withdrawal today (null when its meat is safe). */
+  readonly withdrawal = signal<AnimalWithdrawalDto | null>(null);
   readonly loading = signal(true);
   readonly hover = signal<number | null>(null);
 
@@ -202,7 +222,9 @@ export class SellOrKeepCardComponent {
         this.loading.set(false);
         this.adviceLoaded.emit(a);
       });
-      onCleanup(() => sub.unsubscribe());
+      const wsub = this.svc.getWithdrawal(id).pipe(catchError(() => of(null)))
+        .subscribe(w => this.withdrawal.set(w?.meatWithheld ? w : null));
+      onCleanup(() => { sub.unsubscribe(); wsub.unsubscribe(); });
     });
   }
 

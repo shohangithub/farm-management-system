@@ -262,6 +262,13 @@ import { I18nService } from '../../../../../core/i18n/i18n.service';
               <p *ngIf="form.get('meatWithdrawalDays')?.touched && form.get('meatWithdrawalDays')?.hasError('min')" class="text-xs text-red-600 dark:text-red-400 mt-1">{{ 'Must be at least {min}.' | t: { min: 0 } }}</p>
             </div>
           </div>
+          <p class="-mt-2 mb-0 text-xs text-gray-500 dark:text-gray-400 flex items-start gap-1">
+            <mat-icon class="!text-[14px] !w-[14px] !h-[14px] shrink-0 mt-px">info</mat-icon>
+            <span>
+              {{ 'Withdrawal period: meat/milk must not be eaten or sold during this time.' | t }}
+              <span *ngIf="withdrawalFromLeaflet()" class="ml-1 font-semibold text-primary-700 dark:text-primary-300">{{ 'From the medicine leaflet' | t }}</span>
+            </span>
+          </p>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="space-y-1.5">
@@ -486,6 +493,7 @@ export class LogTreatmentDialog implements OnInit {
               medicationName: item.name,
               consumptionQuantity: this.form.get("dosageAmount")?.value,
             });
+            this.prefillWithdrawal(item);
           }
         }
         this.recalculateCost();
@@ -514,6 +522,29 @@ export class LogTreatmentDialog implements OnInit {
       });
       this.loadingExisting = false;
     }
+  }
+
+  /** The withdrawal days shown came from the medicine's leaflet (stock item). */
+  readonly withdrawalFromLeaflet = signal(false);
+
+  /**
+   * Fills the meat / milk withdrawal days from the medicine's leaflet information when the user has
+   * not typed them (still 0 or untouched).
+   */
+  private prefillWithdrawal(item: InventoryItem): void {
+    const info = item as InventoryItem & { meatWithdrawalDays?: number | null; milkWithdrawalDays?: number | null };
+    const meat = this.form.get("meatWithdrawalDays")!;
+    const milk = this.form.get("milkWithdrawalDays")!;
+    let filled = false;
+    if (info.meatWithdrawalDays != null && (meat.pristine || !Number(meat.value))) {
+      meat.setValue(info.meatWithdrawalDays);
+      filled = true;
+    }
+    if (info.milkWithdrawalDays != null && (milk.pristine || !Number(milk.value))) {
+      milk.setValue(info.milkWithdrawalDays);
+      filled = true;
+    }
+    this.withdrawalFromLeaflet.set(filled);
   }
 
   private recalculateCost(): void {

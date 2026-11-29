@@ -68,6 +68,8 @@ public static class ApplicationServiceExtensions
         services.AddScoped<Farm360.Application.Feeding.Services.IAnimalExitService, Farm360.Application.Feeding.Services.AnimalExitService>();
         services.AddScoped<Farm360.Application.Inventory.Units.IUnitService, Farm360.Application.Inventory.Units.UnitService>();
         services.AddScoped<Farm360.Application.Health.Tasks.IHealthTaskCompletionService, Farm360.Application.Health.Tasks.HealthTaskCompletionService>();
+        services.AddScoped<Farm360.Application.Health.Withdrawals.IWithdrawalStatusService, Farm360.Application.Health.Withdrawals.WithdrawalStatusService>();
+        services.AddScoped<Farm360.Application.Health.Tasks.IHealthDoseLookup, Farm360.Application.Health.Tasks.HealthDoseLookup>();
         services.AddScoped<Farm360.Application.InAppNotifications.IHealthReminderService, Farm360.Application.InAppNotifications.HealthReminderService>();
 
         // ── Farm weather: forecast (IWeatherProvider, Infrastructure) → cattle heat-stress advice + daily bell alert ──

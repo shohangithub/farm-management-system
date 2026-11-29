@@ -23,6 +23,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 
 import { HealthNavComponent } from '../../components/health-nav/health-nav.component';
+import { AdministerDoseDialogComponent, doseLabel } from '../../components/dialogs/administer-dose-dialog/administer-dose-dialog.component';
 
 @Component({
   selector: 'app-deworming-calendar',
@@ -86,10 +87,29 @@ import { HealthNavComponent } from '../../components/health-nav/health-nav.compo
           {{ ev.status | t }}
         </span>
       </div>
-      <dl class="px-4 pb-4 text-sm">
-        <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">{{ 'Date' | t }}</dt>
-        <dd class="font-semibold text-gray-900 dark:text-white">{{ ev.scheduledDate | date:'mediumDate' }}</dd>
+      <dl class="px-4 pb-4 text-sm space-y-2">
+        <div>
+          <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">{{ 'Date' | t }}</dt>
+          <dd class="font-semibold text-gray-900 dark:text-white">{{ (ev.administeredDate || ev.scheduledDate) | date:'mediumDate' }}</dd>
+        </div>
+        <div *ngIf="doseText(ev) as dose">
+          <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">{{ 'Dose' | t }}</dt>
+          <dd class="font-semibold" [ngClass]="needsManualDose(ev) ? 'text-amber-800 dark:text-amber-300' : 'text-gray-900 dark:text-white'">
+            {{ dose }}<span *ngIf="ev.doseWeightEstimated && !needsManualDose(ev)" class="text-[11px] text-amber-700 dark:text-amber-300"> ({{ 'estimated weight' | t }})</span>
+          </dd>
+        </div>
+        <div *ngIf="ev.meatSafeFrom || ev.milkSafeFrom" class="text-xs text-rose-700 dark:text-rose-300">
+          <span *ngIf="ev.meatSafeFrom">{{ 'Safe for meat from {date}' | t: { date: (ev.meatSafeFrom | date:'mediumDate') } }}</span>
+          <span *ngIf="ev.meatSafeFrom && ev.milkSafeFrom"> · </span>
+          <span *ngIf="ev.milkSafeFrom">{{ 'Safe for milk from {date}' | t: { date: (ev.milkSafeFrom | date:'mediumDate') } }}</span>
+        </div>
       </dl>
+      <div *ngIf="isPending(ev)" class="mt-auto px-4 py-3 border-t border-gray-100 dark:border-gray-700/60 no-print">
+        <button type="button" *hasPermission="taskPermissions" (click)="administer(ev)"
+          class="w-full inline-flex items-center justify-center gap-1 h-10 px-3 text-[13px] font-semibold rounded-lg border border-primary-200 dark:border-primary-800 text-primary-700 dark:text-primary-300 bg-white dark:bg-gray-800 hover:bg-primary-50 dark:hover:bg-primary-900/30">
+          <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">check_circle</mat-icon> {{ 'Give dose' | t }}
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -97,6 +117,34 @@ import { HealthNavComponent } from '../../components/health-nav/health-nav.compo
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DewormingCalendarComponent {
+  /** Giving a dose: health.edit or the Worker's health.tasks. */
+  readonly taskPermissions = ['health.edit', 'health.tasks'];
+
+  isPending(ev: DewormingCalendarDto): boolean {
+    return ev.status === 'Scheduled' || ev.status === 'Overdue';
+  }
+
+  needsManualDose(ev: DewormingCalendarDto): boolean {
+    return this.isPending(ev) && (ev.doseStatus === 'NoWeight' || ev.doseStatus === 'OutOfRange');
+  }
+
+  /** "2 টি (ওজন ২০০ কেজি)", or why the dose must be set by hand. */
+  doseText(ev: DewormingCalendarDto): string | null {
+    if (this.needsManualDose(ev)) return this.i18n.t('Set the dose by hand or weigh the animal');
+    return doseLabel(this.i18n, ev.dose, ev.doseUnit, ev.weightBased ? ev.doseWeightKg : null);
+  }
+
+  administer(ev: DewormingCalendarDto): void {
+    this.dialog.open(AdministerDoseDialogComponent, {
+      width: '480px', maxWidth: '95vw',
+      data: {
+        eventId: ev.eventId, animalId: ev.animalId, animalTag: ev.animalTag, taskName: ev.vaccineName,
+        dose: ev.dose, doseUnit: ev.doseUnit, doseWeightKg: ev.doseWeightKg, doseWeightEstimated: ev.doseWeightEstimated,
+        doseStatus: ev.doseStatus,
+      },
+    }).afterClosed().subscribe(done => { if (done) this.refreshTrigger.update(v => v + 1); });
+  }
+
   private readonly notify = inject(NotificationService);
   private healthService = inject(HealthService);
   private contextService = inject(WorkingContextService);

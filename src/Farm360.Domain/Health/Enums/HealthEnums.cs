@@ -23,6 +23,33 @@ public enum HealthTaskKind
     CareTask = 2,
 }
 
+/// <summary>
+/// How a dose is set: a fixed amount per animal, by body weight (a linear "1 per 150 kg" rule or a
+/// weight-band table from the leaflet), or taken from the linked medicine's own dose plan.
+/// </summary>
+public enum DoseMethod
+{
+    Fixed        = 0,
+    Linear       = 1,
+    WeightBands  = 2,
+    FromMedicine = 3,
+}
+
+/// <summary>How a dose came out for one animal.</summary>
+public enum DoseStatus
+{
+    /// <summary>No dose is set (an unlinked medicine with no amount).</summary>
+    NotSet     = 0,
+    /// <summary>The same amount for every animal.</summary>
+    Fixed      = 1,
+    /// <summary>Worked out from the animal's weight.</summary>
+    ByWeight   = 2,
+    /// <summary>The dose depends on weight but the animal has none: weigh it or enter the dose by hand.</summary>
+    NoWeight   = 3,
+    /// <summary>The weight is outside every band of the dose table: enter the dose by hand.</summary>
+    OutOfRange = 4,
+}
+
 /// <summary>How a weight-based dose is rounded: not at all (2 decimals), up to the next half, or up to a whole unit.</summary>
 public enum DoseRounding
 {

@@ -47,6 +47,67 @@ public class InventoryItem : AuditableEntity, IAggregateRoot
 
     public void SetDefaultUnit(Guid? unitConversionId) => DefaultUnitId = unitConversionId;
 
+    // ── Medicine information from the leaflet (medicines and vaccines; all optional) ──
+
+    /// <summary>Days after the last dose before the animal's meat may be sold or eaten.</summary>
+    public int? MeatWithdrawalDays { get; private set; }
+
+    /// <summary>Days after the last dose before the animal's milk may be used or sold.</summary>
+    public int? MilkWithdrawalDays { get; private set; }
+
+    /// <summary>How the leaflet doses it; null = no dose plan. Amounts are in the stock (base) unit.</summary>
+    public Farm360.Domain.Health.Enums.DoseMethod? DoseMethod { get; private set; }
+    public decimal? DoseFixedAmount { get; private set; }
+    public decimal? DoseAmount { get; private set; }
+    public decimal? DosePerKg { get; private set; }
+    public Farm360.Domain.Health.Enums.DoseRounding DoseRounding { get; private set; }
+    public decimal? DoseMin { get; private set; }
+    public decimal? DoseMax { get; private set; }
+
+    /// <summary>The weight-band table, stored as <see cref="Farm360.Domain.Health.DoseBandTable.Serialize"/>.</summary>
+    public string? DoseBands { get; private set; }
+
+    /// <summary>What one dose unit is called on the leaflet ("bolus", "টি"); display only.</summary>
+    public string? DoseUnitLabel { get; private set; }
+
+    /// <summary>The leaflet's dose plan, or null when none was entered.</summary>
+    public Farm360.Domain.Health.DosePlan? MedicineDosePlan =>
+        Farm360.Domain.Health.DosePlan.From(
+            DoseMethod, DoseFixedAmount,
+            Farm360.Domain.Health.WeightDoseRule.From(DoseAmount, DosePerKg, DoseRounding, DoseMin, DoseMax, DoseUnitLabel),
+            DoseBands, DoseUnitLabel);
+
+    public bool IsMedicine => Category is InventoryCategory.Medicine or InventoryCategory.Vaccine;
+
+    /// <summary>
+    /// Records the leaflet's dose plan and withdrawal periods (entered once per product). Only a
+    /// medicine or vaccine carries them; for other categories they are cleared.
+    /// </summary>
+    public void SetMedicineInfo(Farm360.Domain.Health.DosePlan? plan, int? meatWithdrawalDays, int? milkWithdrawalDays, string? doseUnitLabel = null)
+    {
+        Farm360.Domain.Health.WithdrawalDays.Validate(meatWithdrawalDays, milkWithdrawalDays);
+        if (!IsMedicine)
+        {
+            plan = null;
+            meatWithdrawalDays = null;
+            milkWithdrawalDays = null;
+            doseUnitLabel = null;
+        }
+
+        MeatWithdrawalDays = meatWithdrawalDays;
+        MilkWithdrawalDays = milkWithdrawalDays;
+        DoseMethod = plan?.Method;
+        DoseFixedAmount = plan?.FixedAmount;
+        DoseAmount = plan?.Linear?.Amount;
+        DosePerKg = plan?.Linear?.PerKg;
+        DoseRounding = plan?.Linear?.Rounding ?? Farm360.Domain.Health.Enums.DoseRounding.None;
+        DoseMin = plan?.Linear?.Min;
+        DoseMax = plan?.Linear?.Max;
+        DoseBands = plan?.Bands?.Serialize();
+        var label = plan?.Unit ?? doseUnitLabel;
+        DoseUnitLabel = string.IsNullOrWhiteSpace(label) ? null : label.Trim();
+    }
+
     private InventoryItem() { }
 
     public InventoryItem(

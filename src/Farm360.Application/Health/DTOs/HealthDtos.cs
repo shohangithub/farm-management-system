@@ -33,7 +33,11 @@ public sealed record VaccinationProtocolStepDto(
     decimal? DoseMax = null,
     string? DoseUnit = null,
     Guid? DoseUnitId = null,
-    string? ActionLink = null
+    string? ActionLink = null,
+    DoseMethod DoseMethod = DoseMethod.Fixed,
+    IReadOnlyList<Farm360.Application.Health.Dosing.DoseBandDto>? DoseBands = null,
+    int? MeatWithdrawalDays = null,
+    int? MilkWithdrawalDays = null
 );
 
 public sealed record VaccinationEventDto(
@@ -56,7 +60,17 @@ public sealed record VaccinationEventDto(
     bool DoseWeightEstimated = false,
     int? RepeatEveryDays = null,
     DateOnly? SkippedDate = null,
-    string? SkipReason = null
+    string? SkipReason = null,
+    // How the dose came out for the animal now (pending) or as given; NoWeight / OutOfRange = weigh it or set the dose by hand.
+    DoseStatus DoseStatus = DoseStatus.NotSet,
+    decimal? DoseTableMinKg = null,
+    decimal? DoseTableMaxKg = null,
+    Guid? InventoryItemId = null,
+    // Once given: first day the meat / milk is safe again.
+    DateOnly? MeatSafeFrom = null,
+    DateOnly? MilkSafeFrom = null,
+    int MeatWithdrawalDays = 0,
+    int MilkWithdrawalDays = 0
 );
 
 public sealed record DewormingCalendarEventDto(
@@ -65,7 +79,16 @@ public sealed record DewormingCalendarEventDto(
     string AnimalTag,
     string VaccineName,
     DateOnly ScheduledDate,
-    VaccinationStatus Status
+    VaccinationStatus Status,
+    decimal? Dose = null,
+    string? DoseUnit = null,
+    bool WeightBased = false,
+    decimal? DoseWeightKg = null,
+    bool DoseWeightEstimated = false,
+    DoseStatus DoseStatus = DoseStatus.NotSet,
+    DateOnly? AdministeredDate = null,
+    DateOnly? MeatSafeFrom = null,
+    DateOnly? MilkSafeFrom = null
 );
 
 public sealed record MedicalTreatmentDto(
@@ -150,7 +173,11 @@ public sealed record MilkWithdrawalDto(
     string MedicationName,
     DateOnly TreatmentStartDate,
     int WithdrawalDays,
-    DateOnly SafeToMilkDate
+    DateOnly SafeToMilkDate,
+    // "treatment" (logged by hand) or "task" (a protocol / deworming dose given); TreatmentId is the record's id.
+    string Source = "treatment",
+    // A treatment course still running: the milk stays withheld until it is finished.
+    bool Ongoing = false
 );
 
 public sealed record HealthDashboardDto(

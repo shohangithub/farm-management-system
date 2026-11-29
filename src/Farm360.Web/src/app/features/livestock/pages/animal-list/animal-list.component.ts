@@ -1,3 +1,5 @@
+import { AnimalWithdrawalDto } from '../../models/withdrawal.models';
+import { WithdrawalBadgeComponent } from '../../components/withdrawal-badge/withdrawal-badge.component';
 import { CanPipe } from '../../../../shared/pipes/can.pipe';
 import { HasPermissionDirective } from '../../../../shared/directives/has-permission.directive';
 import {
@@ -44,7 +46,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [HasPermissionDirective, CanPipe, 
     CommonModule, RouterModule, FormsModule,
-    PageHeaderComponent, LoadingComponent, EmptyStateComponent, MatIconModule, MatMenuModule, MatButtonModule, TranslatePipe
+    PageHeaderComponent, LoadingComponent, EmptyStateComponent, MatIconModule, MatMenuModule, MatButtonModule, TranslatePipe, WithdrawalBadgeComponent
   ],
   templateUrl: './animal-list.component.html'
 })
@@ -163,6 +165,21 @@ export class AnimalListComponent {
       })
     ),
     { initialValue: new Map<string, SellOrKeepAdvice>() }
+  );
+
+  /** Animals whose meat or milk is not safe today (medicine withdrawal), keyed by animal id; same refresh rule. */
+  readonly withdrawals = toSignal(
+    toObservable(this.sellOrKeepKey).pipe(
+      distinctUntilChanged(),
+      switchMap(key => {
+        const farmId = key.split('|')[0];
+        if (!farmId) return of(new Map<string, AnimalWithdrawalDto>());
+        return this.svc.getFarmWithdrawals(farmId).pipe(
+          map(list => new Map(list.map(w => [w.animalId, w] as const))),
+          catchError(() => of(new Map<string, AnimalWithdrawalDto>())));
+      })
+    ),
+    { initialValue: new Map<string, AnimalWithdrawalDto>() }
   );
 
   /** Badge text and colour for a card; null when there is no advice (left the farm, or not loaded). */

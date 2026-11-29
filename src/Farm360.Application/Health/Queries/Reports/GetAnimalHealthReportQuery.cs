@@ -27,7 +27,8 @@ internal sealed class GetAnimalHealthReportQueryHandler(
     IVaccinationRepository vaccinationRepository,
     IMedicalTreatmentRepository medicalTreatmentRepository,
     IDiseaseIncidentRepository diseaseIncidentRepository,
-    IAnimalTagNames? tags = null) : IRequestHandler<GetAnimalHealthReportQuery, AnimalHealthReportDto>
+    IAnimalTagNames? tags = null,
+    Farm360.Application.Health.Tasks.IHealthDoseLookup? doses = null) : IRequestHandler<GetAnimalHealthReportQuery, AnimalHealthReportDto>
 {
     public async Task<AnimalHealthReportDto> Handle(GetAnimalHealthReportQuery request, CancellationToken cancellationToken)
     {
@@ -36,8 +37,12 @@ internal sealed class GetAnimalHealthReportQueryHandler(
         var tag = (await tags.TagsForAsync([request.AnimalId], cancellationToken)).GetValueOrDefault(request.AnimalId);
         var incidents = await diseaseIncidentRepository.GetIncidentsByAnimalIdAsync(request.AnimalId, cancellationToken);
 
+        var doseInfo = doses is null
+            ? new Dictionary<Guid, Farm360.Application.Health.Tasks.TaskDoseInfo>()
+            : await doses.ForEventsAsync(vaccinations.ToList(), cancellationToken);
+
         return new AnimalHealthReportDto(
-            vaccinations.Select(v => v.ToDto(tag)).ToList(),
+            vaccinations.Select(v => v.ToDto(tag, doseInfo.GetValueOrDefault(v.Id))).ToList(),
             treatments.Select(t => t.ToDto(tag)).ToList(),
             incidents.Select(i => i.ToDto()).ToList()
         );

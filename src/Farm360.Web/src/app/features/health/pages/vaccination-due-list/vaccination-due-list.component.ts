@@ -26,6 +26,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { HealthNavComponent } from '../../components/health-nav/health-nav.component';
 import { HealthFilterBarComponent, HealthFilterOption } from '../../components/health-filter-bar/health-filter-bar.component';
+import { AdministerDoseDialogComponent, doseLabel, manualDoseReason } from '../../components/dialogs/administer-dose-dialog/administer-dose-dialog.component';
 
 @Component({
   selector: 'app-vaccination-due-list',
@@ -139,26 +140,36 @@ export class VaccinationDueListComponent {
     return '';
   }
 
-  /** "Dose: 2 tablet for 290 kg" for weight-based doses, "Dose: 5 ml" for fixed ones. */
+  /** "Dose: 2 টি (ওজন ২০০ কেজি)"; a dose that cannot be worked out says why. */
   doseText(ev: VaccinationEventDto): string | null {
-    if (ev.kind === 'CareTask' || ev.dosageQuantity == null) return null;
-    const unit = ev.doseUnit ? this.i18n.t(ev.doseUnit) : '';
-    return ev.weightBased && ev.doseWeightKg
-      ? this.i18n.t('Dose: {dose} {unit} for {kg} kg', { dose: ev.dosageQuantity, unit, kg: ev.doseWeightKg })
-      : this.i18n.t('Dose: {dose} {unit}', { dose: ev.dosageQuantity, unit });
+    if (ev.kind === 'CareTask') return null;
+    if (this.needsManualDose(ev)) return manualDoseReason(this.i18n, ev);
+    const label = doseLabel(this.i18n, ev.dosageQuantity, ev.doseUnit, ev.weightBased ? ev.doseWeightKg : null);
+    return label ? this.i18n.t('Dose: {dose}', { dose: label }) : null;
   }
 
-  administer(id: string): void {
-    const todayStr = toLocalIsoDate();
-    this.healthService.administerVaccination(id, todayStr, 'Administered routinely')
-      .subscribe({
-        next: () => {
-          this.refreshTrigger.update(v => v + 1);
-        },
-        error: (err) => {
-          this.notify.error(parseApiError(err, 'Could not record the vaccination.'));
-        }
+  needsManualDose(ev: VaccinationEventDto): boolean {
+    return ev.kind !== 'CareTask' && (ev.doseStatus === 'NoWeight' || ev.doseStatus === 'OutOfRange');
+  }
+
+  /** Giving it opens the dose (editable) and the withdrawal it starts; a care task is just marked done. */
+  administer(ev: VaccinationEventDto): void {
+    if (ev.kind === 'CareTask') {
+      this.healthService.completeHealthTasks([ev.id], toLocalIsoDate()).subscribe({
+        next: () => this.refreshTrigger.update(v => v + 1),
+        error: (err) => this.notify.error(parseApiError(err, 'Could not record the task.')),
       });
+      return;
+    }
+    this.dialog.open(AdministerDoseDialogComponent, {
+      width: '480px', maxWidth: '95vw',
+      data: {
+        eventId: ev.id, animalId: ev.animalId, animalTag: ev.animalTag ?? '', taskName: ev.stepName || ev.vaccineName,
+        dose: ev.dosageQuantity, doseUnit: ev.doseUnit, doseWeightKg: ev.doseWeightKg, doseWeightEstimated: ev.doseWeightEstimated,
+        doseStatus: ev.doseStatus, doseTableMinKg: ev.doseTableMinKg, doseTableMaxKg: ev.doseTableMaxKg,
+        meatWithdrawalDays: ev.meatWithdrawalDays, milkWithdrawalDays: ev.milkWithdrawalDays, fromStock: !!ev.inventoryItemId,
+      },
+    }).afterClosed().subscribe(done => { if (done) this.refreshTrigger.update(v => v + 1); });
   }
 
   openRecordVaccinationDialog(): void {

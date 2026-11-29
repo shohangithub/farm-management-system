@@ -11,8 +11,15 @@ namespace Farm360.Application.Health.Tasks;
 public sealed record CompleteHealthTasksCommand(
     IReadOnlyList<Guid> EventIds,
     DateOnly Date,
-    string? Notes
+    string? Notes,
+    // The dose actually given, per task, when it was changed by hand (in the task's dose unit).
+    IReadOnlyList<HealthTaskDoseGiven>? Doses = null,
+    // The user saw that stock does not cover the doses and records them anyway.
+    bool AllowWithoutStock = false
 ) : IRequest, ITransactionalCommand;
+
+/// <summary>The dose given for one task, set by hand at completion.</summary>
+public sealed record HealthTaskDoseGiven(Guid EventId, decimal Dose);
 
 public sealed class CompleteHealthTasksCommandValidator : AbstractValidator<CompleteHealthTasksCommand>
 {
@@ -26,6 +33,10 @@ public sealed class CompleteHealthTasksCommandValidator : AbstractValidator<Comp
         RuleFor(c => c.Date)
             .LessThanOrEqualTo(_ => clock.Today)
             .WithMessage("The date cannot be in the future.");
+        RuleForEach(c => c.Doses).ChildRules(d =>
+        {
+            d.RuleFor(x => x.Dose).GreaterThan(0).LessThanOrEqualTo(100_000).WithMessage("The dose given must be more than 0.");
+        });
     }
 }
 
@@ -33,7 +44,11 @@ internal sealed class CompleteHealthTasksCommandHandler(IHealthTaskCompletionSer
     : IRequestHandler<CompleteHealthTasksCommand>
 {
     public Task Handle(CompleteHealthTasksCommand request, CancellationToken cancellationToken) =>
-        completion.CompleteAsync(request.EventIds, request.Date, request.Notes, cancellationToken);
+        completion.CompleteAsync(request.EventIds, request.Date, request.Notes,
+            new HealthTaskCompletionOptions(
+                request.Doses?.GroupBy(d => d.EventId).ToDictionary(g => g.Key, g => g.Last().Dose),
+                request.AllowWithoutStock),
+            cancellationToken);
 }
 
 /// <summary>Skips a health task with a reason; a repeating task is scheduled again from the skip date.</summary>

@@ -17,7 +17,9 @@ public sealed record RecordMortalityCommand(
     string? DiseaseName,
     string? PostMortemNotes,
     decimal? EstimatedEconomicLossBdt,
-    Guid? DiseaseIncidentId
+    Guid? DiseaseIncidentId,
+    // Slaughter inside a medicine's meat withdrawal period: the user saw the warning and confirmed.
+    bool AllowDuringMeatWithdrawal = false
 ) : IRequest<Guid>, Farm360.Application.Common.Behaviors.ITransactionalCommand;
 
 public sealed class RecordMortalityCommandValidator : AbstractValidator<RecordMortalityCommand>
@@ -52,8 +54,10 @@ internal sealed class RecordMortalityCommandHandler : IRequestHandler<RecordMort
         ITenantService tenantService,
         ICurrentUserService currentUserService,
         IUnitOfWork unitOfWork,
-        MediatR.IPublisher publisher)
+        MediatR.IPublisher publisher,
+        Farm360.Application.Health.Withdrawals.IWithdrawalStatusService? withdrawals = null)
     {
+        _withdrawals = withdrawals;
         _repository = repository;
         _animalRepository = animalRepository;
         _tenantService = tenantService;
@@ -63,6 +67,7 @@ internal sealed class RecordMortalityCommandHandler : IRequestHandler<RecordMort
     }
 
     private readonly MediatR.IPublisher _publisher;
+    private readonly Farm360.Application.Health.Withdrawals.IWithdrawalStatusService? _withdrawals;
 
     public async Task<Guid> Handle(RecordMortalityCommand request, CancellationToken cancellationToken)
     {
@@ -75,6 +80,13 @@ internal sealed class RecordMortalityCommandHandler : IRequestHandler<RecordMort
             await _repository.ExistsByAnimalIdAsync(request.AnimalId, cancellationToken))
         {
             throw new InvalidOperationException($"A mortality record already exists for animal '{animal.Tag.TagId}'.");
+        }
+
+        // Food safety: slaughtered for meat while a medicine's meat withdrawal still runs needs confirming.
+        if (request.CauseOfDeath == CauseOfDeath.Slaughter && _withdrawals is not null)
+        {
+            await _withdrawals.EnsureMeatSafeOrConfirmedAsync(animal.Id, animal.Tag.TagId, request.DeathDate,
+                request.AllowDuringMeatWithdrawal, cancellationToken);
         }
 
         var disposalReason = request.CauseOfDeath switch

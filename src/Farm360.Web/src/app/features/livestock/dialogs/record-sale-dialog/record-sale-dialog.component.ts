@@ -1,10 +1,11 @@
-import { Component, inject, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, takeUntil, debounceTime, distinctUntilChanged, startWith, switchMap, of, catchError } from 'rxjs';
 import { AnimalService } from '../../services/animal.service';
 import { CreditTermsFieldsComponent, buildCreditTermsGroup, toCreditTerms } from '../../../finance/components/credit-terms-fields/credit-terms-fields.component';
 import { PaidFromComponent, buildPaidFromGroup } from '../../../finance/components/paid-from/paid-from.component';
@@ -12,6 +13,8 @@ import { PaidFromComponent, buildPaidFromGroup } from '../../../finance/componen
 import { toLocalIsoDate } from '../../../../shared/utils/local-date';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { MeatWithdrawalWarningComponent } from '../../components/meat-withdrawal-warning/meat-withdrawal-warning.component';
+import { AnimalWithdrawalDto, meatWithheldOn } from '../../models/withdrawal.models';
 export interface RecordSaleDialogData {
   animalId: string;
   animalTag: string;
@@ -22,7 +25,7 @@ export interface RecordSaleDialogData {
   selector: 'app-record-sale-dialog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatIconModule, CreditTermsFieldsComponent, PaidFromComponent, TranslatePipe],
+  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatIconModule, CreditTermsFieldsComponent, PaidFromComponent, TranslatePipe, MeatWithdrawalWarningComponent],
   templateUrl: './record-sale-dialog.component.html'
 })
 export class RecordSaleDialogComponent {
@@ -47,15 +50,34 @@ export class RecordSaleDialogComponent {
 
   readonly submitting = signal(false);
   readonly error = signal<string | null>(null);
-  /** The server refused because the animal is inside a meat withdrawal period; the user may override. */
-  readonly withdrawalWarning = signal(false);
+  /** The animal's medicine withdrawal on the chosen sale date (re-read when the date changes). */
+  readonly withdrawal = signal<AnimalWithdrawalDto | null>(null);
+  private readonly saleDate = toSignal(this.form.controls.date.valueChanges.pipe(startWith(this.form.controls.date.value)), { initialValue: this.form.controls.date.value });
+  /** The sale date is before the meat-safe date: the user must confirm explicitly. */
+  readonly withdrawalApplies = computed(() => meatWithheldOn(this.withdrawal(), this.saleDate()));
+  readonly confirmWithdrawal = signal(false);
+
+  constructor() {
+    this.form.controls.date.valueChanges.pipe(
+      startWith(this.form.controls.date.value),
+      debounceTime(150),
+      distinctUntilChanged(),
+      switchMap(date => this.animalSvc.getWithdrawal(this.data.animalId, date || null).pipe(catchError(() => of(null)))),
+      takeUntil(this.destroy$),
+    ).subscribe(w => this.withdrawal.set(w));
+  }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  submit(allowDuringMeatWithdrawal = false): void {
+  submit(): void {
+    const allowDuringMeatWithdrawal = this.confirmWithdrawal();
+    if (this.withdrawalApplies() && !allowDuringMeatWithdrawal) {
+      this.error.set(this.i18n.t('Tick the confirmation to sell during the withdrawal period.'));
+      return;
+    }
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -63,7 +85,6 @@ export class RecordSaleDialogComponent {
 
     this.submitting.set(true);
     this.error.set(null);
-    this.withdrawalWarning.set(false);
 
     const v = this.form.getRawValue();
     const moneyAccountId: string | null = this.moneyTo.value.moneyAccountId ?? null;
@@ -92,7 +113,12 @@ export class RecordSaleDialogComponent {
         } else {
             const message: string = err.error?.detail || err.error?.title || this.i18n.t('Recording sale failed.');
             this.error.set(message);
-            this.withdrawalWarning.set(message.includes('confirm the sale anyway'));
+            // The server found a meat withdrawal the dialog had not shown yet: show it and ask.
+            if (err.error?.code === 'meat-withdrawal') {
+              this.confirmWithdrawal.set(false);
+              this.animalSvc.getWithdrawal(this.data.animalId, this.form.controls.date.value || null)
+                .pipe(takeUntil(this.destroy$)).subscribe({ next: w => this.withdrawal.set(w), error: () => {} });
+            }
         }
       }
     });

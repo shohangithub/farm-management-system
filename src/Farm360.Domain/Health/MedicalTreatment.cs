@@ -42,6 +42,7 @@ public sealed class MedicalTreatment : AuditableEntity, IAggregateRoot
         InventoryItemId = inventoryItemId;
         ConsumptionQuantity = consumptionQuantity;
         Status = TreatmentStatus.Ongoing;
+        RefreshSafeDates();
     }
 
     public Guid AnimalId { get; private set; }
@@ -57,6 +58,27 @@ public sealed class MedicalTreatment : AuditableEntity, IAggregateRoot
     public string? Notes { get; private set; }
     public Guid? InventoryItemId { get; private set; }
     public decimal? ConsumptionQuantity { get; private set; }
+
+    /// <summary>
+    /// First day the meat / milk is safe again: the last dose (the end date, or the start date of a
+    /// finished treatment) + the withdrawal days. Null when the medicine has no such withdrawal, and
+    /// while a course is still running (the animal stays withheld until it ends; see <see cref="IsWithholding"/>).
+    /// </summary>
+    public DateOnly? MeatSafeFrom { get; private set; }
+    public DateOnly? MilkSafeFrom { get; private set; }
+
+    /// <summary>The course is still running with no end date and the medicine has a withdrawal period.</summary>
+    public bool IsWithholding => LastDoseDate is null && (WithdrawalPeriod.MeatDays > 0 || WithdrawalPeriod.MilkDays > 0);
+
+    /// <summary>The last day medicine was given; null while a course runs with no end date.</summary>
+    public DateOnly? LastDoseDate => EndDate ?? (Status == TreatmentStatus.Ongoing ? null : StartDate);
+
+    private void RefreshSafeDates()
+    {
+        var last = LastDoseDate;
+        MeatSafeFrom = last is { } m && WithdrawalPeriod.MeatDays > 0 ? m.AddDays(WithdrawalPeriod.MeatDays) : null;
+        MilkSafeFrom = last is { } k && WithdrawalPeriod.MilkDays > 0 ? k.AddDays(WithdrawalPeriod.MilkDays) : null;
+    }
 
     public static MedicalTreatment LogTreatment(
         Guid tenantId,
@@ -122,6 +144,7 @@ public sealed class MedicalTreatment : AuditableEntity, IAggregateRoot
         EndDate = endDate;
         Status = TreatmentStatus.Completed;
         if (!string.IsNullOrWhiteSpace(summaryNotes)) Notes = summaryNotes;
+        RefreshSafeDates();
     }
 
     /// <summary>
@@ -141,6 +164,7 @@ public sealed class MedicalTreatment : AuditableEntity, IAggregateRoot
 
         Status = TreatmentStatus.Completed;
         Notes = AppendExitNote(Notes, reason);
+        RefreshSafeDates();
         return true;
     }
 
@@ -158,6 +182,7 @@ public sealed class MedicalTreatment : AuditableEntity, IAggregateRoot
         Notes = cleaned.Length == 0 ? null : cleaned;
         Status = TreatmentStatus.Ongoing;
         EndDate = null;
+        RefreshSafeDates();
         return true;
     }
 
@@ -174,6 +199,7 @@ public sealed class MedicalTreatment : AuditableEntity, IAggregateRoot
     {
         Status = TreatmentStatus.Failed;
         Notes = reason;
+        RefreshSafeDates();
     }
 
     public void UpdateDetails(
@@ -211,5 +237,6 @@ public sealed class MedicalTreatment : AuditableEntity, IAggregateRoot
         Status = status;
         InventoryItemId = inventoryItemId;
         ConsumptionQuantity = consumptionQuantity;
+        RefreshSafeDates();
     }
 }

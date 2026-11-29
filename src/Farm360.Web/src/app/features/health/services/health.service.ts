@@ -81,8 +81,13 @@ export class HealthService {
     return this.http.get<HealthTasksDto>(`${this.apiUrl}/tasks`, { params: new HttpParams().set('farmId', farmId) });
   }
 
-  completeHealthTasks(eventIds: string[], date: string, notes?: string): Observable<void> {
-    return this.http.post<void>(`${this.apiUrl}/tasks/complete`, { eventIds, date, notes });
+  /**
+   * Marks tasks given/done. `doses` = the dose actually given per task when changed by hand;
+   * `allowWithoutStock` = the user saw the stock warning and records anyway.
+   */
+  completeHealthTasks(eventIds: string[], date: string, notes?: string,
+    doses?: { eventId: string; dose: number }[], allowWithoutStock = false): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/tasks/complete`, { eventIds, date, notes, doses: doses?.length ? doses : null, allowWithoutStock });
   }
 
   skipHealthTask(id: string, date: string, reason: string): Observable<void> {

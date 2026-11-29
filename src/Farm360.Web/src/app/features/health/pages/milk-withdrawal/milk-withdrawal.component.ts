@@ -2,7 +2,9 @@ import { Component, inject, ChangeDetectionStrategy, signal, computed, ViewChild
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { HealthService } from '../../services/health.service';
-import { MedicalTreatmentDto, MilkWithdrawalDto } from '../../models/health.models';
+import { MilkWithdrawalDto } from '../../models/health.models';
+import { AnimalService } from '../../../livestock/services/animal.service';
+import { AnimalWithdrawalDto } from '../../../livestock/models/withdrawal.models';
 import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
@@ -22,7 +24,9 @@ import { HealthNavComponent } from '../../components/health-nav/health-nav.compo
 import { forkJoin } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-interface MeatWithdrawalRow { tag: string; medicine: string; startDate: string; safeDate: Date; }
+interface MeatWithdrawalRow { tag: string; medicine: string; startDate: string | null; safeDate: Date | null; }
+/** A milk row with the fields added for health-programme doses (and the server's day-count name). */
+type MilkRow = MilkWithdrawalDto & { source?: 'treatment' | 'task'; ongoing?: boolean; withdrawalDays?: number };
 
 @Component({
   selector: 'app-milk-withdrawal',
@@ -86,7 +90,9 @@ interface MeatWithdrawalRow { tag: string; medicine: string; startDate: string; 
               <td class="px-4 py-3 font-semibold text-gray-900 dark:text-white whitespace-nowrap">{{ r.tag }}</td>
               <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ r.medicine }}</td>
               <td class="px-4 py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">{{ r.startDate | date:'mediumDate' }}</td>
-              <td class="px-4 py-3 font-semibold text-amber-700 dark:text-amber-300 whitespace-nowrap">{{ r.safeDate | date:'mediumDate' }}</td>
+              <td class="px-4 py-3 font-semibold text-amber-700 dark:text-amber-300 whitespace-nowrap">
+                @if (r.safeDate) { {{ r.safeDate | date:'mediumDate' }} } @else { {{ 'Until the treatment ends' | t }} }
+              </td>
             </tr>
           </tbody>
         </table>
@@ -118,9 +124,18 @@ interface MeatWithdrawalRow { tag: string; medicine: string; startDate: string; 
           <tbody>
             <tr *ngFor="let w of withdrawals()" class="border-t border-gray-100 dark:border-gray-700/60">
               <td class="px-4 py-3 font-semibold text-gray-900 dark:text-white whitespace-nowrap">{{ w.animalTag }}</td>
-              <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ w.medicationName }}</td>
+              <td class="px-4 py-3 text-gray-700 dark:text-gray-300">
+                {{ w.medicationName }}
+                <span class="ml-1 inline-flex px-1.5 py-0.5 rounded-full text-[10px] font-semibold"
+                  [ngClass]="w.source === 'task' ? 'bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'">
+                  {{ (w.source === 'task' ? 'Health programme' : 'Treatment') | t }}
+                </span>
+                <span *ngIf="w.withdrawalDays ?? w.milkWithdrawalDays" class="block text-[11px] text-gray-500 dark:text-gray-400">{{ '{days} days' | t: { days: w.withdrawalDays ?? w.milkWithdrawalDays } }}</span>
+              </td>
               <td class="px-4 py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">{{ w.treatmentStartDate | date:'mediumDate' }}</td>
-              <td class="px-4 py-3 font-semibold text-blue-700 dark:text-blue-300 whitespace-nowrap">{{ w.safeToMilkDate | date:'mediumDate' }}</td>
+              <td class="px-4 py-3 font-semibold text-blue-700 dark:text-blue-300 whitespace-nowrap">
+                @if (w.ongoing) { {{ 'Until the treatment ends' | t }} } @else { {{ w.safeToMilkDate | date:'mediumDate' }} }
+              </td>
             </tr>
           </tbody>
         </table>
@@ -134,6 +149,7 @@ interface MeatWithdrawalRow { tag: string; medicine: string; startDate: string; 
 export class MilkWithdrawalComponent {
   private readonly notify = inject(NotificationService);
   private healthService = inject(HealthService);
+  private animalService = inject(AnimalService);
   private contextService = inject(WorkingContextService);
   private pdfExportService = inject(PdfExportService);
   private readonly i18n = inject(I18nService);
@@ -161,37 +177,40 @@ export class MilkWithdrawalComponent {
     toObservable(this.fetchParams).pipe(
       tap(() => { this.isLoading.set(true); this.loadError.set(null); }),
       switchMap(({ farmId }) => !farmId
-        ? of({ milk: [] as MilkWithdrawalDto[], meat: [] as MeatWithdrawalRow[] })
+        ? of({ milk: [] as MilkRow[], meat: [] as MeatWithdrawalRow[] })
         : forkJoin({
             milk: this.healthService.getMilkWithdrawals(farmId),
-            treatments: this.healthService.getTreatments({ farmId, pageNumber: 1, pageSize: 100, sortBy: 'startdate', sortDesc: true })
+            // Meat: treatments and health-programme doses alike, as the server works them out.
+            animals: this.animalService.getFarmWithdrawals(farmId)
           }).pipe(
-            map(({ milk, treatments }) => ({ milk: milk as MilkWithdrawalDto[], meat: this.toMeatRows(treatments.items) })),
+            map(({ milk, animals }) => ({ milk: milk as MilkRow[], meat: this.toMeatRows(animals) })),
             catchError(err => {
               this.loadError.set(parseApiError(err, 'Could not load withdrawal periods.'));
-              return of({ milk: [] as MilkWithdrawalDto[], meat: [] as MeatWithdrawalRow[] });
+              return of({ milk: [] as MilkRow[], meat: [] as MeatWithdrawalRow[] });
             })
           )),
       tap(() => this.isLoading.set(false))
     ),
-    { initialValue: { milk: [] as MilkWithdrawalDto[], meat: [] as MeatWithdrawalRow[] } }
+    { initialValue: { milk: [] as MilkRow[], meat: [] as MeatWithdrawalRow[] } }
   );
 
   readonly withdrawals = computed(() => this.result().milk);
   readonly meatRows = computed(() => this.result().meat);
 
-  private toMeatRows(items: MedicalTreatmentDto[]): MeatWithdrawalRow[] {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+  private toMeatRows(items: AnimalWithdrawalDto[]): MeatWithdrawalRow[] {
     return (items || [])
-      .filter(t => t.meatWithdrawalDays > 0 && !!t.startDate)
-      .map(t => {
-        const safe = new Date(t.startDate);
-        safe.setDate(safe.getDate() + t.meatWithdrawalDays);
-        return { tag: t.animalTag || t.animalId.slice(0, 8), medicine: t.medicationName, startDate: t.startDate, safeDate: safe };
+      .filter(w => w.meatWithheld)
+      .map(w => {
+        const record = w.records.find(r => r.meatDays > 0 && r.medicine === w.meatMedicine) ?? w.records[0];
+        return {
+          tag: w.animalTag,
+          medicine: w.meatMedicine ?? record?.medicine ?? '',
+          startDate: record?.givenOn ?? null,
+          // A course still running has no safe date yet.
+          safeDate: w.meatUntilTreatmentEnds || !w.meatSafeFrom ? null : new Date(w.meatSafeFrom),
+        };
       })
-      .filter(r => r.safeDate >= today)
-      .sort((a, b) => a.safeDate.getTime() - b.safeDate.getTime());
+      .sort((a, b) => (a.safeDate?.getTime() ?? Number.MAX_SAFE_INTEGER) - (b.safeDate?.getTime() ?? Number.MAX_SAFE_INTEGER));
   }
 
   loadWithdrawals() {

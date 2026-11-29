@@ -61,8 +61,7 @@ internal sealed class AssignProtocolToAnimalsCommandHandler : IRequestHandler<As
             var animals = await _animalRepository.GetByIdsAsync(animalIds, cancellationToken);
             foreach (var animal in animals)
             {
-                var fallback = _rules?.For(animal.TenantId, animal.FarmId).FallbackAnimalWeightKg ?? 150m;
-                weights[animal.Id] = Farm360.Application.Health.Tasks.DoseWeight.For(animal.LatestWeightKg, fallback);
+                weights[animal.Id] = Farm360.Application.Health.Tasks.DoseWeight.For(animal.LatestWeightKg);
             }
 
             foreach (var animal in animals)
@@ -83,7 +82,7 @@ internal sealed class AssignProtocolToAnimalsCommandHandler : IRequestHandler<As
             // its kind and repeat, and works a weight-based dose out from the animal's latest weight.
             var weight = weights.TryGetValue(animalId, out var w)
                 ? w
-                : Farm360.Application.Health.Tasks.DoseWeight.For(null, _rules?.Current.FallbackAnimalWeightKg ?? 150m);
+                : Farm360.Application.Health.Tasks.DoseWeight.For(null);
             events.AddRange(Farm360.Application.Health.Tasks.HealthTaskScheduling.BuildEvents(
                 protocol, _tenantService.TenantId, animalId, request.StartDate, weight));
         }

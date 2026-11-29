@@ -54,14 +54,9 @@ public sealed class HealthScheduleFeatureTests
         return clock;
     }
 
-    private static Mock<IFarmBusinessRulesProvider> Rules()
-    {
-        var rules = new Mock<IFarmBusinessRulesProvider>();
-        var values = new FarmBusinessRules { FallbackAnimalWeightKg = 150m };
-        rules.Setup(r => r.Current).Returns(values);
-        rules.Setup(r => r.For(It.IsAny<Guid>(), It.IsAny<Guid?>())).Returns(values);
-        return rules;
-    }
+    /// <summary>The animal was never weighed, so its weight-based dose is entered by hand.</summary>
+    private static HealthTaskCompletionOptions GivenByHand(VaccinationEvent task) =>
+        new(new Dictionary<Guid, decimal> { [task.Id] = 1m });
 
     private sealed record Harness(
         HealthTaskCompletionService Service,
@@ -86,7 +81,7 @@ public sealed class HealthScheduleFeatureTests
         user.Setup(u => u.UserId).Returns(Guid.NewGuid());
         var publisher = new Mock<IPublisher>();
 
-        var service = new HealthTaskCompletionService(repo.Object, animals.Object, Rules().Object, user.Object,
+        var service = new HealthTaskCompletionService(repo.Object, animals.Object, user.Object,
             new Mock<IUnitOfWork>().Object, publisher.Object, Clock().Object);
         return new Harness(service, repo, added, publisher);
     }
@@ -102,15 +97,15 @@ public sealed class HealthScheduleFeatureTests
         var h = Completion(animal, task);
 
         var givenOn = Today.AddDays(-3); // a week late
-        await h.Service.CompleteAsync([task.Id], givenOn, null);
+        await h.Service.CompleteAsync([task.Id], givenOn, null, GivenByHand(task));
 
         task.Status.Should().Be(VaccinationStatus.Completed);
         h.Added.Should().ContainSingle();
         var next = h.Added[0];
         next.ScheduledDate.Should().Be(givenOn.AddDays(90));
         next.PreviousEventId.Should().Be(task.Id);
-        next.DosageQuantity.Should().Be(1m, "an unweighed animal uses the farm's 150 kg fallback");
-        next.DoseWeightEstimated.Should().BeTrue();
+        next.DosageQuantity.Should().BeNull("an unweighed animal gets no guessed dose: weigh it or set the dose by hand");
+        next.DoseWeightEstimated.Should().BeFalse();
         h.Publisher.Verify(p => p.Publish(It.IsAny<Farm360.Domain.Health.Events.VaccinationAdministeredEvent>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -120,10 +115,10 @@ public sealed class HealthScheduleFeatureTests
         var animal = NewAnimal();
         var task = RecurringTask(animal, Today);
         var h = Completion(animal, task);
-        await h.Service.CompleteAsync([task.Id], Today, null);
+        await h.Service.CompleteAsync([task.Id], Today, null, GivenByHand(task));
 
         // A next dose already exists in the chain: no second one.
-        HealthTaskScheduling.NextOccurrence(task, animal, h.Added, DoseWeight.For(null, 150m)).Should().BeNull();
+        HealthTaskScheduling.NextOccurrence(task, animal, h.Added, DoseWeight.For(null)).Should().BeNull();
     }
 
     [Fact]
@@ -148,7 +143,7 @@ public sealed class HealthScheduleFeatureTests
         var h = Completion(animal, task);
 
         // The dose was given before the sale and is entered late: allowed, but no next dose.
-        await h.Service.CompleteAsync([task.Id], Today.AddDays(-4), null);
+        await h.Service.CompleteAsync([task.Id], Today.AddDays(-4), null, GivenByHand(task));
 
         task.Status.Should().Be(VaccinationStatus.Completed);
         h.Added.Should().BeEmpty();
@@ -172,7 +167,7 @@ public sealed class HealthScheduleFeatureTests
         animals.Setup(a => a.GetByIdAsync(animal.Id, It.IsAny<CancellationToken>())).ReturnsAsync(animal);
         var uow = new Mock<IUnitOfWork>();
 
-        var handler = new AnimalExitReversedHealthHandler(repo.Object, treatments.Object, uow.Object, Clock().Object, animals.Object, Rules().Object);
+        var handler = new AnimalExitReversedHealthHandler(repo.Object, treatments.Object, uow.Object, Clock().Object, animals.Object);
         await handler.Handle(new AnimalExitReversedEvent(Guid.NewGuid(), DateTime.UtcNow, animal.Id, TenantGuid, Farm, true,
             Today.AddDays(-150), "mistake", Guid.NewGuid()), CancellationToken.None);
 
@@ -201,7 +196,7 @@ public sealed class HealthScheduleFeatureTests
         animals.Setup(a => a.GetByIdAsync(animal.Id, It.IsAny<CancellationToken>())).ReturnsAsync(animal);
 
         var handler = new AnimalExitReversedHealthHandler(repo.Object, treatments.Object, new Mock<IUnitOfWork>().Object,
-            Clock().Object, animals.Object, Rules().Object);
+            Clock().Object, animals.Object);
         await handler.Handle(new AnimalExitReversedEvent(Guid.NewGuid(), DateTime.UtcNow, animal.Id, TenantGuid, Farm, true,
             Today.AddDays(-20), "mistake", Guid.NewGuid()), CancellationToken.None);
 
@@ -264,7 +259,7 @@ public sealed class HealthScheduleFeatureTests
         var animals = new Mock<IAnimalRepository>();
         animals.Setup(a => a.GetByIdAsync(animal.Id, It.IsAny<CancellationToken>())).ReturnsAsync(animal);
 
-        var handler = new AutoStartHealthProgrammesHandler(repo.Object, animals.Object, Rules().Object, new Mock<IUnitOfWork>().Object,
+        var handler = new AutoStartHealthProgrammesHandler(repo.Object, animals.Object, new Mock<IUnitOfWork>().Object,
             NullLogger<AutoStartHealthProgrammesHandler>.Instance, Clock().Object);
         await handler.Handle(new PurchasedAnimalRegisteredNotification(TenantGuid, Farm, animal.Id, AnimalSpecies.CattleBeef, Today), CancellationToken.None);
 
@@ -273,8 +268,8 @@ public sealed class HealthScheduleFeatureTests
         events.Min(e => e.ScheduledDate).Should().Be(Today);
         events.Max(e => e.ScheduledDate).Should().Be(Today.AddDays(107));
         var fastVet = events.Single(e => e.VaccineName == "Fast Vet");
-        fastVet.DosageQuantity.Should().Be(1m);
-        fastVet.DoseWeightEstimated.Should().BeTrue();
+        fastVet.DosageQuantity.Should().BeNull("a weight-based dose is never worked out from a guessed weight");
+        fastVet.DoseWeightEstimated.Should().BeFalse();
     }
 
     [Fact]
@@ -290,7 +285,7 @@ public sealed class HealthScheduleFeatureTests
         var animals = new Mock<IAnimalRepository>();
         animals.Setup(a => a.GetByIdAsync(animal.Id, It.IsAny<CancellationToken>())).ReturnsAsync(animal);
 
-        var handler = new AutoStartHealthProgrammesHandler(repo.Object, animals.Object, Rules().Object, new Mock<IUnitOfWork>().Object,
+        var handler = new AutoStartHealthProgrammesHandler(repo.Object, animals.Object, new Mock<IUnitOfWork>().Object,
             NullLogger<AutoStartHealthProgrammesHandler>.Instance, Clock().Object);
         // Bought 30 days ago: days 1..23 are more than a week old.
         await handler.Handle(new PurchasedAnimalRegisteredNotification(TenantGuid, Farm, animal.Id, AnimalSpecies.CattleBeef, Today.AddDays(-30)), CancellationToken.None);

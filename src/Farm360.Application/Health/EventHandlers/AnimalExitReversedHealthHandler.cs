@@ -14,8 +14,7 @@ public sealed class AnimalExitReversedHealthHandler(
     IMedicalTreatmentRepository treatments,
     IUnitOfWork unitOfWork,
     IFarmClock? clock = null,
-    Farm360.Domain.Livestock.Repositories.IAnimalRepository? animals = null,
-    IFarmBusinessRulesProvider? rules = null) : INotificationHandler<AnimalExitReversedEvent>
+    Farm360.Domain.Livestock.Repositories.IAnimalRepository? animals = null) : INotificationHandler<AnimalExitReversedEvent>
 {
     private readonly IFarmClock _clock = clock ?? Farm360.Application.Common.Time.FarmClock.System;
 
@@ -43,8 +42,7 @@ public sealed class AnimalExitReversedHealthHandler(
         var animal = animals is null ? null : await animals.GetByIdAsync(notification.AnimalId, cancellationToken);
         if (animal is not null && !animal.HasLeftFarm)
         {
-            var weight = Farm360.Application.Health.Tasks.DoseWeight.For(
-                animal.LatestWeightKg, rules?.For(notification.TenantId, notification.FarmId).FallbackAnimalWeightKg ?? 150m);
+            var weight = Farm360.Application.Health.Tasks.DoseWeight.For(animal.LatestWeightKg);
             var known = doses.ToList();
             foreach (var closed in doses.Where(d => d.IsRecurring && d.ClosedOn is not null).ToList())
             {

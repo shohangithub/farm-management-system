@@ -100,11 +100,16 @@ public sealed class TreatmentWithdrawalReportDefinition : ReportDefinition<Treat
 
     private readonly IMedicalTreatmentRepository _treatments;
     private readonly IAnimalRepository _animals;
+    private readonly Farm360.Application.Health.Withdrawals.IWithdrawalRecordSource? _taskDoses;
 
-    public TreatmentWithdrawalReportDefinition(IMedicalTreatmentRepository treatments, IAnimalRepository animals)
+    public TreatmentWithdrawalReportDefinition(
+        IMedicalTreatmentRepository treatments,
+        IAnimalRepository animals,
+        Farm360.Application.Health.Withdrawals.IWithdrawalRecordSource? taskDoses = null)
     {
         _treatments = treatments;
         _animals = animals;
+        _taskDoses = taskDoses;
     }
 
     public override string Key => "health.treatment-withdrawal";
@@ -147,6 +152,8 @@ public sealed class TreatmentWithdrawalReportDefinition : ReportDefinition<Treat
 
     public override IReadOnlyList<LocalizedText> Notes =>
     [
+        new("Doses given from health programmes (protocol and deworming tasks) are listed with their withdrawal too; their cost is in the stock and animal cost records.",
+            "স্বাস্থ্য কর্মসূচির (প্রোটোকল ও কৃমিনাশক কাজ) দেওয়া মাত্রাও প্রত্যাহারকালসহ দেখানো হয়েছে; এগুলোর খরচ মজুদ ও পশুর খরচের হিসাবে আছে।"),
         new("Each row is one treatment. Section A lists animals on the farm whose meat or milk is not yet safe today, whenever the treatment began.",
             "প্রতিটি সারি একটি চিকিৎসা। ক অংশে খামারে থাকা সেই পশুরা, যাদের মাংস বা দুধ আজও নিরাপদ নয় — চিকিৎসা যখনই শুরু হোক।"),
         new("Safe dates = last dose + the medicine's withdrawal days; a course still running has no safe date yet, so the animal stays withheld until it ends.",
@@ -238,6 +245,41 @@ public sealed class TreatmentWithdrawalReportDefinition : ReportDefinition<Treat
                     t.WithdrawalPeriod.MilkDays > 0 ? position.MilkClearDate : null,
                     StatusText(position, animal, onFarm, bn),
                     inPeriod ? t.CostBdt : null));
+            }
+
+            // Protocol / deworming doses given from Today's tasks carry their withdrawal too.
+            if (_taskDoses is not null)
+            {
+                var doses = await _taskDoses.GetTaskDosesGivenBetweenAsync(farmId, lookFrom, lookTo, cancellationToken).ConfigureAwait(false);
+                foreach (var d in doses)
+                {
+                    animals.TryGetValue(d.AnimalId, out var animal);
+                    var onFarm = animal is not null && animal.IsOnFarmOn(today);
+                    var inPeriod = period.Contains(d.GivenOn);
+                    var position = new WithdrawalPosition(d.GivenOn, d.MeatSafeFrom, d.MilkSafeFrom,
+                        d.MeatSafeFrom is { } meat && today < meat, d.MilkSafeFrom is { } milk && today < milk);
+                    var withheld = onFarm && position.IsWithheld;
+                    if (!withheld && !inPeriod)
+                        continue;
+                    if (inPeriod)
+                        inPeriodCount++;
+                    if (withheld)
+                        withheldAnimals.Add(d.AnimalId);
+
+                    rows.Add(new TreatmentWithdrawalReportRow(
+                        withheld ? withheldSection : periodSection,
+                        animal is null ? "—" : AnimalLabels.Tag(animal, context),
+                        d.GivenOn,
+                        T("Health programme (protocol / deworming)", "স্বাস্থ্য কর্মসূচি (প্রোটোকল / কৃমিনাশক)"),
+                        d.Medicine,
+                        d.Dose ?? 0m,
+                        d.DoseUnit ?? string.Empty,
+                        d.GivenOn,
+                        d.MeatSafeFrom,
+                        d.MilkSafeFrom,
+                        StatusText(position, animal, onFarm, bn),
+                        null));
+                }
             }
 
             IReadOnlyList<TreatmentWithdrawalReportRow> ordered = rows

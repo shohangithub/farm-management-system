@@ -387,7 +387,7 @@ public static class LivestockEndpoints
         CancellationToken cancellationToken)
     {
         await sender.Send(
-            new RecordAnimalDeathCommand(id, request.Cause, request.DeathDate, request.Notes),
+            new RecordAnimalDeathCommand(id, request.Cause, request.DeathDate, request.Notes, request.AllowDuringMeatWithdrawal),
             cancellationToken);
         return Results.NoContent();
     }
@@ -524,7 +524,7 @@ public sealed record SellAnimalRequest(decimal SalePriceBdt, DateOnly SaleDate, 
 public sealed record QuarantineAnimalRequest(string Reason);
 
 /// <summary>Death recording request body.</summary>
-public sealed record RecordDeathRequest(DisposalReason Cause, DateOnly DeathDate, string? Notes);
+public sealed record RecordDeathRequest(DisposalReason Cause, DateOnly DeathDate, string? Notes, bool AllowDuringMeatWithdrawal = false);
 
 /// <summary>Undo sale/death request body.</summary>
 public sealed record ReverseExitRequest(string Reason);

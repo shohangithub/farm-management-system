@@ -96,6 +96,15 @@
               <span *ngIf="step.doseAmount && step.dosePerKg" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
                 <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">monitor_weight</mat-icon>{{ '{dose} {unit} per {kg} kg' | t: { dose: step.doseAmount, unit: ((step.doseUnit || '') | t), kg: step.dosePerKg } }}
               </span>
+              <span *ngIf="step.kind !== 'CareTask' && step.doseMethod === 'WeightBands'" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
+                <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">table_rows</mat-icon>{{ 'Dose by weight table ({rows} rows)' | t: { rows: step.doseBands?.length || 0 } }}
+              </span>
+              <span *ngIf="step.kind !== 'CareTask' && step.doseMethod === 'FromMedicine'" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
+                <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">medication</mat-icon>{{ 'Dose from the medicine leaflet' | t }}
+              </span>
+              <span *ngIf="step.kind !== 'CareTask' && (step.meatWithdrawalDays != null || step.milkWithdrawalDays != null)" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
+                <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">no_food</mat-icon>{{ 'Withdrawal: meat {meat} days · milk {milk} days' | t: { meat: step.meatWithdrawalDays ?? 0, milk: step.milkWithdrawalDays ?? 0 } }}
+              </span>
               <span *ngIf="step.kind !== 'CareTask' && !step.inventoryItemId" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
                 <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">link_off</mat-icon>{{ 'Link your stock item' | t }}
               </span>

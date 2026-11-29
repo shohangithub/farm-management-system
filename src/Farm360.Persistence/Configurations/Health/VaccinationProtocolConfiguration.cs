@@ -60,6 +60,12 @@ public sealed class VaccinationProtocolConfiguration : IEntityTypeConfiguration<
             stepBuilder.Property(s => s.DoseUnit).HasMaxLength(30);
             stepBuilder.Property(s => s.ActionLink).HasMaxLength(50);
             stepBuilder.Ignore(s => s.DoseRule);
+            stepBuilder.Ignore(s => s.OwnDosePlan);
+            stepBuilder.Property(s => s.DoseMethod)
+                .HasConversion<string>()
+                .HasMaxLength(20)
+                .HasDefaultValue(Farm360.Domain.Health.Enums.DoseMethod.Fixed);
+            stepBuilder.Property(s => s.DoseBands).HasMaxLength(Farm360.Domain.Health.DoseBandTable.MaxStoredLength);
         });
     }
 }
