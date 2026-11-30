@@ -94,6 +94,28 @@ public sealed class PurchaseRegisterReportDefinition : ReportDefinition<Purchase
 
     public override LocalizedText Title => new("What We Bought (Purchase Register)", "যা কেনা হয়েছে (ক্রয় রেজিস্টার)");
 
+    public override LocalizedText Question => new("What did we buy, and what do we still owe for it?", "কী কেনা হল, আর তার কত টাকা এখনো বাকি?");
+
+    public override LocalizedText WhenToUse => new(
+        "To check purchases against bills, and see which suppliers still need paying.",
+        "বিলের সাথে কেনাকাটা মেলাতে, আর কোন সরবরাহকারীকে এখনো টাকা দিতে হবে দেখতে।");
+
+    public override int Order => 140;
+
+    public override ReportShelf Shelf => ReportShelf.Farm;
+
+    public override LocalizedText? EmptyMessage => new(
+        "Nothing was bought in this period. Try a longer period.",
+        "এই সময়ে কিছু কেনা হয়নি। সময়কাল বাড়িয়ে দেখুন।");
+
+    protected override IReadOnlyList<ReportKpi<PurchaseRegisterReportRow>> Kpis =>
+    [
+        ReportKpi<PurchaseRegisterReportRow>.Money("Total bought", "মোট কেনা", rows => rows.Sum(r => r.AmountBdt)),
+        ReportKpi<PurchaseRegisterReportRow>.Money("Paid", "পরিশোধ", rows => rows.Sum(r => r.PaidBdt)),
+        ReportKpi<PurchaseRegisterReportRow>.Money("Still owed", "এখনো বাকি", rows => rows.Sum(r => r.OutstandingBdt)),
+        ReportKpi<PurchaseRegisterReportRow>.Count("Purchases", "কেনাকাটা"),
+    ];
+
     public override LocalizedText Description => new(
         "Everything bought in the period — animals, feed, medicine and other stock, equipment — from whom, how much, at what price, and what is still owed.",
         "নির্বাচিত সময়ে যা কেনা হয়েছে — পশু, খাদ্য, ঔষধ ও অন্যান্য মজুদ, সরঞ্জাম — কার কাছ থেকে, কত পরিমাণ, কত দামে, এবং কত বাকি আছে।");

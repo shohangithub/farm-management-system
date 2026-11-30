@@ -77,6 +77,26 @@ public sealed class VaccinationComplianceReportDefinition : ReportDefinition<Vac
 
     public override LocalizedText Title => new("Vaccinations: Given, Due & Overdue", "টিকা: দেওয়া, বাকি ও সময় পেরোনো");
 
+    public override LocalizedText Question => new("Which vaccines were given, and which are due or late?", "কোন টিকা দেওয়া হয়েছে, কোনটা বাকি বা দেরি?");
+
+    public override LocalizedText WhenToUse => new(
+        "Every week, so no animal misses a vaccine.",
+        "প্রতি সপ্তাহে — যাতে কোনো পশুর টিকা বাদ না পড়ে।");
+
+    public override int Order => 110;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No vaccinations were due or given in this period. Set up a vaccination schedule in Health.",
+        "এই সময়ে কোনো টিকা নির্ধারিত বা দেওয়া হয়নি। স্বাস্থ্য পাতায় টিকার সূচি তৈরি করুন।");
+
+    protected override IReadOnlyList<ReportKpi<VaccinationComplianceReportRow>> Kpis =>
+    [
+        ReportKpi<VaccinationComplianceReportRow>.Count("Given", "দেওয়া হয়েছে", rows => rows.Sum(r => r.Given)),
+        ReportKpi<VaccinationComplianceReportRow>.Count("Due soon", "শীঘ্রই দিতে হবে", rows => rows.Sum(r => r.Pending)),
+        ReportKpi<VaccinationComplianceReportRow>.Text("Overdue", "সময় পেরিয়েছে", (rows, lang) => rows.Sum(r => r.Overdue).ToString(System.Globalization.CultureInfo.InvariantCulture), rows => rows.Any(r => r.Overdue > 0) ? ReportTone.Bad : ReportTone.Good),
+        ReportKpi<VaccinationComplianceReportRow>.Percent("Given on time", "সময়মতো দেওয়া", rows => rows.Sum(r => r.OnTime + r.Overdue + (r.Status == VaccinationComplianceStatus.GivenLate ? 1 : 0)) is var due && due > 0 ? (decimal)rows.Sum(r => r.OnTime) / due : null),
+    ];
+
     public override LocalizedText Description => new(
         "Are our animals vaccinated on time? Every dose due in the period, by vaccine schedule: given on time, given late, still to give or overdue, with the on-time rate.",
         "আমাদের পশুরা কি সময়মতো টিকা পাচ্ছে? নির্বাচিত সময়ে প্রতিটি টিকার মাত্রা, টিকা সূচি অনুযায়ী: সময়মতো দেওয়া, দেরিতে দেওয়া, বাকি বা সময় পেরোনো, এবং সময়মতো দেওয়ার হার।");

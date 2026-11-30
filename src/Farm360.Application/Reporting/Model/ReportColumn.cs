@@ -15,7 +15,9 @@ public sealed record ReportColumn(
     float Width,
     bool IsRelativeWidth,
     ReportAggregate Aggregate,
-    bool MergeRepeating = false);
+    bool MergeRepeating = false,
+    bool Secondary = false,
+    LocalizedText? Hint = null);
 
 /// <summary>
 /// Column declaration inside a report definition. Carries a typed accessor so definitions stay
@@ -38,7 +40,9 @@ public sealed class ReportColumn<TRow>
         bool isRelativeWidth,
         ReportAggregate aggregate,
         bool mergeRepeating = false,
-        Func<TRow, string?>? unitOf = null)
+        Func<TRow, string?>? unitOf = null,
+        bool secondary = false,
+        LocalizedText? hint = null)
     {
         Field = field;
         Header = header;
@@ -51,6 +55,8 @@ public sealed class ReportColumn<TRow>
         Aggregate = aggregate;
         MergeRepeating = mergeRepeating;
         UnitOf = unitOf;
+        Secondary = secondary;
+        Hint = hint;
     }
 
     public string Field { get; }
@@ -70,8 +76,28 @@ public sealed class ReportColumn<TRow>
     /// </summary>
     public Func<TRow, string?>? UnitOf { get; }
 
+    /// <summary>
+    /// A detail column: hidden on screen until the reader asks for "more columns". Excel always
+    /// carries every column, so nothing is lost by tucking it away.
+    /// </summary>
+    public bool Secondary { get; }
+
+    /// <summary>
+    /// A plain-language explanation of the heading (a tooltip on screen, a footnote in the PDF).
+    /// When null, the shared <see cref="ReportGlossary"/> supplies one for known jargon (ADG, FCR…).
+    /// </summary>
+    public LocalizedText? Hint { get; }
+
+    /// <summary>This column, moved behind "Show more columns".</summary>
+    public ReportColumn<TRow> More() =>
+        new(Field, Header, Type, Value, Align, Decimals, Width, IsRelativeWidth, Aggregate, MergeRepeating, UnitOf, secondary: true, Hint);
+
+    /// <summary>This column, with a plain explanation of its heading.</summary>
+    public ReportColumn<TRow> Explain(string en, string bn) =>
+        new(Field, Header, Type, Value, Align, Decimals, Width, IsRelativeWidth, Aggregate, MergeRepeating, UnitOf, Secondary, new LocalizedText(en, bn));
+
     public ReportColumn ToDescriptor() =>
-        new(Field, Header, Type, Align, Decimals, Width, IsRelativeWidth, Aggregate, MergeRepeating);
+        new(Field, Header, Type, Align, Decimals, Width, IsRelativeWidth, Aggregate, MergeRepeating, Secondary, Hint ?? ReportGlossary.HintFor(Header));
 
     // ── Factories ───────────────────────────────────────────────────────────
     // Defaults encode the house style: text left, numbers right with fixed decimals.

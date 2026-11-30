@@ -29,6 +29,23 @@ public sealed class TrialBalanceReportDefinition : ReportDefinition<TrialBalance
 
     public override LocalizedText Title => new("Trial Balance", "রেওয়ামিল");
 
+    public override LocalizedText Question => new("Do the books balance?", "হিসাবের দুই দিক কি মেলে?");
+
+    public override LocalizedText WhenToUse => new(
+        "For the accountant, before closing the books.",
+        "হিসাবরক্ষকের জন্য, খাতা বন্ধের আগে।");
+
+    public override int Order => 40;
+
+    public override ReportShelf Shelf => ReportShelf.Accountant;
+
+    protected override IReadOnlyList<ReportKpi<TrialBalanceReportRow>> Kpis =>
+    [
+        ReportKpi<TrialBalanceReportRow>.Money("Total debits", "মোট ডেবিট", rows => rows.Sum(r => r.DebitBdt)),
+        ReportKpi<TrialBalanceReportRow>.Money("Total credits", "মোট ক্রেডিট", rows => rows.Sum(r => r.CreditBdt)),
+        ReportKpi<TrialBalanceReportRow>.Text("Balanced?", "মিলেছে?", (rows, lang) => Math.Abs(rows.Sum(r => r.DebitBdt) - rows.Sum(r => r.CreditBdt)) < 0.01m ? (lang == ReportLanguage.Bn ? "হ্যাঁ" : "Yes") : (lang == ReportLanguage.Bn ? "না" : "No"), rows => Math.Abs(rows.Sum(r => r.DebitBdt) - rows.Sum(r => r.CreditBdt)) < 0.01m ? ReportTone.Good : ReportTone.Bad),
+    ];
+
     public override LocalizedText Description => new(
         "Do the books add up? Every account's balance on a date, on its debit or credit side — total debits must equal total credits.",
         "হিসাব কি মিলছে? নির্দিষ্ট তারিখে প্রতিটি হিসাবের ডেবিট বা ক্রেডিট উদ্বৃত্ত — মোট ডেবিট ও মোট ক্রেডিট সমান হতে হবে।");

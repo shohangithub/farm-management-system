@@ -94,26 +94,6 @@ public class DailyAnimalCostReportTests
     }
 
     [Fact]
-    public async Task Animal_report_lists_every_day_to_today_with_the_running_cost_since_arrival()
-    {
-        var animal = NewAnimal("A-3");
-        _animals.GetByIdAsync(animal.Id, Arg.Any<CancellationToken>()).Returns(animal);
-        _feedDays.Add(new AnimalFeedDay(animal.Id, new DateOnly(2026, 10, 20), 8m, 400m)); // before the period
-        _feedDays.Add(new AnimalFeedDay(animal.Id, new DateOnly(2026, 11, 2), 8m, 420m));
-        _feedDays.Add(new AnimalFeedDay(animal.Id, new DateOnly(2026, 11, 5), 9m, 450m));
-
-        var report = new AnimalDailyCostReportDefinition(_animals, Calculator());
-        var data = await ReportingTestKit.RunAsync(report, ReportingTestKit.Context(
-            new Dictionary<string, string?> { ["animalId"] = animal.Id.ToString(), ["period"] = "current-month" }, today: Today));
-
-        data.TotalRowCount.Should().Be(16, "1 to 16 November; the rest of the month has not happened yet");
-        var rows = data.Rows.ToList();
-        Cell(rows[0], 7).Should().Be(400m, "the running cost starts with what the animal cost before the period");
-        Cell(rows[1], 6).Should().Be(420m);
-        Cell(rows[^1], 7).Should().Be(1_270m);
-    }
-
-    [Fact]
     public async Task Herd_report_shows_head_count_and_cost_per_head_each_day()
     {
         var a = NewAnimal("H-1");

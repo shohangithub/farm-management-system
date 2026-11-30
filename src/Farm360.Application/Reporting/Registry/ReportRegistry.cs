@@ -16,7 +16,23 @@ public sealed record ReportDescriptor(
     string? Permission,
     IReadOnlyList<ReportParameter> Parameters,
     IReadOnlyList<ReportColumn> Columns,
-    PageSetup Page);
+    PageSetup Page)
+{
+    /// <summary>The plain question shown as the heading; <see cref="Title"/> is the formal name under it.</summary>
+    public LocalizedText Question { get; init; } = Title;
+
+    public LocalizedText WhenToUse { get; init; } = new(string.Empty, string.Empty);
+
+    public ReportShelf Shelf { get; init; }
+
+    public int Order { get; init; }
+
+    /// <summary>Retired report codes that now open this report, with the parameters each one implies.</summary>
+    public IReadOnlyList<ReportAliasDescriptor> Aliases { get; init; } = [];
+}
+
+/// <summary>An old report code and the parameters it sets on the report that replaced it.</summary>
+public sealed record ReportAliasDescriptor(string Key, IReadOnlyDictionary<string, string> Parameters);
 
 public interface IReportRegistry
 {
@@ -27,6 +43,9 @@ public interface IReportRegistry
     IReportDefinition Get(string key);
 
     ReportDescriptor Describe(string key);
+
+    /// <summary>The current code for <paramref name="key"/>: itself, or the report an old code now opens.</summary>
+    string Canonical(string key);
 }
 
 /// <summary>
@@ -66,17 +85,29 @@ public sealed class ReportRegistry : IReportRegistry
 
         _definitions = new ReadOnlyDictionary<string, IReportDefinition>(map);
 
+        foreach (var alias in ReportAliases.All)
+        {
+            if (map.ContainsKey(alias.OldKey))
+            {
+                throw new InvalidOperationException($"Report code '{alias.OldKey}' is both a report and an alias.");
+            }
+        }
+
         All = map.Values
             .Select(Describe)
-            .OrderBy(d => d.Category)
+            .OrderBy(d => d.Shelf)
+            .ThenBy(d => d.Order)
             .ThenBy(d => d.Title.En, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
 
     public IReadOnlyList<ReportDescriptor> All { get; }
 
+    /// <summary>Finds a report by its code, or by an old code that now opens it.</summary>
     public bool TryGet(string key, out IReportDefinition definition) =>
-        _definitions.TryGetValue(key ?? string.Empty, out definition!);
+        _definitions.TryGetValue(Canonical(key ?? string.Empty), out definition!);
+
+    public string Canonical(string key) => ReportAliases.Find(key)?.NewKey ?? key;
 
     public IReportDefinition Get(string key) =>
         TryGet(key, out var definition)
@@ -86,7 +117,17 @@ public sealed class ReportRegistry : IReportRegistry
     public ReportDescriptor Describe(string key) => Describe(Get(key));
 
     private static ReportDescriptor Describe(IReportDefinition d) =>
-        new(d.Key, d.Title, d.Description, d.Category, d.Permission, d.Parameters, d.ColumnDescriptors, d.Page);
+        new(d.Key, d.Title, d.Description, d.Category, d.Permission, d.Parameters, d.ColumnDescriptors, d.Page)
+        {
+            Question = d.Question,
+            WhenToUse = d.WhenToUse,
+            Shelf = d.Shelf,
+            Order = d.Order,
+            Aliases = ReportAliases.All
+                .Where(a => string.Equals(a.NewKey, d.Key, StringComparison.OrdinalIgnoreCase))
+                .Select(a => new ReportAliasDescriptor(a.OldKey, a.Parameters))
+                .ToList(),
+        };
 }
 
 public sealed class ReportNotFoundException : Exception

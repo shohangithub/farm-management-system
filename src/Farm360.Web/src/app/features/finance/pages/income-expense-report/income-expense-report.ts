@@ -220,7 +220,7 @@ export class IncomeExpenseReportComponent {
     const { from, to } = this.currentRange();
     this.exporting.set(format);
     this.reports
-      .export('finance.income-expense', format, { parameters: { farmId: farmId ?? null, period: `${from}..${to}` } })
+      .export('finance.cash-book', format, { parameters: { farmId: farmId ?? null, period: `${from}..${to}` } })
       .subscribe({
         next: res => {
           if (res.body) {

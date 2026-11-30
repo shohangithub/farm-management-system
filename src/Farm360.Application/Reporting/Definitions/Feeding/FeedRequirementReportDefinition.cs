@@ -37,6 +37,25 @@ public sealed class FeedRequirementReportDefinition : ReportDefinition<FeedRequi
 
     public override LocalizedText Title => new("Feed Purchase Plan", "খাদ্য ক্রয় পরিকল্পনা");
 
+    public override LocalizedText Question => new("How much feed do we need to buy?", "কত খাদ্য কিনতে হবে?");
+
+    public override LocalizedText WhenToUse => new(
+        "Before going to the market: what the herd will eat, what is in the store and what to buy.",
+        "বাজারে যাওয়ার আগে: পাল কত খাবে, গুদামে কত আছে আর কত কিনতে হবে।");
+
+    public override int Order => 80;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No animal has a feeding plan yet, so nothing can be planned. Assign a feed chart first.",
+        "কোনো পশুর খাদ্য পরিকল্পনা নেই, তাই হিসাব করা যায়নি। আগে খাদ্য তালিকা দিন।");
+
+    protected override IReadOnlyList<ReportKpi<FeedRequirementReportRow>> Kpis =>
+    [
+        ReportKpi<FeedRequirementReportRow>.Money("Cost to buy", "কেনার খরচ", rows => rows.Where(r => r.ToBuy is > 0m).Sum(r => r.CostBdt)),
+        ReportKpi<FeedRequirementReportRow>.Count("Items to buy", "কিনতে হবে", rows => rows.Count(r => r.ToBuy is > 0m)),
+        ReportKpi<FeedRequirementReportRow>.Count("Items already in stock", "মজুদে আছে", rows => rows.Count(r => r.ToBuy is not > 0m && r.InStock is > 0m)),
+    ];
+
     public override LocalizedText Description => new(
         "What feed will I need for the next 7–60 days, how much is already in stock, and what must I buy?",
         "আগামী ৭–৬০ দিনে কত খাদ্য লাগবে, মজুদে কত আছে, আর কত কিনতে হবে?");

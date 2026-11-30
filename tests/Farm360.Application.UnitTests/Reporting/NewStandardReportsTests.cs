@@ -184,7 +184,7 @@ public class BatchPerformanceTests
         m.HeadStart.Should().Be(2);
         m.FeedCostPerHeadDayBdt.Should().Be(decimal.Round(1_350m / 60m, 2));
 
-        BatchPerformanceReportDefinition.ToRow("B1", m, bn: false).Flags.Should().Contain("1 of 2 not weighed twice");
+        BatchReportDefinition.ToRow("B1", m, null, bn: false).Flags.Should().Contain("1 of 2 not weighed twice");
     }
 
     [Fact]
@@ -256,50 +256,6 @@ public class MortalityRateTests
     private static Animal NewAnimal(string tag) =>
         Animal.Create(TenantId, FarmId, AnimalTag.Create(tag, TagType.EarTag), AnimalSpecies.CattleBeef,
             Guid.NewGuid(), AnimalSex.Male, new DateOnly(2025, 1, 1), AcquisitionType.Purchased, new DateOnly(2026, 1, 1), 50_000m, null);
-}
-
-public class SalesRegisterTests
-{
-    private static readonly Guid TenantId = Guid.NewGuid();
-    private static readonly Guid FarmId = Guid.NewGuid();
-
-    [Fact]
-    public void Profit_is_price_less_cost_to_date_and_price_per_kg_uses_the_sale_weight()
-    {
-        var animal = NewAnimal();
-        animal.Sell(120_000m, new DateOnly(2026, 11, 10), Guid.NewGuid(), "Abdul", 400m);
-
-        var row = SalesRegisterReportDefinition.AnimalSaleRow("1", animal, "Sahiwal", 95_500m, null, ReportLanguage.En);
-
-        row.PriceBdt.Should().Be(120_000m);
-        row.CostToDateBdt.Should().Be(95_500m);
-        row.ProfitBdt.Should().Be(24_500m);
-        row.PricePerKgBdt.Should().Be(300m);
-        row.Buyer.Should().Be("Abdul");
-        row.Terms.Should().Be("Cash");
-        row.OutstandingBdt.Should().Be(0m);
-    }
-
-    [Fact]
-    public void A_loss_is_negative_and_a_credit_sale_shows_what_the_buyer_still_owes()
-    {
-        var animal = NewAnimal();
-        animal.Sell(80_000m, new DateOnly(2026, 11, 10), Guid.NewGuid(), null, null);
-        var bill = TradeBill.Create(TenantId, FarmId, TradeBillKind.Receivable, "Walk-in", animal.Id, TransactionCategory.AnimalSale,
-            80_000m, new DateOnly(2026, 11, 10), null, "INV-1", "sale");
-        bill.ApplyPayment(30_000m);
-
-        var row = SalesRegisterReportDefinition.AnimalSaleRow("1", animal, "Local", 90_000m, bill, ReportLanguage.En);
-
-        row.ProfitBdt.Should().Be(-10_000m);
-        row.PricePerKgBdt.Should().BeNull("no sale weight was recorded, so no rate is invented");
-        row.Terms.Should().Be("Credit");
-        row.OutstandingBdt.Should().Be(50_000m);
-    }
-
-    private static Animal NewAnimal() =>
-        Animal.Create(TenantId, FarmId, AnimalTag.Create("BD-0042", TagType.EarTag), AnimalSpecies.CattleBeef,
-            Guid.NewGuid(), AnimalSex.Male, new DateOnly(2025, 1, 1), AcquisitionType.Purchased, new DateOnly(2026, 1, 1), 60_000m, null);
 }
 
 public class TreatmentWithdrawalTests

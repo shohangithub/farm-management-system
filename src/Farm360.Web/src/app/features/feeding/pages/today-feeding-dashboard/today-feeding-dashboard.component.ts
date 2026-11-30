@@ -97,7 +97,7 @@ type ViewMode = 'cows' | 'grouped' | 'list';
         </button>
 
         <!-- Printable daily feeding report for the chosen date -->
-        <a routerLink="/reports/feeding.daily-workflow"
+        <a routerLink="/reports/feeding.feeding-record"
           [queryParams]="{ period: selectedDate() + '..' + selectedDate(), autoRun: 'true' }"
           [matTooltip]="'Open the daily feeding report for this date' | t"
           class="min-h-11 sm:min-h-10 px-4 text-xs font-bold text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 rounded-xl transition-colors inline-flex items-center justify-center gap-2 text-center leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900">

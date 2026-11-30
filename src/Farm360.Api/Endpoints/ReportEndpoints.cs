@@ -35,7 +35,28 @@ public sealed record ReportCatalogItemResponse(
     IReadOnlyList<ReportParameter> Parameters,
     string DescriptionBn = "",
     string? Permission = null,
-    bool CanExport = false);
+    bool CanExport = false)
+{
+    /// <summary>The plain question the report answers, shown as its heading (the title is the formal name under it).</summary>
+    public string Question { get; init; } = Title;
+
+    public string QuestionBn { get; init; } = TitleBn;
+
+    public string WhenToUse { get; init; } = string.Empty;
+
+    public string WhenToUseBn { get; init; } = string.Empty;
+
+    /// <summary>Catalogue shelf: Farm, Money, Accountant or Advanced.</summary>
+    public string Shelf { get; init; } = "Farm";
+
+    public int Order { get; init; }
+
+    /// <summary>Column headings with their plain explanations and whether they are detail ("more") columns.</summary>
+    public IReadOnlyList<ReportColumn> Columns { get; init; } = [];
+
+    /// <summary>Retired codes that now open this report, with the parameters each implies.</summary>
+    public IReadOnlyList<ReportAliasDescriptor> Aliases { get; init; } = [];
+}
 
 public sealed record ReportRunHistoryResponse(
     Guid Id,
@@ -108,7 +129,17 @@ public static class ReportEndpoints
                 d.Parameters,
                 d.Description.Bn,
                 d.Permission,
-                canExport))
+                canExport)
+            {
+                Question = d.Question.En,
+                QuestionBn = d.Question.Bn,
+                WhenToUse = d.WhenToUse.En,
+                WhenToUseBn = d.WhenToUse.Bn,
+                Shelf = d.Shelf.ToString(),
+                Order = d.Order,
+                Columns = d.Columns,
+                Aliases = d.Aliases,
+            })
             .ToList();
 
         return Results.Ok(items);
@@ -201,8 +232,9 @@ public static class ReportEndpoints
 
         // Only runs of reports the caller can still run: the parameters of a finance report are
         // finance data too.
+        // A run saved under a retired code belongs to the report that replaced it.
         var permitted = (await reports.GetCatalogAsync(cancellationToken))
-            .Select(d => d.Key)
+            .SelectMany(d => d.Aliases.Select(a => a.Key).Prepend(d.Key))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         return Results.Ok(history

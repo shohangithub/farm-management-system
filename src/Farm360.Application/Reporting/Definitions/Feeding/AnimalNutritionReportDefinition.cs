@@ -21,6 +21,28 @@ public sealed class AnimalNutritionReportDefinition : ReportDefinition<Nutrition
 
     public override LocalizedText Title => new("Nutrition & Growth Report", "পুষ্টি ও বৃদ্ধি প্রতিবেদন");
 
+    public override LocalizedText Question => new("Is this animal getting enough nutrition?", "পশুটি কি যথেষ্ট পুষ্টি পাচ্ছে?");
+
+    public override LocalizedText WhenToUse => new(
+        "To fine-tune one animal's ration: dry matter, protein and energy against its needs.",
+        "একটি পশুর রেশন ঠিক করতে: চাহিদার তুলনায় শুষ্ক পদার্থ, প্রোটিন ও শক্তি।");
+
+    public override int Order => 10;
+
+    public override ReportShelf Shelf => ReportShelf.Advanced;
+
+    public override LocalizedText? EmptyMessage => new(
+        "This animal was not fed in this period, so there is nothing to measure.",
+        "এই সময়ে পশুটিকে খাওয়ানো হয়নি, তাই মাপার কিছু নেই।");
+
+    protected override IReadOnlyList<ReportKpi<NutritionDayDto>> Kpis =>
+    [
+        ReportKpi<NutritionDayDto>.Count("Days fed", "খাওয়ানোর দিন", rows => rows.Count(r => r.FeedKg > 0m)),
+        ReportKpi<NutritionDayDto>.Number("Feed per day", "দৈনিক খাদ্য", rows => rows.Count(r => r.FeedKg > 0m) is var d && d > 0 ? rows.Sum(r => r.FeedKg) / d : null, 1, " kg", " কেজি"),
+        ReportKpi<NutritionDayDto>.Number("Dry matter per day (DM)", "দৈনিক শুষ্ক পদার্থ (DM)", rows => rows.Count(r => r.FeedKg > 0m) is var d && d > 0 ? rows.Sum(r => r.DryMatterKg) / d : null, 1, " kg", " কেজি"),
+        ReportKpi<NutritionDayDto>.Percent("Protein vs need (CP)", "চাহিদার তুলনায় প্রোটিন (CP)", rows => rows.Where(r => r.ProteinPercentOfNeed is not null).Select(r => r.ProteinPercentOfNeed!.Value).DefaultIfEmpty().Average() is var p && p > 0m ? p / 100m : null),
+    ];
+
     public override LocalizedText Description => new(
         "Is this animal getting enough? Day by day, the protein, energy and dry matter it ate against what an animal of its weight needs, with its weight gain over the period.",
         "পশুটি কি যথেষ্ট খাচ্ছে? প্রতিদিন সে কত প্রোটিন, শক্তি ও শুষ্ক পদার্থ খেয়েছে আর তার ওজন অনুযায়ী কত দরকার, এবং এই সময়ে তার ওজন কত বেড়েছে।");

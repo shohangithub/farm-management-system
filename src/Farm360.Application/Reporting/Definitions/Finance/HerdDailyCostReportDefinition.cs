@@ -43,6 +43,28 @@ public sealed class HerdDailyCostReportDefinition : ReportDefinition<HerdDailyCo
 
     public override LocalizedText Title => new("Daily Cost of the Herd", "পুরো পালের দৈনিক খরচ");
 
+    public override LocalizedText Question => new("What does the whole herd cost us each day?", "পুরো পালের জন্য প্রতিদিন কত খরচ হচ্ছে?");
+
+    public override LocalizedText WhenToUse => new(
+        "To watch the daily running cost of the farm and spot expensive days.",
+        "খামারের দৈনিক চলতি খরচ দেখতে ও বেশি খরচের দিন খুঁজতে।");
+
+    public override int Order => 30;
+
+    public override ReportShelf Shelf => ReportShelf.Advanced;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No animals were on the farm in this period.",
+        "এই সময়ে খামারে কোনো পশু ছিল না।");
+
+    protected override IReadOnlyList<ReportKpi<HerdDailyCostReportRow>> Kpis =>
+    [
+        ReportKpi<HerdDailyCostReportRow>.Money("Total cost", "মোট খরচ", rows => rows.Sum(r => r.TotalBdt)),
+        ReportKpi<HerdDailyCostReportRow>.Money("Average per day", "দৈনিক গড়", rows => rows.Count == 0 ? null : rows.Sum(r => r.TotalBdt) / rows.Count),
+        ReportKpi<HerdDailyCostReportRow>.Money("Per animal per day", "পশুপ্রতি দৈনিক", rows => rows.Sum(r => r.HeadCount) is var h && h > 0 ? rows.Sum(r => r.TotalBdt) / h : null),
+        ReportKpi<HerdDailyCostReportRow>.Percent("Feed share of cost", "খরচে খাদ্যের অংশ", rows => rows.Sum(r => r.TotalBdt) is var t && t > 0m ? rows.Sum(r => r.FeedBdt) / t : null),
+    ];
+
     public override LocalizedText Description => new(
         "How much the whole herd (or one batch) cost each day — feed, vet & medicine, labour and overhead — and what that comes to per animal.",
         "পুরো পাল (বা একটি ব্যাচ) প্রতিদিন কত খরচ করেছে — খাদ্য, চিকিৎসা ও ওষুধ, শ্রম ও পরোক্ষ খরচ — এবং পশুপ্রতি কত পড়েছে।");

@@ -49,7 +49,13 @@ public sealed class ReportSweepTests(SqlServerFixture fixture, ITestOutputHelper
 #pragma warning disable CA1849
         var catalog = await host.InScopeAsync(sp => Task.FromResult(sp.GetRequiredService<IReportExecutionService>().GetCatalog()));
 #pragma warning restore CA1849
-        catalog.Count.Should().BeGreaterThan(30);
+        catalog.Should().HaveCount(27, "22 everyday reports plus the five accountant statements, the three advanced ones included");
+        catalog.Where(r => r.Shelf == ReportShelf.Advanced).Select(r => r.Key).Should().BeEquivalentTo(
+            ["feeding.nutrition-growth", "feeding.plans-cost-projection", "finance.herd-daily-cost"]);
+        catalog.Where(r => r.Shelf == ReportShelf.Accountant).Should().HaveCount(5);
+        catalog.Should().OnlyContain(r => !string.IsNullOrWhiteSpace(r.Question.Bn) && r.Question.En != r.Title.En,
+            "every report asks its plain question, with the formal name kept as the subtitle");
+        catalog.Should().OnlyContain(r => !string.IsNullOrWhiteSpace(r.WhenToUse.En) && !string.IsNullOrWhiteSpace(r.WhenToUse.Bn));
 
         var problems = new List<string>();
         foreach (var report in catalog)
@@ -64,6 +70,8 @@ public sealed class ReportSweepTests(SqlServerFixture fixture, ITestOutputHelper
                     {
                         var data = await host.InScopeAsync(sp => sp.GetRequiredService<IReportExecutionService>().RunAsync(request));
                         Check(data, label, problems);
+                        if (data.TotalRowCount > 0 && (data.Summary is null || data.Summary.Figures.Count < 3))
+                            problems.Add($"{label}: fewer than three headline cards");
                         JsonSerializer.Serialize(data).Should().NotBeNullOrEmpty();
 
                         foreach (var format in new[] { ReportExportFormat.Pdf, ReportExportFormat.Xlsx })
@@ -80,6 +88,47 @@ public sealed class ReportSweepTests(SqlServerFixture fixture, ITestOutputHelper
                         problems.Add($"{label}: threw {ex.GetType().Name}: {ex.Message}");
                     }
                 }
+            }
+        }
+
+        foreach (var p in problems)
+            output.WriteLine(p);
+        problems.Should().BeEmpty();
+    }
+
+    /// <summary>Every retired report code still runs — as the report that replaced it — on screen and as a PDF.</summary>
+    [SqlServerFact]
+    public async Task EveryOldReportCodeOpensItsReplacement()
+    {
+        await using var host = await ScenarioHost.CreateAsync(fixture.ConnectionString);
+        var s = new FarmYearScenario(host);
+        await s.RunAsync();
+
+#pragma warning disable CA1849
+        var catalog = await host.InScopeAsync(sp => Task.FromResult(sp.GetRequiredService<IReportExecutionService>().GetCatalog()));
+#pragma warning restore CA1849
+        var problems = new List<string>();
+        foreach (var alias in ReportAliases.All)
+        {
+            var target = catalog.Single(r => r.Key == alias.NewKey);
+            target.Aliases.Should().Contain(a => a.Key == alias.OldKey, "the catalogue lists the old code so the web can redirect it");
+            var parameters = ParameterSets(target, s).First();
+            foreach (var name in alias.Parameters.Keys)
+                parameters.Remove(name);
+            try
+            {
+                var data = await host.InScopeAsync(sp => sp.GetRequiredService<IReportExecutionService>().RunAsync(new ReportRequest(alias.OldKey, parameters)));
+                if (data.Key != alias.NewKey)
+                    problems.Add($"{alias.OldKey}: ran as {data.Key}, not {alias.NewKey}");
+                var pdf = await host.InScopeAsync(sp => sp.GetRequiredService<IReportExecutionService>().ExportAsync(new ReportRequest(alias.OldKey, parameters), ReportExportFormat.Pdf));
+                if (pdf.Content.Length == 0)
+                    problems.Add($"{alias.OldKey}: empty PDF");
+            }
+#pragma warning disable CA1031
+            catch (Exception ex)
+#pragma warning restore CA1031
+            {
+                problems.Add($"{alias.OldKey}: threw {ex.GetType().Name}: {ex.Message}");
             }
         }
 
@@ -121,6 +170,23 @@ public sealed class ReportSweepTests(SqlServerFixture fixture, ITestOutputHelper
             }
 
             yield return set;
+
+            // The options that change what a merged report shows: every one must run and add up.
+            foreach (var p in report.Parameters)
+            {
+                if (p.Type == ReportParameterType.Boolean && p.DefaultValue != "true")
+                    yield return new Dictionary<string, string?>(set, StringComparer.OrdinalIgnoreCase) { [p.Name] = "true" };
+                if (p.Type == ReportParameterType.Select && p.Options is { Count: > 1 } && p.Name is "sortBy" or "groupBy")
+                {
+                    foreach (var option in p.Options.Where(o => o.Value != p.DefaultValue))
+                        yield return new Dictionary<string, string?>(set, StringComparer.OrdinalIgnoreCase) { [p.Name] = option.Value };
+                }
+
+                if (p.Type is ReportParameterType.MoneyAccount or ReportParameterType.InventoryItem && !p.Required)
+                    yield return new Dictionary<string, string?>(set, StringComparer.OrdinalIgnoreCase) { [p.Name] = null };
+                if (p.Type == ReportParameterType.Animal && !p.Required && animal == Guid.Empty)
+                    yield return new Dictionary<string, string?>(set, StringComparer.OrdinalIgnoreCase) { [p.Name] = s.A1.ToString() };
+            }
         }
     }
 

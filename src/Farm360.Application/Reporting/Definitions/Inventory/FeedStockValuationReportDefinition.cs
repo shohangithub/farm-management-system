@@ -35,6 +35,26 @@ public sealed class FeedStockValuationReportDefinition : ReportDefinition<Invent
 
     public override LocalizedText Title => new("Stock on Hand & Value", "বর্তমান মজুদ ও মূল্য");
 
+    public override LocalizedText Question => new("What is in the store, and what is it worth?", "গুদামে কী আছে, আর তার দাম কত?");
+
+    public override LocalizedText WhenToUse => new(
+        "To check the store, plan buying, or value the stock at month end.",
+        "গুদাম মেলাতে, কেনার পরিকল্পনা করতে বা মাস শেষে মজুদের মূল্য জানতে।");
+
+    public override int Order => 90;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No stock items are set up for this farm yet. Add feed, medicine or supplies in Inventory.",
+        "এই খামারে এখনো কোনো মজুদ উপকরণ নেই। মজুদ পাতায় খাদ্য, ওষুধ বা সামগ্রী যোগ করুন।");
+
+    protected override IReadOnlyList<ReportKpi<InventoryStockValuationReportRow>> Kpis =>
+    [
+        ReportKpi<InventoryStockValuationReportRow>.Money("Stock value", "মজুদের মূল্য", rows => rows.Sum(r => r.TotalValueBdt)),
+        ReportKpi<InventoryStockValuationReportRow>.Count("Items", "উপকরণ"),
+        ReportKpi<InventoryStockValuationReportRow>.Count("Low — reorder", "কম — অর্ডার দিন", rows => rows.Count(r => r.Status is "Low — reorder" or "কম — অর্ডার দিন")),
+        ReportKpi<InventoryStockValuationReportRow>.Count("Out of stock", "মজুদ শেষ", rows => rows.Count(r => r.Status is "Out of stock" or "মজুদ শেষ")),
+    ];
+
     public override LocalizedText Description => new(
         "How much of each item is in stock now, what it is worth, and which items need reordering.",
         "এখন প্রতিটি উপকরণ কত মজুদ আছে, তার মূল্য কত, এবং কোনগুলো আবার অর্ডার করতে হবে।");

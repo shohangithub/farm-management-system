@@ -86,6 +86,7 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
 {
     private const string Fy = "2025-07-01..2026-06-30";
     private static readonly string[] BalanceSections = ["Assets", "Liabilities", "Equity"];
+    private static readonly decimal[] AccountMovements = [208_000m, 311_000m];
     private static readonly DateTime From = new(2025, 7, 1);
     private static readonly DateTime To = new(2026, 6, 30);
 
@@ -171,13 +172,15 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
         N(investorPnl, "NetFarmProfitBdt").Should().Be(47_600m);
         N(investorPnl, "DistributableProfitBdt").Should().Be(45_220m);
 
-        // Report engine versions of the statements.
-        (await GrandTotal(host, "finance.income-statement", "amount", ("farmId", s.FarmId), ("fromDate", "2025-07-01"), ("toDate", "2026-06-30")))
+        // Report engine versions of the statements: the merged Profit & Loss, and the old codes that now open it.
+        (await GrandTotal(host, "finance.profit-loss", "amount", ("farmId", s.FarmId), ("period", Fy)))
             .Should().Be(47_600m);
+        (await GrandTotal(host, "finance.income-statement", "amount", ("farmId", s.FarmId), ("fromDate", "2025-07-01"), ("toDate", "2026-06-30")))
+            .Should().Be(47_600m, "the old statement code opens Profit & Loss for the same dates");
         var monthlyReports = 0m;
         for (var m = new DateOnly(2025, 7, 1); m <= new DateOnly(2026, 6, 1); m = m.AddMonths(1))
             monthlyReports += await GrandTotal(host, "finance.monthly-pnl", "amount", ("farmId", s.FarmId), ("year", m.Year), ("month", m.Month));
-        monthlyReports.Should().Be(47_600m);
+        monthlyReports.Should().Be(47_600m, "the old monthly code opens Profit & Loss for that month");
         (await RowValue(host, "finance.full-accounts", "item", "NET OPERATING PROFIT", "amount", ("farmId", s.FarmId), ("period", Fy)))
             .Should().Be(47_600m);
         var trialReport = await Run(host, "finance.trial-balance", ("farmId", s.FarmId), ("asOfDate", "2026-06-30"));
@@ -195,8 +198,11 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
         (cashBook.ClosingBdt + bankBook.ClosingBdt).Should().Be(bs["1010"]);
         var accounts = await host.SendAsync(new GetMoneyAccountsQuery(host.TenantId, s.FarmId));
         accounts.Sum(a => a.BalanceBdt).Should().Be(529_000m);
-        var cashBookReport = await Run(host, "finance.money-account-cash-book", ("farmId", s.FarmId), ("accountId", s.BankAccountId), ("period", Fy));
+        var cashBookReport = await Run(host, "finance.cash-book", ("farmId", s.FarmId), ("accountId", s.BankAccountId), ("period", Fy));
         (Total(cashBookReport, "in") - Total(cashBookReport, "out")).Should().Be(311_000m);
+        var oldCashBook = await Run(host, "finance.money-account-cash-book", ("farmId", s.FarmId), ("accountId", s.BankAccountId), ("period", Fy));
+        oldCashBook.Key.Should().Be("finance.cash-book");
+        (Total(oldCashBook, "in") - Total(oldCashBook, "out")).Should().Be(311_000m);
 
         // ── Partners: time-weighted shares of the distributable profit ─────
         var allocation = J(await host.SendAsync(new GetPartnerProfitAllocationQuery(s.FarmId, FarmYearScenario.YearStart, FarmYearScenario.YearEnd)));
@@ -224,8 +230,9 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
         a1.ProfitLossBdt.Should().Be(52_100m);
         a2.TotalCostBdt.Should().Be(86_900m);
         a2.ProfitLossBdt.Should().Be(63_100m);
-        (await GrandTotal(host, "finance.animal-cost-ledger", "amount", ("animalId", s.A1))).Should().Be(67_900m);
-        var sold = await Run(host, "finance.sold-animals-profit", ("farmId", s.FarmId), ("period", Fy));
+        (await GrandTotal(host, "livestock.animal-report", "cost", ("animalId", s.A1))).Should().Be(67_900m, "the animal report's cost is the cost book");
+        (await GrandTotal(host, "finance.animal-cost-ledger", "cost", ("animalId", s.A1))).Should().Be(67_900m, "the old cost-to-date code opens the animal report");
+        var sold = await Run(host, "finance.sales-profit", ("farmId", s.FarmId), ("period", Fy));
         Total(sold, "purchase").Should().Be(Line(income, "5000"), "the purchase cost of animals sold is the ledger's cost of animals sold");
         Total(sold, "profit").Should().Be(52_100m + 63_100m);
         Total(sold, "labour").Should().Be(12_000m, "August's wages, shared over A1 and A2");
@@ -234,6 +241,8 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
         Row(sold, "animal", "A-002", "profit").Should().Be(63_100m);
         (Row(sold, "animal", "A-001", "feed") + Row(sold, "animal", "A-002", "feed")).Should().Be(1_800m);
         Row(sold, "animal", "A-001", "vet").Should().Be(1_000m);
+        var oldSold = await Run(host, "finance.sold-animals-profit", ("farmId", s.FarmId), ("period", Fy));
+        Total(oldSold, "profit").Should().Be(Total(sold, "profit"), "the old sold-animals code opens Sales & Profit");
 
         // ── Batch P&L: A4 has no weight yet, so it is carried at its purchase cost, not at 0 ──
         var batch = await host.SendAsync(new GetBatchPnLReportQuery(s.FarmId, s.BatchId));
@@ -244,8 +253,13 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
         batch.UnweighedAtCostAnimals.Should().Be(1);
         batch.UnrealisedValueBdt.Should().Be(40_000m);
         batch.EstimatedTotalProfitBdt.Should().Be(64_300m);
-        (await RowValue(host, "finance.batch-pnl", "lineItem", "Expected profit", "amount", ("farmId", s.FarmId), ("batchId", s.BatchId)))
-            .Should().Be(64_300m);
+        var batchReport = await Run(host, "livestock.batch-report", ("farmId", s.FarmId), ("batchId", s.BatchId), ("period", Fy));
+        Row(batchReport, "batch", "Eid 2026", "expectedProfit").Should().Be(64_300m);
+        Row(batchReport, "batch", "Eid 2026", "profit").Should().Be(24_300m);
+        Row(batchReport, "batch", "Eid 2026", "cost").Should().Be(245_700m);
+        Row(batchReport, "batch", "Eid 2026", "income").Should().Be(270_000m);
+        (await RowValue(host, "finance.batch-pnl", "batch", "Eid 2026", "expectedProfit", ("farmId", s.FarmId), ("batchId", s.BatchId)))
+            .Should().Be(64_300m, "the old batch P&L code opens the batch report");
     }
 
     [SqlServerFact]
@@ -280,6 +294,91 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
         N(allocation, "DistributableProfitBdt").Should().Be(44_935m);
         var a = await off.SendAsync(new GetPartnerStatementQuery(s.FarmId, s.PartnerA, FarmYearScenario.YearStart, FarmYearScenario.YearEnd));
         a.Partner.ProfitAllocatedBdt.Should().Be(31_888.42m);
+    }
+
+    [SqlServerFact]
+    public async Task ProfitAndLossMonthByMonthAddsUpToTheYear()
+    {
+        await using var host = await ScenarioHost.CreateAsync(fixture.ConnectionString);
+        var s = new FarmYearScenario(host);
+        await s.RunAsync();
+
+        var year = await Run(host, "finance.profit-loss", ("farmId", s.FarmId), ("period", Fy));
+        var monthly = await Run(host, "finance.profit-loss", ("farmId", s.FarmId), ("period", Fy), ("monthly", "true"));
+
+        var months = monthly.Columns.Select((c, i) => (c, i)).Where(x => x.c.Field.StartsWith('m')).Select(x => x.i).ToList();
+        months.Should().HaveCount(12, "July to June");
+        Total(monthly, "amount").Should().Be(47_600m);
+        Total(monthly, "amount").Should().Be(Total(year, "amount"), "the total column is the year's statement");
+        months.Sum(i => ToDecimal(monthly.GrandTotals[i].V)).Should().Be(47_600m, "the twelve month columns add up to the year");
+
+        var amount = Index(monthly, "amount");
+        foreach (var row in monthly.Rows)
+        {
+            months.Sum(i => ToDecimal(row.Cells[i].V)).Should().Be(ToDecimal(row.Cells[amount].V),
+                $"each line's months add up to its total ({row.Cells[0].F})");
+        }
+
+        monthly.Page.Orientation.Should().Be(ReportOrientation.Landscape);
+        year.Summary!.Figures[0].Value.Should().Be("47,600 BDT");
+    }
+
+    [SqlServerFact]
+    public async Task CashBookForAllAccountsIsTheSumOfEachAccountsBook()
+    {
+        await using var host = await ScenarioHost.CreateAsync(fixture.ConnectionString);
+        var s = new FarmYearScenario(host);
+        await s.RunAsync();
+
+        var all = await Run(host, "finance.cash-book", ("farmId", s.FarmId), ("period", Fy));
+        var cash = await Run(host, "finance.cash-book", ("farmId", s.FarmId), ("accountId", s.CashAccountId), ("period", Fy));
+        var bank = await Run(host, "finance.cash-book", ("farmId", s.FarmId), ("accountId", s.BankAccountId), ("period", Fy));
+
+        all.Groups.Should().HaveCount(2, "one book per account that moved");
+        Total(all, "in").Should().Be(Total(cash, "in") + Total(bank, "in"));
+        Total(all, "out").Should().Be(Total(cash, "out") + Total(bank, "out"));
+        (Total(all, "in") - Total(all, "out")).Should().Be(519_000m, "closing 529,000 − opening 10,000");
+
+        var inIndex = Index(all, "in");
+        var outIndex = Index(all, "out");
+        all.Groups.Select(g => ToDecimal(g.Totals[inIndex].V) - ToDecimal(g.Totals[outIndex].V))
+            .Should().BeEquivalentTo(AccountMovements, "each account's book moves by its closing less its opening");
+
+        var summary = all.Summary!;
+        summary.Figures[0].Value.Should().Be("529,000 BDT", "money at the end across every account");
+        summary.Figures.Single(f => f.Label == "Money at the start").Value.Should().Be("10,000 BDT");
+        summary.Insights.Should().HaveCount(2, "one summary line per account");
+
+        // The old cash-in/cash-out code opens the all-accounts book.
+        var old = await Run(host, "finance.income-expense", ("farmId", s.FarmId), ("period", Fy));
+        old.Key.Should().Be("finance.cash-book");
+        Total(old, "in").Should().Be(Total(all, "in"));
+    }
+
+    [SqlServerFact]
+    public async Task AnimalFullReportShowsTheSameProfitAsTheOldLifeHistory()
+    {
+        await using var host = await ScenarioHost.CreateAsync(fixture.ConnectionString);
+        var s = new FarmYearScenario(host);
+        await s.RunAsync();
+
+        foreach (var (animal, cost, profit) in new[] { (s.A1, 67_900m, 52_100m), (s.A2, 86_900m, 63_100m) })
+        {
+            var report = await Run(host, "livestock.animal-report", ("animalId", animal));
+            var old = await Run(host, "finance.animal-life-history", ("animalId", animal));
+
+            report.Key.Should().Be("livestock.animal-report");
+            old.Key.Should().Be("livestock.animal-report", "the old life-history code opens the animal report");
+            Total(report, "cost").Should().Be(cost);
+            (Total(report, "income") - Total(report, "cost")).Should().Be(profit);
+            report.Summary!.Figures[0].Label.Should().Be("Profit");
+            report.Summary.Figures[0].Value.Should().Be(profit.ToString("#,##0", System.Globalization.CultureInfo.InvariantCulture) + " BDT");
+            old.Summary!.Figures[0].Value.Should().Be(report.Summary.Figures[0].Value);
+            report.Rows.Should().Contain(r => r.Cells[1].F == "Animal", "the report opens with who the animal is");
+        }
+
+        var a2 = await host.SendAsync(new GetAnimalCostLedgerQuery(s.A2));
+        a2.ProfitLossBdt.Should().Be(63_100m, "the animal page's ledger agrees");
     }
 
     // ── helpers ──────────────────────────────────────────────────────────────
@@ -349,13 +448,13 @@ public sealed class FarmYearReportsTests(SqlServerFixture fixture)
         return ToDecimal(row.Cells[i].V);
     }
 
-    private static int Index(ReportDataSet data, string field)
+    internal static int Index(ReportDataSet data, string field)
     {
         var i = data.Columns.ToList().FindIndex(c => c.Field == field);
         i.Should().BeGreaterThanOrEqualTo(0, $"{data.Key} should have a '{field}' column");
         return i;
     }
 
-    private static decimal ToDecimal(object? v) =>
+    internal static decimal ToDecimal(object? v) =>
         v is null ? 0m : Convert.ToDecimal(v, System.Globalization.CultureInfo.InvariantCulture);
 }

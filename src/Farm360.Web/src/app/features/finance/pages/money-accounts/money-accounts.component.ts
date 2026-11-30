@@ -146,7 +146,7 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
                 <input type="date" [ngModel]="from()" (ngModelChange)="from.set($event); loadStatement()" class="px-2 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
                 <span class="text-gray-500">{{ 'to' | t }}</span>
                 <input type="date" [ngModel]="to()" (ngModelChange)="to.set($event); loadStatement()" class="px-2 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
-                <a [routerLink]="['/reports', 'finance.money-account-cash-book']" [queryParams]="{ accountId: acc.id, period: from() + '..' + to() }"
+                <a [routerLink]="['/reports', 'finance.cash-book']" [queryParams]="{ accountId: acc.id, period: from() + '..' + to() }"
                   class="px-3 py-1.5 rounded-lg font-semibold text-primary-700 dark:text-primary-200 border border-primary-200 dark:border-primary-800 hover:bg-primary-50 dark:hover:bg-gray-700 flex items-center gap-1">
                   <mat-icon class="!text-[16px] !w-4 !h-4">picture_as_pdf</mat-icon>{{ 'PDF / Excel' | t }}
                 </a>

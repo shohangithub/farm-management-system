@@ -100,7 +100,7 @@ export interface RuleSetGroup {
         </button>
 
         <mat-menu #reportsMenu="matMenu" class="!rounded-2xl !p-1.5 shadow-xl border border-gray-100 dark:border-gray-800">
-          <a mat-menu-item routerLink="/reports/feeding.daily-workflow" class="!rounded-xl">
+          <a mat-menu-item routerLink="/reports/feeding.feeding-record" class="!rounded-xl">
             <mat-icon class="text-teal-600">fact_check</mat-icon>
             <div class="flex flex-col text-left py-0.5">
               <span class="font-semibold text-xs text-gray-800 dark:text-gray-200">{{ 'Daily feeding report' | t }}</span>

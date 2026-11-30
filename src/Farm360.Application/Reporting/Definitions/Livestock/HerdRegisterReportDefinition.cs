@@ -43,6 +43,27 @@ public sealed class HerdRegisterReportDefinition : ReportDefinition<HerdRegister
 
     public override LocalizedText Title => new("Herd Register", "পশু নিবন্ধন তালিকা");
 
+    public override LocalizedText Question => new("Which animals do we have?", "খামারে কোন কোন পশু আছে?");
+
+    public override LocalizedText WhenToUse => new(
+        "For a head count, an inspection or the insurance: every animal with its tag, breed, age and weight.",
+        "পশু গণনা, পরিদর্শন বা বিমার জন্য: প্রতিটি পশুর ট্যাগ, জাত, বয়স ও ওজন।");
+
+    public override int Order => 20;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No animals match these choices. Add animals, or clear a filter.",
+        "এই বাছাইয়ে কোনো পশু নেই। পশু যোগ করুন বা ফিল্টার সরান।");
+
+    protected override IReadOnlyList<ReportKpi<HerdRegisterReportRow>> Kpis =>
+    [
+        ReportKpi<HerdRegisterReportRow>.Count("Animals listed", "তালিকার পশু"),
+        ReportKpi<HerdRegisterReportRow>.Count("Male", "পুরুষ", rows => rows.Count(r => r.Sex is "Male" or "পুরুষ")),
+        ReportKpi<HerdRegisterReportRow>.Count("Female", "স্ত্রী", rows => rows.Count(r => r.Sex is "Female" or "স্ত্রী")),
+        ReportKpi<HerdRegisterReportRow>.Number("Average weight", "গড় ওজন", rows => rows.Where(r => r.WeightKg is > 0m).Select(r => r.WeightKg!.Value).DefaultIfEmpty().Average() is var w && w > 0m ? w : null, 1, " kg", " কেজি"),
+        ReportKpi<HerdRegisterReportRow>.Number("Average age", "গড় বয়স", rows => rows.Count == 0 ? null : (decimal)rows.Average(r => r.AgeMonths), 1, " months", " মাস"),
+    ];
+
     public override LocalizedText Description => new(
         "Which animals do we have, and which have left? Every animal on record with its tag, batch, breed, sex, age and latest weight, grouped by status.",
         "খামারে কোন কোন পশু আছে এবং কোনগুলো চলে গেছে? প্রতিটি পশুর ট্যাগ, ব্যাচ, জাত, লিঙ্গ, বয়স ও সর্বশেষ ওজন, অবস্থা অনুযায়ী ভাগ করা।");

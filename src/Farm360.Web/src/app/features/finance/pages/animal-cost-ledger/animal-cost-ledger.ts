@@ -58,8 +58,8 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
         <mat-menu #exportMenu="matMenu" xPosition="before">
           <button mat-menu-item (click)="exportPdf()" [disabled]="isExporting() || !ledgerData()"><mat-icon>picture_as_pdf</mat-icon><span>{{ 'Download PDF' | t }}</span></button>
           <button mat-menu-item (click)="exportExcel()" [disabled]="!ledgerData()"><mat-icon>grid_on</mat-icon><span>{{ 'Download Excel' | t }}</span></button>
-          <a mat-menu-item [routerLink]="['/reports/finance.animal-cost-ledger']" [queryParams]="{ animalId: animalId() }"><mat-icon>table_view</mat-icon><span>{{ 'Open as report' | t }}</span></a>
-          <a mat-menu-item [routerLink]="['/reports/finance.animal-daily-cost']" [queryParams]="{ animalId: animalId() }"><mat-icon>table_view</mat-icon><span>{{ 'Daily Cost' | t }}</span></a>
+          <a mat-menu-item [routerLink]="['/reports/livestock.animal-report']" [queryParams]="{ animalId: animalId() }"><mat-icon>table_view</mat-icon><span>{{ 'Open as report' | t }}</span></a>
+          <a mat-menu-item [routerLink]="['/reports/livestock.animal-report']" [queryParams]="{ animalId: animalId(), view: 'timeline' }"><mat-icon>table_view</mat-icon><span>{{ 'Daily Cost' | t }}</span></a>
           <a mat-menu-item routerLink="/reports/finance.herd-daily-cost"><mat-icon>table_view</mat-icon><span>{{ 'Herd Daily Cost' | t }}</span></a>
         </mat-menu>
       </div>
@@ -306,7 +306,7 @@ export class AnimalCostLedgerComponent implements OnInit {
 
     this.isExporting.set(true);
 
-    this.reportService.export('finance.animal-cost-ledger', 'pdf', {
+    this.reportService.export('livestock.animal-report', 'pdf', {
       parameters: {
         animalId: id
       }
@@ -357,7 +357,7 @@ export class AnimalCostLedgerComponent implements OnInit {
     const be = this.breakEvenData();
     const tag = be?.tagId || id || 'Animal';
 
-    this.reportService.export('finance.animal-cost-ledger', 'xlsx', {
+    this.reportService.export('livestock.animal-report', 'xlsx', {
       parameters: {
         animalId: id
       }

@@ -114,6 +114,27 @@ public sealed class MortalityMorbidityReportDefinition : ReportDefinition<Mortal
 
     public override LocalizedText Title => new("Deaths & Illness", "মৃত্যু ও অসুস্থতা");
 
+    public override LocalizedText Question => new("How many animals died or fell sick?", "কতগুলো পশু মারা গেছে বা অসুস্থ হয়েছে?");
+
+    public override LocalizedText WhenToUse => new(
+        "Every month: deaths, the death rate, illness cases and what treatment cost.",
+        "প্রতি মাসে: মৃত্যু, মৃত্যুহার, অসুস্থতা আর চিকিৎসার খরচ।");
+
+    public override int Order => 120;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No deaths or illness were recorded in this period — good news.",
+        "এই সময়ে কোনো মৃত্যু বা অসুস্থতা লেখা হয়নি — সুখবর।");
+
+    protected override IReadOnlyList<ReportKpi<MortalityMorbidityReportRow>> Kpis =>
+    [
+        ReportKpi<MortalityMorbidityReportRow>.Count("Deaths", "মৃত্যু", rows => (rows.Count > 0 ? rows[0].Deaths : null) ?? 0),
+        ReportKpi<MortalityMorbidityReportRow>.Percent("Death rate", "মৃত্যুহার", rows => (rows.Count > 0 ? rows[0].MortalityRate : null)),
+        ReportKpi<MortalityMorbidityReportRow>.Count("Illness cases", "অসুস্থতার ঘটনা", rows => (rows.Count > 0 ? rows[0].Incidents : null) ?? 0),
+        ReportKpi<MortalityMorbidityReportRow>.Count("Treatments", "চিকিৎসা", rows => (rows.Count > 0 ? rows[0].Treatments : null) ?? 0),
+        ReportKpi<MortalityMorbidityReportRow>.Money("Treatment cost", "চিকিৎসার খরচ", rows => (rows.Count > 0 ? rows[0].TreatmentCostBdt : null)),
+    ];
+
     public override LocalizedText Description => new(
         "How many animals died or fell ill, and why? Deaths by cause, month, batch and shed with the death rate, then illness cases and treatments by disease with their cost.",
         "কতগুলো পশু মারা গেছে বা অসুস্থ হয়েছে, এবং কেন? কারণ, মাস, ব্যাচ ও শেড অনুযায়ী মৃত্যু ও মৃত্যুহার, তারপর রোগ অনুযায়ী অসুস্থতা, চিকিৎসা ও খরচ।");

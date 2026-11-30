@@ -9,7 +9,7 @@ export const reportsRoutes: Routes = [
     title: 'Reports — Farm360',
   },
   {
-    // Report keys contain dots ("feeding.animal-feeding"), which a single path segment handles.
+    // Report keys contain dots ("feeding.feeding-record"), which a single path segment handles.
     path: ':key',
     loadComponent: () =>
       import('./pages/report-viewer/report-viewer.component').then(m => m.ReportViewerComponent),

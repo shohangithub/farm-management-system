@@ -8,12 +8,21 @@ import { PageHeaderComponent } from '../../../../shared/components/page-header/p
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { ReportService } from '../../services/report.service';
-import { CATEGORY_ICONS, DATE_RANGE_PRESETS, ReportCatalogItem, ReportCategory, ReportLanguage, ReportRunHistoryItem } from '../../models/report.models';
+import { CATEGORY_ICONS, DATE_RANGE_PRESETS, ReportCatalogItem, ReportCategory, ReportLanguage, ReportRunHistoryItem, ReportShelf, SHELF_ICONS, resolveAlias, translateLegacyParameters } from '../../models/report.models';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 
+/** The shelves in the order a farmer meets them; Advanced starts folded away. */
+const SHELVES: ReadonlyArray<{ shelf: ReportShelf; label: string; hint: string }> = [
+  { shelf: 'Farm', label: 'Farm', hint: 'Animals, feeding, health and stock — the everyday reports.' },
+  { shelf: 'Money', label: 'Money', hint: 'Profit, cash, sales, who owes whom and the partners.' },
+  { shelf: 'Accountant', label: 'Accountant', hint: 'Formal statements for the accountant, the bank or an audit.' },
+  { shelf: 'Advanced', label: 'Advanced', hint: 'Detailed nutrition, feed-plan and daily herd cost figures.' },
+];
+
 /**
- * The Report Center: every report in the product, grouped by module.
+ * The Report Center: every report in the product, on four shelves — Farm, Money, Accountant and
+ * a folded-away Advanced shelf — each card asking the plain question the report answers.
  *
  * Aligned with Farm360 UI Architecture:
  * - Uses <app-page-header> with breadcrumb and search action
@@ -42,7 +51,7 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
     <div class="p-4 sm:p-6 max-w-7xl mx-auto space-y-6">
       <app-page-header
         [title]="'Reports' | t"
-        [description]="'Open, print or download any report.' | t"
+        [description]="'Pick the question you want answered. Every report can be printed or downloaded.' | t"
         [breadcrumbActiveNode]="'Reports' | t">
         <div actions class="flex items-center gap-3 w-full sm:w-auto">
           <div class="relative w-full sm:w-80">
@@ -69,12 +78,12 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
       <!-- Category filter -->
       @if (!loading() && !error() && catalog().length > 0) {
         <div class="flex items-center gap-2 overflow-x-auto sm:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0 pb-1" role="group" [attr.aria-label]="'Filter by category' | t">
-          <button type="button" (click)="category.set(null)"
-                  [class]="chipClass(category() === null)">{{ 'All ({n})' | t: { n: catalog().length } }}</button>
-          @for (c of categories(); track c.category) {
-            <button type="button" (click)="category.set(c.category)"
-                    [class]="chipClass(category() === c.category)">
-              <mat-icon class="!text-[14px] !w-[14px] !h-[14px] align-middle mr-1">{{ icon(c.category) }}</mat-icon>{{ c.category | t }} ({{ c.count }})
+          <button type="button" (click)="shelfFilter.set(null)"
+                  [class]="chipClass(shelfFilter() === null)">{{ 'All ({n})' | t: { n: catalog().length } }}</button>
+          @for (c of shelves(); track c.shelf) {
+            <button type="button" (click)="shelfFilter.set(c.shelf)"
+                    [class]="chipClass(shelfFilter() === c.shelf)">
+              <mat-icon class="!text-[14px] !w-[14px] !h-[14px] align-middle mr-1">{{ shelfIcon(c.shelf) }}</mat-icon>{{ c.label | t }} ({{ c.count }})
             </button>
           }
           <button type="button" (click)="onlyFavourites.set(!onlyFavourites())"
@@ -85,7 +94,7 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
       }
 
       <!-- Recently opened -->
-      @if (!loading() && !error() && recent().length > 0 && !query() && !category() && !onlyFavourites()) {
+      @if (!loading() && !error() && recent().length > 0 && !query() && !shelfFilter() && !onlyFavourites()) {
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mr-1">{{ 'Recently opened' | t }}</span>
           @for (r of recent(); track r.key) {
@@ -123,78 +132,80 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
           icon="search_off"
           [title]="'No Reports Found' | t"
           [description]="emptyMessage()"
-          [actionLabel]="query() || category() || onlyFavourites() ? ('Clear filters' | t) : undefined"
+          [actionLabel]="query() || shelfFilter() || onlyFavourites() ? ('Clear filters' | t) : undefined"
           (action)="clearFilters()"
         >
         </app-empty-state>
 
-        <!-- Grouped Reports Catalog -->
+        <!-- Shelves -->
         <div *ngIf="!loading() && !error() && filtered().length > 0" class="space-y-8">
-          @for (group of grouped(); track group.category) {
-            <section class="space-y-4">
-              <!-- Category Header -->
-              <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                  <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">{{ icon(group.category) }}</mat-icon>
+          @for (group of grouped(); track group.shelf) {
+            <section class="space-y-4" [attr.aria-labelledby]="'shelf-' + group.shelf">
+              <button type="button" (click)="toggleShelf(group.shelf)"
+                      class="w-full flex items-center gap-2.5 text-left bg-transparent border-0 p-0 cursor-pointer"
+                      [attr.aria-expanded]="isOpen(group.shelf)">
+                <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-300 flex items-center justify-center shrink-0">
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">{{ shelfIcon(group.shelf) }}</mat-icon>
                 </div>
-                <h2 class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 m-0">
-                  {{ group.category | t }}
-                </h2>
-                <span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full">
-                  {{ group.reports.length }}
-                </span>
-              </div>
+                <div class="min-w-0 flex-1">
+                  <h2 [id]="'shelf-' + group.shelf" class="text-sm font-bold text-gray-900 dark:text-white m-0">
+                    {{ group.label | t }}
+                    <span class="ml-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full align-middle">{{ group.reports.length }}</span>
+                  </h2>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 m-0">{{ group.hint | t }}</p>
+                </div>
+                <mat-icon class="text-gray-400 shrink-0">{{ isOpen(group.shelf) ? 'expand_less' : 'expand_more' }}</mat-icon>
+              </button>
 
-              <!-- Cards Grid -->
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                @for (report of group.reports; track report.key) {
-                  <a
-                    [routerLink]="['/reports', report.key]"
-                    class="group relative bg-white dark:bg-gray-800/80 rounded-2xl border border-gray-200/70 dark:border-gray-700/60 shadow-sm hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-200 overflow-hidden flex flex-col p-5 no-underline"
-                  >
-                    <!-- Header & Badge -->
-                    <div class="flex items-start gap-3.5 mb-3 relative z-10">
-                      <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                        <mat-icon class="!text-[20px] !w-[20px] !h-[20px]">{{ icon(group.category) }}</mat-icon>
+              @if (isOpen(group.shelf)) {
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  @for (report of group.reports; track report.key) {
+                    <a
+                      [routerLink]="['/reports', report.key]"
+                      [title]="reportDescription(report)"
+                      class="group relative bg-white dark:bg-gray-800/80 rounded-2xl border border-gray-200/70 dark:border-gray-700/60 shadow-sm hover:shadow-md hover:border-primary-400/60 dark:hover:border-primary-500/50 transition-all duration-200 overflow-hidden flex flex-col p-4 sm:p-5 no-underline"
+                    >
+                      <div class="flex items-start gap-3 mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-300 flex items-center justify-center shrink-0">
+                          <mat-icon class="!text-[20px] !w-[20px] !h-[20px]">{{ icon(report.category) }}</mat-icon>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                          <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base leading-snug m-0 group-hover:text-primary-700 dark:group-hover:text-primary-300 transition-colors">
+                            {{ question(report) }}
+                          </h3>
+                          <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 m-0 mt-0.5">{{ reportTitle(report) }}</p>
+                        </div>
+                        <button type="button"
+                                class="shrink-0 w-10 h-10 -mt-2 -mr-2 flex items-center justify-center rounded-full hover:bg-amber-50 dark:hover:bg-amber-950/40"
+                                [attr.aria-label]="(isFavourite(report.key) ? 'Remove from favourites' : 'Add to favourites') | t"
+                                [attr.aria-pressed]="isFavourite(report.key)"
+                                (click)="toggleFavourite($event, report.key)">
+                          <mat-icon class="!text-[18px] !w-[18px] !h-[18px]"
+                                    [class.text-amber-500]="isFavourite(report.key)"
+                                    [class.text-gray-300]="!isFavourite(report.key)">
+                            {{ isFavourite(report.key) ? 'star' : 'star_border' }}
+                          </mat-icon>
+                        </button>
                       </div>
-                      <button type="button"
-                              class="order-last shrink-0 w-10 h-10 -mt-2 -mr-2 flex items-center justify-center rounded-full hover:bg-amber-50 dark:hover:bg-amber-950/40"
-                              [attr.aria-label]="(isFavourite(report.key) ? 'Remove from favourites' : 'Add to favourites') | t"
-                              [attr.aria-pressed]="isFavourite(report.key)"
-                              (click)="toggleFavourite($event, report.key)">
-                        <mat-icon class="!text-[18px] !w-[18px] !h-[18px]"
-                                  [class.text-amber-500]="isFavourite(report.key)"
-                                  [class.text-gray-300]="!isFavourite(report.key)">
-                          {{ isFavourite(report.key) ? 'star' : 'star_border' }}
-                        </mat-icon>
-                      </button>
-                      <div class="min-w-0 flex-1">
-                        <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base leading-snug m-0 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                          {{ reportTitle(report) }}
-                        </h3>
-                        @if (secondaryTitle(report); as second) {
-                          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 m-0 mt-0.5">
-                            {{ second }}
-                          </p>
-                        }
+
+                      @if (whenToUse(report); as when) {
+                        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed m-0 mb-3 flex-1 line-clamp-3">
+                          <span class="font-semibold text-gray-700 dark:text-gray-200">{{ 'When to use' | t }}:</span> {{ when }}
+                        </p>
+                      } @else {
+                        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed m-0 mb-3 flex-1 line-clamp-3">{{ reportDescription(report) }}</p>
+                      }
+
+                      <div class="flex items-center justify-end mt-auto">
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 dark:text-primary-300">
+                          {{ 'Open Report' | t }}
+                          <mat-icon class="!text-[15px] !w-[15px] !h-[15px]">arrow_forward</mat-icon>
+                        </span>
                       </div>
-                    </div>
-
-                    <!-- Description -->
-                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-4 flex-1 relative z-10 m-0 line-clamp-3" [title]="reportDescription(report)">
-                      {{ reportDescription(report) }}
-                    </p>
-
-                    <!-- Footer Action -->
-                    <div class="flex items-center justify-end mt-auto relative z-10">
-                      <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                        {{ 'Open Report' | t }}
-                        <mat-icon class="!text-[15px] !w-[15px] !h-[15px]">arrow_forward</mat-icon>
-                      </span>
-                    </div>
-                  </a>
-                }
-              </div>
+                    </a>
+                  }
+                </div>
+              }
             </section>
           }
         </div>
@@ -268,7 +279,9 @@ export class ReportCenterComponent implements OnInit {
   private readonly i18n = inject(I18nService);
 
   protected readonly query = signal('');
-  protected readonly category = signal<ReportCategory | null>(null);
+  protected readonly shelfFilter = signal<ReportShelf | null>(null);
+  /** Shelves the reader opened or closed; Advanced starts closed. */
+  private readonly toggled = signal<Record<string, boolean>>({});
   protected readonly onlyFavourites = signal(false);
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
@@ -278,13 +291,10 @@ export class ReportCenterComponent implements OnInit {
   protected readonly runsError = signal<string | null>(null);
   private readonly recentKeys = signal<string[]>(this.reports.recentlyOpened());
 
-  protected readonly categories = computed(() => {
-    const counts = new Map<ReportCategory, number>();
-    for (const r of this.catalog()) {
-      counts.set(r.category, (counts.get(r.category) ?? 0) + 1);
-    }
-    return [...counts.entries()].map(([category, count]) => ({ category, count }));
-  });
+  protected readonly shelves = computed(() =>
+    SHELVES
+      .map(x => ({ ...x, count: this.catalog().filter(r => this.shelfOf(r) === x.shelf).length }))
+      .filter(x => x.count > 0));
 
   protected readonly recent = computed(() =>
     this.recentKeys()
@@ -294,18 +304,16 @@ export class ReportCenterComponent implements OnInit {
 
   protected readonly filtered = computed(() => {
     const term = this.query().trim().toLowerCase();
-    const category = this.category();
+    const shelf = this.shelfFilter();
     const favourites = this.onlyFavourites() ? new Set(this.favourites()) : null;
 
     return this.catalog().filter(r =>
-      (!category || r.category === category) &&
+      (!shelf || this.shelfOf(r) === shelf) &&
       (!favourites || favourites.has(r.key)) &&
       (!term ||
-        r.title.toLowerCase().includes(term) ||
-        r.titleBn.toLowerCase().includes(term) ||
-        r.description.toLowerCase().includes(term) ||
-        (r.descriptionBn ?? '').toLowerCase().includes(term) ||
-        r.key.toLowerCase().includes(term)));
+        [r.title, r.titleBn, r.question, r.questionBn, r.description, r.descriptionBn, r.whenToUse, r.whenToUseBn, r.key,
+          ...(r.aliases ?? []).map(a => a.key)]
+          .some(text => (text ?? '').toLowerCase().includes(term))));
   });
 
   protected readonly emptyMessage = computed(() => {
@@ -315,27 +323,24 @@ export class ReportCenterComponent implements OnInit {
     if (this.query()) {
       return this.i18n.t('No report matches "{query}". Try a different search term.', { query: this.query() });
     }
-    if (this.category() || this.onlyFavourites()) {
+    if (this.shelfFilter() || this.onlyFavourites()) {
       return this.i18n.t('No reports match these filters.');
     }
     return this.i18n.t('No reports are available for your role. Ask the farm owner to grant report permissions.');
   });
 
   protected readonly grouped = computed(() => {
-    const byCategory = new Map<ReportCategory, ReportCatalogItem[]>();
-
-    for (const report of this.filtered()) {
-      const bucket = byCategory.get(report.category) ?? [];
-      bucket.push(report);
-      byCategory.set(report.category, bucket);
-    }
-
-    // Favourites first within each category.
+    // Favourites first within each shelf, then the shelf's own order.
     const favourites = new Set(this.favourites());
-    return [...byCategory.entries()].map(([category, reports]) => ({
-      category,
-      reports: [...reports].sort((a, b) => Number(favourites.has(b.key)) - Number(favourites.has(a.key))),
-    }));
+    return SHELVES
+      .map(x => ({
+        ...x,
+        reports: this.filtered()
+          .filter(r => this.shelfOf(r) === x.shelf)
+          .sort((a, b) =>
+            Number(favourites.has(b.key)) - Number(favourites.has(a.key)) || (a.order ?? 100) - (b.order ?? 100)),
+      }))
+      .filter(x => x.reports.length > 0);
   });
 
   ngOnInit(): void {
@@ -353,8 +358,29 @@ export class ReportCenterComponent implements OnInit {
 
   protected clearFilters(): void {
     this.query.set('');
-    this.category.set(null);
+    this.shelfFilter.set(null);
     this.onlyFavourites.set(false);
+  }
+
+  /** A search, a filter or a click opens a shelf; Advanced is folded away until then. */
+  protected isOpen(shelf: ReportShelf): boolean {
+    const toggled = this.toggled()[shelf];
+    if (toggled !== undefined) {
+      return toggled;
+    }
+    return shelf !== 'Advanced' || !!this.query().trim() || this.shelfFilter() === 'Advanced' || this.onlyFavourites();
+  }
+
+  protected toggleShelf(shelf: ReportShelf): void {
+    this.toggled.update(t => ({ ...t, [shelf]: !this.isOpen(shelf) }));
+  }
+
+  private shelfOf(r: ReportCatalogItem): ReportShelf {
+    return r.shelf ?? (r.category === 'Finance' ? 'Money' : 'Farm');
+  }
+
+  protected shelfIcon(shelf: ReportShelf): string {
+    return SHELF_ICONS[shelf] ?? 'description';
   }
 
   protected chipClass(active: boolean): string {
@@ -375,8 +401,9 @@ export class ReportCenterComponent implements OnInit {
     this.favourites.set(this.reports.toggleFavourite(key));
   }
 
+  /** A saved run of a retired report opens the report that replaced it. */
   protected canOpen(key: string): boolean {
-    return this.catalog().some(r => r.key === key);
+    return this.catalog().some(r => r.key === key) || !!resolveAlias(this.catalog(), key);
   }
 
   /** "When, with what": the run's own parameters in plain words. */
@@ -385,7 +412,7 @@ export class ReportCenterComponent implements OnInit {
     if (!entries.length) {
       return '—';
     }
-    const report = this.catalog().find(r => r.key === run.reportKey);
+    const report = this.catalog().find(r => r.key === run.reportKey) ?? resolveAlias(this.catalog(), run.reportKey)?.report;
     return entries
       .map(([name, value]) => {
         const p = report?.parameters.find(x => x.name.toLowerCase() === name.toLowerCase());
@@ -407,10 +434,14 @@ export class ReportCenterComponent implements OnInit {
   /** Re-opens the report with exactly the parameters, language and numerals of a past run. */
   protected runAgain(run: ReportRunHistoryItem): void {
     const language: ReportLanguage = run.language === 'bn' ? 'bn' : 'en';
-    this.router.navigate(['/reports', run.reportKey], {
+    const alias = resolveAlias(this.catalog(), run.reportKey);
+    const parameters = alias
+      ? { ...alias.parameters, ...translateLegacyParameters(run.parameters ?? {}) }
+      : run.parameters ?? {};
+    this.router.navigate(['/reports', alias?.report.key ?? run.reportKey], {
       state: {
         rerun: {
-          parameters: run.parameters ?? {},
+          parameters,
           language,
           bengaliNumerals: run.bengaliNumerals === true,
         },
@@ -444,12 +475,22 @@ export class ReportCenterComponent implements OnInit {
     return second && second !== this.reportTitle(r) ? second : null;
   }
 
+  /** The plain question the report answers, in the interface language. */
+  protected question(r: ReportCatalogItem): string {
+    const q = this.i18n.isBangla ? r.questionBn || r.question : r.question;
+    return q || this.reportTitle(r);
+  }
+
+  protected whenToUse(r: ReportCatalogItem): string {
+    return (this.i18n.isBangla ? r.whenToUseBn || r.whenToUse : r.whenToUse) ?? '';
+  }
+
   protected reportDescription(r: ReportCatalogItem): string {
     return this.i18n.isBangla && r.descriptionBn ? r.descriptionBn : r.description;
   }
 
   protected runTitle(run: ReportRunHistoryItem): string {
-    const report = this.catalog().find(r => r.key === run.reportKey);
+    const report = this.catalog().find(r => r.key === run.reportKey) ?? resolveAlias(this.catalog(), run.reportKey)?.report;
     return report ? this.reportTitle(report) : run.reportTitle;
   }
 

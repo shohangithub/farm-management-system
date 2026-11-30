@@ -104,6 +104,20 @@ public class SellOrKeepReportTests
     }
 
     [Fact]
+    public void Herd_rows_can_be_ranked_instead_of_grouped()
+    {
+        var byProfit = SellOrKeepReportDefinition.HerdRows(Herd(), ReportLanguage.En, "profit");
+        byProfit.Select(r => r.GroupKey).Distinct().Should().ContainSingle("a ranking is one list");
+        byProfit.Where(r => r.ProfitBdt is not null).Select(r => r.ProfitBdt).Should().BeInDescendingOrder();
+
+        var byGrowth = SellOrKeepReportDefinition.HerdRows(Herd(), ReportLanguage.En, "adg");
+        byGrowth[0].Item.Should().StartWith("L-01", "the slowest grower comes first");
+
+        var byCost = SellOrKeepReportDefinition.HerdRows(Herd(), ReportLanguage.En, "cost-per-kg");
+        byCost.Where(r => r.CostPerKgGainBdt is not null).Select(r => r.CostPerKgGainBdt).Should().BeInDescendingOrder("the most expensive kilo first");
+    }
+
+    [Fact]
     public void Herd_summary_counts_the_advice_and_the_extra_profit()
     {
         var summary = SellOrKeepReportDefinition.SummarizeHerd(ReportingTestKit.Context(today: Today), Herd());
@@ -118,15 +132,16 @@ public class SellOrKeepReportTests
     }
 
     [Theory]
-    [InlineData(ReportLanguage.En, "Sell or Keep? Animal Decision Report", "Advice", "1. Sell now")]
-    [InlineData(ReportLanguage.Bn, "রাখবেন না বিক্রি করবেন? পশুভিত্তিক সিদ্ধান্ত", "পরামর্শ", "১. এখনই বিক্রি করুন")]
+    [InlineData(ReportLanguage.En, "Sell or Keep? — Herd Money View", "What to do", "1. Sell now")]
+    [InlineData(ReportLanguage.Bn, "বিক্রি না রাখা? — পালের টাকার হিসাব", "পরামর্শ", "১. এখনই বিক্রি করুন")]
     public async Task Herd_report_renders_to_excel_and_pdf_in_both_languages(ReportLanguage language, string title, string adviceHeader, string firstGroup)
     {
         var data = await ReportingTestKit.RunAsync(Report(Herd()), ReportingTestKit.Context(Params(), language, today: Today));
 
         data.Title.Should().Be(title);
         data.Summary.Should().NotBeNull();
-        data.Notes.Should().HaveCount(8);
+        data.Notes.Should().HaveCount(9);
+        data.HasGrandTotals.Should().BeTrue("the herd list totals cost, value and profit");
         data.Groups[0].GroupLabel.Should().Be(firstGroup);
 
         var xlsx = await new ClosedXmlReportRenderer().RenderAsync(data);
@@ -151,6 +166,8 @@ public class SellOrKeepReportTests
         data.Groups.Should().HaveCountGreaterThanOrEqualTo(3, "projection, weighings and monthly costs");
         // Every 15 days from 0 to 240 (17 lines) plus the best day (49).
         data.Groups[0].RowCount.Should().Be(18);
+        data.HasGrandTotals.Should().BeFalse("a projection's lines are not added up");
+        data.Groups.Should().OnlyContain(g => g.Totals.All(c => c.V == null), "nor sub-totalled");
 
         var pdf = await new QuestPdfReportRenderer().RenderAsync(data);
         pdf.Length.Should().BeGreaterThan(1000);

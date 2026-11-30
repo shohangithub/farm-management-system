@@ -87,4 +87,19 @@ export const BN_REPORTS: Record<string, string> = {
   'Left farm': 'খামার ছেড়েছে',
   // UI audit: plain wording
   'Open, print or download any report.': 'যেকোনো রিপোর্ট খুলুন, প্রিন্ট বা ডাউনলোড করুন।',
+  // Report shelves (catalogue groups) and plain-question cards
+  'Pick the question you want answered. Every report can be printed or downloaded.': 'যে প্রশ্নের উত্তর চান সেটি বেছে নিন। প্রতিটি প্রতিবেদন প্রিন্ট বা ডাউনলোড করা যায়।',
+  'Money': 'টাকা-পয়সা',
+  'Advanced': 'বিস্তারিত (উন্নত)',
+  'Animals, feeding, health and stock — the everyday reports.': 'পশু, খাদ্য, স্বাস্থ্য ও মজুদ — প্রতিদিনের প্রতিবেদন।',
+  'Profit, cash, sales, who owes whom and the partners.': 'লাভ, নগদ, বিক্রয়, কে কার কাছে পাবে এবং অংশীদার।',
+  'Formal statements for the accountant, the bank or an audit.': 'হিসাবরক্ষক, ব্যাংক বা নিরীক্ষার জন্য আনুষ্ঠানিক বিবরণী।',
+  'Detailed nutrition, feed-plan and daily herd cost figures.': 'বিস্তারিত পুষ্টি, খাদ্য পরিকল্পনা ও পালের দৈনিক খরচের হিসাব।',
+  'When to use': 'কখন দেখবেন',
+  // Animal page
+  'Animal Full Report': 'পশুর পূর্ণ প্রতিবেদন',
+  'Animal full report': 'পশুর পূর্ণ প্রতিবেদন',
+  'Everything about this animal on one page: costs, health and profit': 'এই পশুর সবকিছু এক পাতায়: খরচ, স্বাস্থ্য ও লাভ',
+  'Download the full report': 'পূর্ণ প্রতিবেদন ডাউনলোড',
+  'PDF, Excel or CSV': 'PDF, Excel বা CSV',
 };

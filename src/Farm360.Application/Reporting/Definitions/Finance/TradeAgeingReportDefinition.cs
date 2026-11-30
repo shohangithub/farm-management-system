@@ -106,6 +106,26 @@ public sealed class TradeAgeingReportDefinition : ReportDefinition<TradeAgeingRe
         "Who Owes Us & Whom We Owe (Receivables & Payables Ageing)",
         "কার কাছে পাওনা ও কাকে দেনা (প্রাপ্য ও প্রদেয় বয়সভিত্তিক বিশ্লেষণ)");
 
+    public override LocalizedText Question => new("Who owes us money, and whom do we owe?", "কে আমাদের কাছে টাকা পাবে, আর আমরা কার কাছে পাব?");
+
+    public override LocalizedText WhenToUse => new(
+        "Every week: chase the buyers who have not paid, and plan payments to suppliers.",
+        "প্রতি সপ্তাহে: যে ক্রেতারা টাকা দেননি তাদের তাগাদা দিন, আর সরবরাহকারীর পাওনা পরিশোধের পরিকল্পনা করুন।");
+
+    public override int Order => 40;
+
+    public override LocalizedText? EmptyMessage => new(
+        "Nobody owes the farm and the farm owes nobody — all bills are settled.",
+        "খামারের কোনো পাওনা বা দেনা নেই — সব বিল মিটে গেছে।");
+
+    protected override IReadOnlyList<ReportKpi<TradeAgeingReportRow>> Kpis =>
+    [
+        ReportKpi<TradeAgeingReportRow>.Money("Owed to us", "আমাদের পাওনা", rows => rows.Where(r => r.Section.StartsWith("A.", StringComparison.Ordinal) || r.Section.StartsWith("ক.", StringComparison.Ordinal)).Sum(r => r.TotalBdt)),
+        ReportKpi<TradeAgeingReportRow>.Money("We owe", "আমাদের দেনা", rows => rows.Where(r => r.Section.StartsWith("B.", StringComparison.Ordinal) || r.Section.StartsWith("খ.", StringComparison.Ordinal)).Sum(r => r.TotalBdt)),
+        ReportKpi<TradeAgeingReportRow>.Money("Over 90 days late", "৯০ দিনের বেশি দেরি", rows => rows.Sum(r => r.Over90Bdt)),
+        ReportKpi<TradeAgeingReportRow>.Count("People and businesses", "ব্যক্তি ও প্রতিষ্ঠান"),
+    ];
+
     public override LocalizedText Description => new(
         "Unpaid customer invoices and supplier bills on a date, by customer or supplier, split by how many days late they are — checked against the books.",
         "নির্দিষ্ট তারিখে ক্রেতা ও সরবরাহকারীভিত্তিক অপরিশোধিত বিল, কত দিন দেরি হয়েছে সে অনুযায়ী ভাগ করা — খাতার সাথে মিলিয়ে।");

@@ -47,6 +47,10 @@ export interface ReportColumn {
   isRelativeWidth: boolean;
   aggregate: string;
   mergeRepeating?: boolean;
+  /** A detail column, hidden on screen until the reader asks for more columns (Excel always has it). */
+  secondary?: boolean;
+  /** A plain explanation of the heading's jargon (ADG, FCR…), shown as a tooltip. */
+  hint?: LocalizedText | null;
 }
 
 /**
@@ -138,6 +142,26 @@ export interface ReportDataSet {
   /** Headline figures and findings printed above the table (only some reports have one). */
   summary?: ReportSummary | null;
   grandTotalCaption?: string | null;
+  /** The plain question the report answers, printed as its heading. */
+  question?: string | null;
+  /** The heading to print (the question, or the title when there is none). */
+  heading?: string | null;
+  /** The formal name under the question. */
+  subHeading?: string | null;
+  whenToUse?: string | null;
+  /** A friendly line for an empty result, in the report's language. */
+  emptyText?: string | null;
+  /** Plain explanations of the trade words in the headings. */
+  glossary?: string[] | null;
+}
+
+/** Catalogue shelves, in the order they are shown. */
+export type ReportShelf = 'Farm' | 'Money' | 'Accountant' | 'Advanced';
+
+/** A retired report code and the parameters it sets on the report that replaced it. */
+export interface ReportAlias {
+  key: string;
+  parameters: Record<string, string>;
 }
 
 export interface ReportCatalogItem {
@@ -151,6 +175,46 @@ export interface ReportCatalogItem {
   permission?: string | null;
   /** Whether the user holds the export permission; export buttons are hidden otherwise. */
   canExport?: boolean;
+  /** The plain question shown as the card's heading; the title is the formal name under it. */
+  question?: string;
+  questionBn?: string;
+  whenToUse?: string;
+  whenToUseBn?: string;
+  shelf?: ReportShelf;
+  order?: number;
+  columns?: ReportColumn[];
+  /** Old codes that now open this report (saved runs, older links). */
+  aliases?: ReportAlias[];
+}
+
+/** The report an old code now opens, with the parameters it implies; null for a current code. */
+export function resolveAlias(catalog: ReportCatalogItem[], key: string): { report: ReportCatalogItem; parameters: Record<string, string> } | null {
+  for (const report of catalog) {
+    const alias = report.aliases?.find(a => a.key.toLowerCase() === key.toLowerCase());
+    if (alias) {
+      return { report, parameters: alias.parameters ?? {} };
+    }
+  }
+  return null;
+}
+
+/**
+ * An old report's own parameters in the new report's terms: from/to dates become one period, a
+ * year and month become that calendar month. Mirrors ReportAliases on the server.
+ */
+export function translateLegacyParameters(params: Record<string, string | null>): Record<string, string | null> {
+  const out: Record<string, string | null> = { ...params };
+  if (!out['period'] && out['fromDate'] && out['toDate'] && out['toDate'] !== 'today') {
+    out['period'] = `${out['fromDate']}..${out['toDate']}`;
+  }
+  const year = Number(out['year']);
+  const month = Number(out['month']);
+  if (!out['period'] && year >= 2000 && month >= 1 && month <= 12) {
+    const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const mm = String(month).padStart(2, '0');
+    out['period'] = `${year}-${mm}-01..${year}-${mm}-${String(last).padStart(2, '0')}`;
+  }
+  return out;
 }
 
 /** One audited execution, as returned by GET /reports/runs. */
@@ -207,6 +271,13 @@ export function localized(text: LocalizedText | null | undefined, language: Repo
   }
   return language === 'bn' && text.bn ? text.bn : text.en;
 }
+
+export const SHELF_ICONS: Readonly<Record<ReportShelf, string>> = {
+  Farm: 'agriculture',
+  Money: 'payments',
+  Accountant: 'account_balance',
+  Advanced: 'tune',
+};
 
 export const CATEGORY_ICONS: Readonly<Record<ReportCategory, string>> = {
   Livestock: 'pets',

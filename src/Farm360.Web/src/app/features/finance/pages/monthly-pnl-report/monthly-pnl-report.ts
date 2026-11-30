@@ -59,7 +59,7 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
         <mat-menu #exportMenu="matMenu" xPosition="before">
           <button mat-menu-item (click)="exportPdf()" [disabled]="isExporting() || !reportData()"><mat-icon>picture_as_pdf</mat-icon><span>{{ 'Download PDF' | t }}</span></button>
           <button mat-menu-item (click)="exportExcel()" [disabled]="!reportData()"><mat-icon>grid_on</mat-icon><span>{{ 'Download Excel' | t }}</span></button>
-          <a mat-menu-item routerLink="/reports/finance.monthly-pnl"><mat-icon>table_view</mat-icon><span>{{ 'Open as report' | t }}</span></a>
+          <a mat-menu-item routerLink="/reports/finance.profit-loss" [queryParams]="{ monthly: 'true' }"><mat-icon>table_view</mat-icon><span>{{ 'Open as report' | t }}</span></a>
         </mat-menu>
       </div>
     </app-page-header>
@@ -271,11 +271,11 @@ export class MonthlyPnlReportComponent implements OnInit {
 
     this.isExporting.set(true);
 
-    this.reportService.export('finance.monthly-pnl', 'pdf', {
+    this.reportService.export('finance.profit-loss', 'pdf', {
       parameters: {
         farmId: farmId || null,
-        year: year.toString(),
-        month: monthVal.toString()
+        monthly: 'true',
+        period: `${year}-${String(monthVal).padStart(2, '0')}-01..${year}-${String(monthVal).padStart(2, '0')}-${String(new Date(year, monthVal, 0).getDate()).padStart(2, '0')}`,
       }
     }).subscribe({
       next: res => {
@@ -327,11 +327,11 @@ export class MonthlyPnlReportComponent implements OnInit {
     const monthObj = this.months.find(m => m.value === monthVal);
     const monthLabel = monthObj ? monthObj.label : `Month_${monthVal}`;
 
-    this.reportService.export('finance.monthly-pnl', 'xlsx', {
+    this.reportService.export('finance.profit-loss', 'xlsx', {
       parameters: {
         farmId: farmId || null,
-        year: year.toString(),
-        month: monthVal.toString()
+        monthly: 'true',
+        period: `${year}-${String(monthVal).padStart(2, '0')}-01..${year}-${String(monthVal).padStart(2, '0')}-${String(new Date(year, monthVal, 0).getDate()).padStart(2, '0')}`,
       }
     }).subscribe({
       next: res => {

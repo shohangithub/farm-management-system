@@ -60,7 +60,7 @@ interface BatchPnLReportView extends BatchPnLReport {
         <mat-menu #exportMenu="matMenu" xPosition="before">
           <button mat-menu-item (click)="exportPdf()" [disabled]="isExporting() || !reportData()"><mat-icon>picture_as_pdf</mat-icon><span>{{ 'Download PDF' | t }}</span></button>
           <button mat-menu-item (click)="exportExcel()" [disabled]="!reportData()"><mat-icon>grid_on</mat-icon><span>{{ 'Download Excel' | t }}</span></button>
-          <a mat-menu-item [routerLink]="['/reports/finance.batch-pnl']" [queryParams]="{ batchId: batchId() }"><mat-icon>table_view</mat-icon><span>{{ 'Open as report' | t }}</span></a>
+          <a mat-menu-item [routerLink]="['/reports/livestock.batch-report']" [queryParams]="{ batchId: batchId() }"><mat-icon>table_view</mat-icon><span>{{ 'Open as report' | t }}</span></a>
         </mat-menu>
       </div>
     </app-page-header>
@@ -227,7 +227,7 @@ export class BatchPnlReportComponent implements OnInit {
 
     this.isExporting.set(true);
 
-    this.reportService.export('finance.batch-pnl', 'pdf', {
+    this.reportService.export('livestock.batch-report', 'pdf', {
       parameters: {
         farmId: farmId || null,
         batchId: batch
@@ -280,7 +280,7 @@ export class BatchPnlReportComponent implements OnInit {
     const farmId = this.workingContextService.currentFarmValue?.id;
     const batch = this.batchId() || '';
 
-    this.reportService.export('finance.batch-pnl', 'xlsx', {
+    this.reportService.export('livestock.batch-report', 'xlsx', {
       parameters: {
         farmId: farmId || null,
         batchId: batch

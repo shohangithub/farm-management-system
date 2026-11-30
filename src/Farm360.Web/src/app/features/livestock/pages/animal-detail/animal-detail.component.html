@@ -15,18 +15,18 @@
     </button>
 
     <mat-menu #exportMenu="matMenu" xPosition="before" class="!rounded-2xl !p-1.5 shadow-xl border border-gray-100 dark:border-gray-800">
-      <a mat-menu-item routerLink="/reports/finance.animal-life-history" [queryParams]="{ animalId: animal()?.id, autoRun: 'true' }" class="!rounded-xl">
+      <a mat-menu-item routerLink="/reports/livestock.animal-report" [queryParams]="{ animalId: animal()?.id, autoRun: 'true' }" class="!rounded-xl">
         <mat-icon class="!text-gray-500">history</mat-icon>
         <div class="flex flex-col text-left">
-          <span class="font-medium text-xs">{{ 'Full History & Profit/Loss' | t }}</span>
-          <span class="text-[11px] text-gray-400 dark:text-gray-500">{{ 'Every cost, the sale and the profit, from arrival to today' | t }}</span>
+          <span class="font-medium text-xs">{{ 'Animal Full Report' | t }}</span>
+          <span class="text-[11px] text-gray-400 dark:text-gray-500">{{ 'Everything about this animal on one page: costs, health and profit' | t }}</span>
         </div>
       </a>
       <button mat-menu-item [matMenuTriggerFor]="summarySubmenu" class="!rounded-xl">
         <mat-icon class="!text-gray-500">assessment</mat-icon>
         <div class="flex flex-col text-left">
-          <span class="font-medium text-xs">{{ 'Animal summary' | t }}</span>
-          <span class="text-[11px] text-gray-400 dark:text-gray-500">{{ 'Details, weights and profit/loss' | t }}</span>
+          <span class="font-medium text-xs">{{ 'Download the full report' | t }}</span>
+          <span class="text-[11px] text-gray-400 dark:text-gray-500">{{ 'PDF, Excel or CSV' | t }}</span>
         </div>
       </button>
       <button mat-menu-item (click)="exportDossierPdf()" [disabled]="isExporting()" class="!rounded-xl">
@@ -53,20 +53,8 @@
         <mat-icon class="!text-gray-500">restaurant</mat-icon>
         <span class="text-xs">{{ 'Feeding record' | t }}</span>
       </button>
-      <button mat-menu-item [matMenuTriggerFor]="healthSubmenu" class="!rounded-xl">
-        <mat-icon class="!text-gray-500">healing</mat-icon>
-        <span class="text-xs">{{ 'Medical & Health History' | t }}</span>
-      </button>
-      <button mat-menu-item [matMenuTriggerFor]="costSubmenu" class="!rounded-xl">
-        <mat-icon class="!text-gray-500">account_balance_wallet</mat-icon>
-        <span class="text-xs">{{ 'Cost record' | t }}</span>
-      </button>
-      <a mat-menu-item routerLink="/reports/finance.animal-daily-cost" [queryParams]="{ animalId: animal()?.id }" class="!rounded-xl">
-        <mat-icon class="!text-gray-500">calendar_month</mat-icon>
-        <span class="text-xs">{{ 'Daily Cost Report' | t }}</span>
-      </a>
       <div class="my-1 border-t border-gray-100 dark:border-gray-800"></div>
-      <button mat-menu-item (click)="openInReportCenter('livestock.animal-summary')" class="!rounded-xl">
+      <button mat-menu-item (click)="openInReportCenter('livestock.animal-report')" class="!rounded-xl">
         <mat-icon class="!text-gray-500">open_in_new</mat-icon>
         <span class="text-xs">{{ 'Open as report' | t }}</span>
       </button>
@@ -75,15 +63,15 @@
     <!-- Comprehensive Summary Submenu -->
     <mat-menu #summarySubmenu="matMenu" class="!rounded-2xl !p-1.5 shadow-xl border border-gray-100 dark:border-gray-800">
       <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">{{ 'Summary Format' | t }}</div>
-      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-summary', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-report', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-red-500">picture_as_pdf</mat-icon>
         <span class="text-xs">{{ 'PDF Document' | t }}</span>
       </button>
-      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-summary', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-report', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-emerald-600">table_chart</mat-icon>
         <span class="text-xs">{{ 'Excel Spreadsheet (.xlsx)' | t }}</span>
       </button>
-      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-summary', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-report', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-blue-500">article</mat-icon>
         <span class="text-xs">{{ 'CSV Data File' | t }}</span>
       </button>
@@ -110,49 +98,15 @@
     <!-- Feeding Submenu -->
     <mat-menu #feedingSubmenu="matMenu" class="!rounded-2xl !p-1.5 shadow-xl border border-gray-100 dark:border-gray-800">
       <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">{{ 'Feeding Report Format' | t }}</div>
-      <button mat-menu-item (click)="exportAnimalReport('feeding.animal-feeding', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportAnimalReport('feeding.feeding-record', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-red-500">picture_as_pdf</mat-icon>
         <span class="text-xs">{{ 'PDF Document' | t }}</span>
       </button>
-      <button mat-menu-item (click)="exportAnimalReport('feeding.animal-feeding', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportAnimalReport('feeding.feeding-record', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-emerald-600">table_chart</mat-icon>
         <span class="text-xs">{{ 'Excel Spreadsheet (.xlsx)' | t }}</span>
       </button>
-      <button mat-menu-item (click)="exportAnimalReport('feeding.animal-feeding', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
-        <mat-icon class="!text-blue-500">article</mat-icon>
-        <span class="text-xs">{{ 'CSV Data File' | t }}</span>
-      </button>
-    </mat-menu>
-
-    <!-- Health Submenu -->
-    <mat-menu #healthSubmenu="matMenu" class="!rounded-2xl !p-1.5 shadow-xl border border-gray-100 dark:border-gray-800">
-      <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">{{ 'Health Report Format' | t }}</div>
-      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-health', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
-        <mat-icon class="!text-red-500">picture_as_pdf</mat-icon>
-        <span class="text-xs">{{ 'PDF Document' | t }}</span>
-      </button>
-      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-health', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
-        <mat-icon class="!text-emerald-600">table_chart</mat-icon>
-        <span class="text-xs">{{ 'Excel Spreadsheet (.xlsx)' | t }}</span>
-      </button>
-      <button mat-menu-item (click)="exportAnimalReport('livestock.animal-health', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
-        <mat-icon class="!text-blue-500">article</mat-icon>
-        <span class="text-xs">{{ 'CSV Data File' | t }}</span>
-      </button>
-    </mat-menu>
-
-    <!-- Cost Submenu -->
-    <mat-menu #costSubmenu="matMenu" class="!rounded-2xl !p-1.5 shadow-xl border border-gray-100 dark:border-gray-800">
-      <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">{{ 'Cost Report Format' | t }}</div>
-      <button mat-menu-item (click)="exportAnimalReport('finance.animal-cost-ledger', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
-        <mat-icon class="!text-red-500">picture_as_pdf</mat-icon>
-        <span class="text-xs">{{ 'PDF Document' | t }}</span>
-      </button>
-      <button mat-menu-item (click)="exportAnimalReport('finance.animal-cost-ledger', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
-        <mat-icon class="!text-emerald-600">table_chart</mat-icon>
-        <span class="text-xs">{{ 'Excel Spreadsheet (.xlsx)' | t }}</span>
-      </button>
-      <button mat-menu-item (click)="exportAnimalReport('finance.animal-cost-ledger', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportAnimalReport('feeding.feeding-record', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-blue-500">article</mat-icon>
         <span class="text-xs">{{ 'CSV Data File' | t }}</span>
       </button>
@@ -261,10 +215,10 @@
       <p class="text-xs mt-1 text-gray-600 dark:text-gray-400">{{ 'This animal has left the farm. Its history is kept below; new weight, health, breeding, feeding or location records cannot be added.' | t }}</p>
     </div>
     <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto sm:self-center no-print">
-      <a routerLink="/reports/finance.animal-life-history" [queryParams]="{ animalId: animal()!.id, autoRun: 'true' }"
+      <a routerLink="/reports/livestock.animal-report" [queryParams]="{ animalId: animal()!.id, autoRun: 'true' }"
         class="h-9 px-3 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/60 shadow-sm transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900">
         <mat-icon class="!text-[18px] !w-[18px] !h-[18px]" aria-hidden="true">history</mat-icon>
-        {{ 'History & profit/loss' | t }}
+        {{ 'Animal full report' | t }}
       </a>
       <button *ngIf="isSold()" type="button" (click)="documents.openSaleInvoice(animal()!.id)"
         class="h-9 px-3 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/60 shadow-sm transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900">

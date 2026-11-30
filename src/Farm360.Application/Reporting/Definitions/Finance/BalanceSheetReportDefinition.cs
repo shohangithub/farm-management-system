@@ -59,6 +59,23 @@ public sealed class BalanceSheetReportDefinition : ReportDefinition<BalanceSheet
         "Balance Sheet (Statement of Financial Position)",
         "উদ্বৃত্তপত্র (আর্থিক অবস্থার বিবরণী)");
 
+    public override LocalizedText Question => new("What does the farm own and owe?", "খামারের কী আছে, আর কী দেনা?");
+
+    public override LocalizedText WhenToUse => new(
+        "For the bank, a partner or the year-end accounts.",
+        "ব্যাংক, অংশীদার বা বছর শেষের হিসাবের জন্য।");
+
+    public override int Order => 10;
+
+    public override ReportShelf Shelf => ReportShelf.Accountant;
+
+    protected override IReadOnlyList<ReportKpi<BalanceSheetReportRow>> Kpis =>
+    [
+        ReportKpi<BalanceSheetReportRow>.Money("Owns (assets)", "সম্পদ", rows => rows.Where(r => r.Section.StartsWith("1.", StringComparison.Ordinal) || r.Section.StartsWith("১.", StringComparison.Ordinal)).Sum(r => r.AmountBdt)),
+        ReportKpi<BalanceSheetReportRow>.Money("Owes (liabilities)", "দায়", rows => rows.Where(r => r.Section.StartsWith("2.", StringComparison.Ordinal) || r.Section.StartsWith("২.", StringComparison.Ordinal)).Sum(r => r.AmountBdt)),
+        ReportKpi<BalanceSheetReportRow>.Money("Owners' share (equity)", "মালিকানা স্বত্ব", rows => rows.Where(r => r.Section.StartsWith("3.", StringComparison.Ordinal) || r.Section.StartsWith("৩.", StringComparison.Ordinal)).Sum(r => r.AmountBdt)),
+    ];
+
     public override LocalizedText Description => new(
         "What the farm owns, what it owes, and the owner's and investors' share on a date — compared with the previous financial year end.",
         "নির্দিষ্ট তারিখে খামারের সম্পদ, দায় এবং মালিক ও বিনিয়োগকারীদের অংশ — পূর্ববর্তী অর্থবছর শেষের সাথে তুলনাসহ।");

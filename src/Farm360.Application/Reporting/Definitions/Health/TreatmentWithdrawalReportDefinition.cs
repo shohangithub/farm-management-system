@@ -116,6 +116,26 @@ public sealed class TreatmentWithdrawalReportDefinition : ReportDefinition<Treat
 
     public override LocalizedText Title => new("Treatments & Medicine Withdrawal", "চিকিৎসা ও ঔষধের প্রত্যাহারকাল");
 
+    public override LocalizedText Question => new("Which animals are under treatment, and when is their meat or milk safe to sell?", "কোন পশুর চিকিৎসা চলছে, আর কবে মাংস বা দুধ বিক্রি নিরাপদ?");
+
+    public override LocalizedText WhenToUse => new(
+        "Before selling an animal or its milk: never sell inside a medicine's withdrawal period.",
+        "পশু বা দুধ বিক্রির আগে: ওষুধের প্রত্যাহারকালের মধ্যে কখনো বিক্রি করবেন না।");
+
+    public override int Order => 130;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No treatments in this period, and no animal is inside a withdrawal period.",
+        "এই সময়ে কোনো চিকিৎসা নেই, আর কোনো পশুর প্রত্যাহারকাল চলছে না।");
+
+    protected override IReadOnlyList<ReportKpi<TreatmentWithdrawalReportRow>> Kpis =>
+    [
+        ReportKpi<TreatmentWithdrawalReportRow>.Text("Do not sell today", "আজ বিক্রি করবেন না", (rows, lang) => rows.Count(r => r.Section.StartsWith("A.", StringComparison.Ordinal) || r.Section.StartsWith("ক.", StringComparison.Ordinal)).ToString(System.Globalization.CultureInfo.InvariantCulture), rows => rows.Any(r => r.Section.StartsWith("A.", StringComparison.Ordinal) || r.Section.StartsWith("ক.", StringComparison.Ordinal)) ? ReportTone.Bad : ReportTone.Good),
+        ReportKpi<TreatmentWithdrawalReportRow>.Count("Treatments", "চিকিৎসা"),
+        ReportKpi<TreatmentWithdrawalReportRow>.Count("Animals treated", "চিকিৎসা পাওয়া পশু", rows => rows.Select(r => r.Tag).Distinct().Count()),
+        ReportKpi<TreatmentWithdrawalReportRow>.Money("Treatment cost", "চিকিৎসার খরচ", rows => rows.Sum(r => r.CostBdt ?? 0m)),
+    ];
+
     public override LocalizedText Description => new(
         "Which animals must not be sold or milked yet because of medicine? Animals still inside a withdrawal period are listed first, then every other treatment started in the period with its medicine, dose and safe dates.",
         "ঔষধের কারণে কোন পশু এখনো বিক্রি বা দোহন করা যাবে না? প্রত্যাহারকালে থাকা পশু আগে, তারপর নির্বাচিত সময়ে শুরু হওয়া অন্যান্য চিকিৎসা — ঔষধ, মাত্রা ও নিরাপদ তারিখসহ।");

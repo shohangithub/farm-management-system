@@ -48,6 +48,27 @@ public sealed record ReportDataSet(
     /// <summary>"How to read this report" lines, in the report's language (empty when none).</summary>
     public IReadOnlyList<string> NotesOrEmpty => Notes ?? [];
 
+    /// <summary>The report's plain question ("Did we make a profit?"), printed as the heading; the formal <see cref="Title"/> goes under it.</summary>
+    public string? Question { get; init; }
+
+    /// <summary>One line on when to use this report.</summary>
+    public string? WhenToUse { get; init; }
+
+    /// <summary>A friendly line for an empty result that says what to do next.</summary>
+    public string? EmptyMessage { get; init; }
+
+    /// <summary>Plain explanations of the trade words in the column headings (the PDF footnote).</summary>
+    public IReadOnlyList<string> Glossary { get; init; } = [];
+
+    /// <summary>The heading to print: the question when there is one, else the title.</summary>
+    public string Heading => string.IsNullOrWhiteSpace(Question) ? Title : Question!;
+
+    /// <summary>The formal name printed under the question, or null when the heading already is it.</summary>
+    public string? SubHeading => string.IsNullOrWhiteSpace(Question) || string.Equals(Question, Title, System.StringComparison.Ordinal) ? null : Title;
+
+    /// <summary>The empty-result line in this report's language.</summary>
+    public string EmptyText => string.IsNullOrWhiteSpace(EmptyMessage) ? Text(ReportStrings.NoData) : EmptyMessage!;
+
     /// <summary>
     /// The label printed on the grand-total band. Statements override it ("Net profit / (loss)")
     /// so the bottom line says what it is instead of a generic "Grand total".

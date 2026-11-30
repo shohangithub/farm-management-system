@@ -29,12 +29,14 @@ public sealed class FarmScopedReportExecutionService(
 
     public async Task<ReportDataSet> RunAsync(ReportRequest request, CancellationToken cancellationToken = default)
     {
+        request = ReportAliases.Rewrite(request);
         await EnsureEntityParametersAccessibleAsync(request, cancellationToken).ConfigureAwait(false);
         return await inner.RunAsync(request, cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<RenderedReport> ExportAsync(ReportRequest request, ReportExportFormat format, CancellationToken cancellationToken = default)
     {
+        request = ReportAliases.Rewrite(request);
         await EnsureEntityParametersAccessibleAsync(request, cancellationToken).ConfigureAwait(false);
         return await inner.ExportAsync(request, format, cancellationToken).ConfigureAwait(false);
     }

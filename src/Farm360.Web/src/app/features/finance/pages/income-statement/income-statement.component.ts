@@ -217,8 +217,11 @@ export class IncomeStatementComponent {
 
   export(format: 'pdf' | 'xlsx'): void {
     const farmId = this.context.currentFarmValue?.id ?? null;
-    this.reports.export('finance.income-statement', format, {
-      parameters: { farmId, fromDate: this.period.fromDate, toDate: this.period.toDate }
+    this.reports.export('finance.profit-loss', format, {
+      parameters: {
+        farmId,
+        period: this.period.fromDate && this.period.toDate ? `${this.period.fromDate}..${this.period.toDate}` : 'fiscal-year-to-date',
+      }
     }).subscribe({
       next: res => {
         if (res.body) {

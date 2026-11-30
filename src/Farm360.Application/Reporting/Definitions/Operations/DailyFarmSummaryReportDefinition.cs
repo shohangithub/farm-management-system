@@ -77,6 +77,30 @@ public sealed class DailyFarmSummaryReportDefinition : ReportDefinition<DailyFar
 
     public override LocalizedText Title => new("Daily Farm Summary", "দৈনিক খামার সারসংক্ষেপ");
 
+    public override LocalizedText Question => new("What happened on the farm today?", "আজ খামারে কী হল?");
+
+    public override LocalizedText WhenToUse => new(
+        "Every evening: animals in and out, feeding done, treatments, stock to reorder and cash.",
+        "প্রতিদিন সন্ধ্যায়: পশু আসা-যাওয়া, খাওয়ানো, চিকিৎসা, কম মজুদ ও নগদ টাকা।");
+
+    public override int Order => 10;
+
+    public override LocalizedText? EmptyMessage => new(
+        "Nothing was recorded for this day yet.",
+        "এই দিনের জন্য এখনো কিছু লেখা হয়নি।");
+
+    protected override IReadOnlyList<ReportKpi<DailyFarmSummaryReportRow>> Kpis =>
+    [
+        ReportKpi<DailyFarmSummaryReportRow>.Number("Animals on the farm", "খামারে পশু", rows => Find(rows, "On farm at end of day", "দিনের শেষে খামারে")?.Quantity, 0, "", ""),
+        ReportKpi<DailyFarmSummaryReportRow>.Number("Feedings done", "সম্পন্ন খাওয়ানো", rows => Find(rows, "Feedings done", "সম্পন্ন (")?.Quantity, 0, "", ""),
+        ReportKpi<DailyFarmSummaryReportRow>.Number("Feedings still pending", "এখনো বাকি খাওয়ানো", rows => Find(rows, "Feedings still pending", "এখনো বাকি")?.Quantity, 0, "", ""),
+        ReportKpi<DailyFarmSummaryReportRow>.Number("Treatments started", "শুরু হওয়া চিকিৎসা", rows => Find(rows, "Treatments started", "শুরু হওয়া চিকিৎসা")?.Quantity, 0, "", ""),
+        ReportKpi<DailyFarmSummaryReportRow>.Money("Net cash flow", "নিট নগদ প্রবাহ", rows => Find(rows, "Net cash flow", "নিট নগদ প্রবাহ")?.AmountBdt, toned: true),
+    ];
+
+    private static DailyFarmSummaryReportRow? Find(IReadOnlyList<DailyFarmSummaryReportRow> rows, string en, string bn) =>
+        rows.FirstOrDefault(r => r.Item.StartsWith(en, StringComparison.Ordinal) || r.Item.StartsWith(bn, StringComparison.Ordinal));
+
     public override LocalizedText Description => new(
         "What happened on the farm today? Animals in and out, feedings done against plan, feed used, treatments and vaccinations, items running low and cash in and out — on one page.",
         "আজ খামারে কী হয়েছে? পশু আসা-যাওয়া, পরিকল্পনার তুলনায় খাওয়ানো, ব্যবহৃত খাদ্য, চিকিৎসা ও টিকা, ফুরিয়ে আসা মালামাল এবং নগদ আয়-ব্যয় — এক পাতায়।");

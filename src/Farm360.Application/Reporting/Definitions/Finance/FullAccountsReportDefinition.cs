@@ -33,6 +33,23 @@ public sealed class FullAccountsReportDefinition : ReportDefinition<FullAccounts
 
     public override LocalizedText Title => new("Full Accounts Statement", "সম্পূর্ণ হিসাব বিবরণী");
 
+    public override LocalizedText Question => new("The whole year's accounts on one statement", "পুরো সময়ের সব হিসাব এক বিবরণীতে");
+
+    public override LocalizedText WhenToUse => new(
+        "For the accountant or an audit: cash, profit, stock, animals and loans together.",
+        "হিসাবরক্ষক বা নিরীক্ষার জন্য: নগদ, লাভ, মজুদ, পশু ও ঋণ একসাথে।");
+
+    public override int Order => 20;
+
+    public override ReportShelf Shelf => ReportShelf.Accountant;
+
+    protected override IReadOnlyList<ReportKpi<FullAccountsReportRow>> Kpis =>
+    [
+        ReportKpi<FullAccountsReportRow>.Money("Net operating profit", "নিট পরিচালন মুনাফা", rows => rows.FirstOrDefault(r => r.LineItem.StartsWith("NET OPERATING", StringComparison.Ordinal) || r.LineItem.StartsWith("নিট পরিচালন", StringComparison.Ordinal))?.AmountBdt, toned: true),
+        ReportKpi<FullAccountsReportRow>.Money("Cash at the end", "শেষে নগদ", rows => rows.FirstOrDefault(r => r.LineItem is "Cash at the end" or "শেষে নগদ")?.AmountBdt),
+        ReportKpi<FullAccountsReportRow>.Money("Stock at the end", "শেষে মজুদ", rows => rows.FirstOrDefault(r => r.LineItem is "Stock at the end" or "শেষে মজুদ")?.AmountBdt),
+    ];
+
     public override LocalizedText Description => new(
         "The whole money picture for a period on one page: cash in and out, income, every cost incl. labour, stock and animals, credit, investors, profit share, shares and loans.",
         "এক বিবরণীতে নির্দিষ্ট সময়ের পুরো আর্থিক চিত্র: নগদ আসা-যাওয়া, আয়, শ্রমিকসহ সব খরচ, মজুদ ও পশু, বাকি লেনদেন, বিনিয়োগকারী, লভ্যাংশ, শেয়ার ও ঋণ।");

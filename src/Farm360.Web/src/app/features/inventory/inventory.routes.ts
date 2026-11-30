@@ -63,7 +63,7 @@ export const INVENTORY_ROUTES: Routes = [
   },
   {
     path: 'reports/daily-consumption',
-    redirectTo: '/reports/inventory.daily-consumption',
+    redirectTo: '/reports/inventory.stock-usage',
     pathMatch: 'full'
   },
   {

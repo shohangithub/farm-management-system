@@ -65,7 +65,7 @@ export class InventorySubnavComponent {
     { path: '/inventory/daily-consumables', icon: 'today', label: 'Daily Supplies' },
     { path: '/inventory/consumable-plans', icon: 'event_repeat', label: 'Supply Plans' },
     { path: '/inventory/reports/movement', icon: 'query_stats', label: 'Movement Report' },
-    { path: '/reports/inventory.daily-consumption', icon: 'summarize', label: 'Daily Use Report' },
+    { path: '/reports/inventory.stock-usage', icon: 'summarize', label: 'Daily Use Report' },
     { path: '/inventory/base-units', icon: 'straighten', label: 'Units' },
   ];
 }

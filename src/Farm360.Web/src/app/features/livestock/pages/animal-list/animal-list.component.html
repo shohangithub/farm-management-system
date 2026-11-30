@@ -54,7 +54,7 @@
       </button>
 
       <div class="my-1 border-t border-gray-100 dark:border-gray-800"></div>
-      <button mat-menu-item (click)="openInReportCenter('livestock.herd-summary')" class="!rounded-xl">
+      <button mat-menu-item (click)="openInReportCenter('livestock.sell-or-keep')" class="!rounded-xl">
         <mat-icon class="!text-gray-500">open_in_new</mat-icon>
         <span class="text-xs">{{ 'Open as report' | t }}</span>
       </button>
@@ -63,15 +63,15 @@
     <!-- Herd Summary Submenu -->
     <mat-menu #herdSummarySubmenu="matMenu" class="!rounded-2xl !p-1.5 shadow-xl border border-gray-100 dark:border-gray-800">
       <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">{{ 'Summary Format' | t }}</div>
-      <button mat-menu-item (click)="exportReport('livestock.herd-summary', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportReport('livestock.sell-or-keep', 'pdf')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-red-500">picture_as_pdf</mat-icon>
         <span class="text-xs">{{ 'PDF Document' | t }}</span>
       </button>
-      <button mat-menu-item (click)="exportReport('livestock.herd-summary', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportReport('livestock.sell-or-keep', 'xlsx')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-emerald-600">table_chart</mat-icon>
         <span class="text-xs">{{ 'Excel Spreadsheet (.xlsx)' | t }}</span>
       </button>
-      <button mat-menu-item (click)="exportReport('livestock.herd-summary', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
+      <button mat-menu-item (click)="exportReport('livestock.sell-or-keep', 'csv')" [disabled]="isExporting()" class="!rounded-xl">
         <mat-icon class="!text-blue-500">article</mat-icon>
         <span class="text-xs">{{ 'CSV Data File' | t }}</span>
       </button>

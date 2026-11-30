@@ -64,6 +64,27 @@ public sealed class AnimalGrowthReportDefinition : ReportDefinition<AnimalGrowth
 
     public override LocalizedText Title => new("Animal Weight & Growth", "পশুর ওজন ও বৃদ্ধি");
 
+    public override LocalizedText Question => new("Is this animal gaining weight as it should?", "পশুটির ওজন ঠিকমতো বাড়ছে কি?");
+
+    public override LocalizedText WhenToUse => new(
+        "After each weighing, to see the gain per day and what each kg of gain cost in feed.",
+        "প্রতিবার ওজন নেওয়ার পর — দৈনিক বৃদ্ধি আর প্রতি কেজি বৃদ্ধিতে খাদ্য খরচ দেখতে।");
+
+    public override int Order => 40;
+
+    public override LocalizedText? EmptyMessage => new(
+        "This animal has no weighings in this period. Weigh it (or use the tape measure) and run again.",
+        "এই সময়ে পশুটির কোনো ওজন নেই। ওজন নিন (বা ফিতা দিয়ে মাপুন), তারপর আবার চালান।");
+
+    protected override IReadOnlyList<ReportKpi<AnimalGrowthReportRow>> Kpis =>
+    [
+        ReportKpi<AnimalGrowthReportRow>.Number("Latest weight", "সর্বশেষ ওজন", rows => rows.Count == 0 ? null : rows.MaxBy(r => r.Date)!.WeightKg, 1, " kg", " কেজি"),
+        ReportKpi<AnimalGrowthReportRow>.Number("Weight gained", "ওজন বৃদ্ধি", rows => rows.Sum(r => r.GainKg ?? 0m), 1, " kg", " কেজি"),
+        ReportKpi<AnimalGrowthReportRow>.Number("Daily gain (ADG)", "দৈনিক বৃদ্ধি (ADG)", rows => rows.Where(r => r.GainKg is not null).Sum(r => r.IntervalDays) is var d && d > 0 ? rows.Sum(r => r.GainKg ?? 0m) / d : null, 2, " kg/day", " কেজি/দিন"),
+        ReportKpi<AnimalGrowthReportRow>.Money("Feed cost", "খাদ্য খরচ", rows => rows.Sum(r => r.FeedCostBdt)),
+        ReportKpi<AnimalGrowthReportRow>.Money("Feed cost per kg gained", "প্রতি কেজি বৃদ্ধিতে খাদ্য খরচ", rows => rows.Sum(r => r.GainKg ?? 0m) is var g && g > 0m ? rows.Where(r => r.GainKg is not null).Sum(r => r.FeedCostBdt) / g : null),
+    ];
+
     public override LocalizedText Description => new(
         "Is this animal growing well for the feed it eats? Every weigh-in with the weight gained since the last one, the feed eaten in between and what each kg of gain cost.",
         "পশুটি খাওয়া খাদ্যের তুলনায় ঠিকমতো বাড়ছে কি? প্রতিটি ওজনের তারিখে আগের ওজনের পর কত কেজি বেড়েছে, মাঝের সময়ে কত খাদ্য খেয়েছে এবং প্রতি কেজি বৃদ্ধিতে কত খরচ হয়েছে।");

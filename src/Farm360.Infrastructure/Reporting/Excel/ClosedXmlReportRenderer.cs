@@ -89,9 +89,16 @@ public sealed class ClosedXmlReportRenderer : IReportRenderer
             row++;
         }
 
-        sheet.Cell(row, 1).Value = data.Title;
+        sheet.Cell(row, 1).Value = data.Heading;
         sheet.Cell(row, 1).Style.Font.SetBold().Font.SetFontSize(11);
         row++;
+
+        if (data.SubHeading is { } formal)
+        {
+            sheet.Cell(row, 1).Value = formal;
+            sheet.Cell(row, 1).Style.Font.SetBold();
+            row++;
+        }
 
         if (!string.IsNullOrWhiteSpace(data.Meta.Subject))
         {
@@ -136,7 +143,7 @@ public sealed class ClosedXmlReportRenderer : IReportRenderer
 
         if (data.Rows.Count == 0)
         {
-            sheet.Cell(sheetRow, 1).Value = data.Text(ReportStrings.NoData);
+            sheet.Cell(sheetRow, 1).Value = data.EmptyText;
             sheet.Cell(sheetRow, 1).Style.Font.SetItalic();
             return (sheetRow, 0);
         }
@@ -248,10 +255,29 @@ public sealed class ClosedXmlReportRenderer : IReportRenderer
     /// <summary>"How to read this report" lines under the table, one per row, merged across the columns.</summary>
     private static void WriteNotes(IXLWorksheet sheet, ReportDataSet data, int row)
     {
+        var width = Math.Max(1, data.Columns.Count);
+        if (data.Glossary.Count > 0)
+        {
+            var words = sheet.Range(row, 1, row, width);
+            words.Merge();
+            words.Value = data.Text(ReportStrings.WordsUsed);
+            words.Style.Font.SetBold();
+            foreach (var line in data.Glossary)
+            {
+                row++;
+                var cell = sheet.Range(row, 1, row, width);
+                cell.Merge();
+                cell.Value = "* " + line;
+                cell.Style.Alignment.SetWrapText(true);
+                cell.Style.Font.SetFontColor(XLColor.FromHtml("#444444"));
+            }
+
+            row += 2;
+        }
+
         if (data.NotesOrEmpty.Count == 0)
             return;
 
-        var width = Math.Max(1, data.Columns.Count);
         var title = sheet.Range(row, 1, row, width);
         title.Merge();
         title.Value = data.Text(ReportStrings.HowToRead);

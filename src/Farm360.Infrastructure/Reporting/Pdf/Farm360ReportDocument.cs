@@ -39,12 +39,71 @@ internal sealed class Farm360ReportDocument : IDocument
 
     public Farm360ReportDocument(ReportDataSet data)
     {
-        _data = data;
+        _data = FitToPage(data);
+    }
+
+    /// <summary>
+    /// The columns that fit across the page: every essential column, then the detail ("more")
+    /// columns in order while there is room. Whatever is left out is in the Excel download, and the
+    /// page says so — a printed sheet with columns squeezed to slivers helps nobody.
+    /// </summary>
+    internal static ReportDataSet FitToPage(ReportDataSet data)
+    {
+        const float minRelativeMm = 16f;
+        const float serialMm = 10f;
+        var pageWidth = data.Page.Orientation == ReportOrientation.Landscape ? 297f : 210f;
+        var available = pageWidth - (2 * data.Page.MarginMm) - serialMm;
+        static float Width(ReportColumn c, float min) => c.IsRelativeWidth ? min : c.Width;
+
+        var keep = new List<int>();
+        var used = 0f;
+        for (var i = 0; i < data.Columns.Count; i++)
+        {
+            if (!data.Columns[i].Secondary)
+            {
+                keep.Add(i);
+                used += Width(data.Columns[i], minRelativeMm);
+            }
+        }
+
+        for (var i = 0; i < data.Columns.Count; i++)
+        {
+            var column = data.Columns[i];
+            if (column.Secondary && used + Width(column, minRelativeMm) <= available)
+            {
+                keep.Add(i);
+                used += Width(column, minRelativeMm);
+            }
+        }
+
+        if (keep.Count == data.Columns.Count)
+        {
+            return data;
+        }
+
+        keep.Sort();
+        IReadOnlyList<ReportCell> Pick(IReadOnlyList<ReportCell> cells) =>
+            keep.Where(i => i < cells.Count).Select(i => cells[i]).ToList();
+
+        var dropped = data.Columns.Count - keep.Count;
+        var note = data.Language == ReportLanguage.Bn
+            ? $"এই পাতায় জায়গা না থাকায় আরও {ReportValueFormatter.Format(dropped, ReportColumnType.WholeNumber, 0, data.BengaliNumerals, data.Language)}টি কলাম Excel ডাউনলোডে আছে।"
+            : $"{dropped} more column(s) did not fit on this page; they are in the Excel download.";
+
+        return data with
+        {
+            Columns = keep.Select(i => data.Columns[i]).ToList(),
+            Rows = data.Rows.Select(r => r with { Cells = Pick(r.Cells) }).ToList(),
+            Groups = data.Groups.Select(g => g with { Totals = Pick(g.Totals) }).ToList(),
+            GrandTotals = data.GrandTotals.Count == 0 ? data.GrandTotals : Pick(data.GrandTotals),
+            Notes = data.NotesOrEmpty.Append(note).ToList(),
+            Glossary = ReportGlossary.FootnotesFor(keep.Select(i => data.Columns[i]), data.Language),
+        };
     }
 
     public DocumentMetadata GetMetadata() => new()
     {
-        Title = _data.Title,
+        Title = _data.Heading,
         Subject = _data.Meta.Subject ?? _data.Title,
         Author = _data.Meta.OrganizationName,
         Creator = "Farm360 AI",
@@ -80,8 +139,14 @@ internal sealed class Farm360ReportDocument : IDocument
             new LetterheadContent(_data.Meta.OrganizationName, _data.Meta.FarmName, _data.Meta.ContactLine, _data.Meta.Logo),
             col =>
             {
-                col.Item().PaddingTop(3).AlignCenter().Text(_data.Title)
+                // The plain question leads; the formal name sits under it.
+                col.Item().PaddingTop(3).AlignCenter().Text(_data.Heading)
                     .FontSize(TitleFontSize).Bold();
+
+                if (_data.SubHeading is { } formal)
+                {
+                    col.Item().AlignCenter().Text(formal).FontSize(HeaderFontSize).SemiBold();
+                }
 
                 if (!string.IsNullOrWhiteSpace(_data.Meta.Subject))
                 {
@@ -92,15 +157,16 @@ internal sealed class Farm360ReportDocument : IDocument
     private void ComposeBody(IContainer container) =>
         container.Column(col =>
         {
+            // The headline cards come first: the answer before the evidence.
+            if (_data.Summary is { } summary)
+            {
+                col.Item().ShowOnce().PaddingBottom(6).Element(c => ComposeSummary(c, summary));
+            }
+
             // First page only — the reader has the parameters by the time page 2 arrives.
             if (_data.Meta.Parameters.Count > 0)
             {
                 col.Item().ShowOnce().PaddingBottom(4).Element(ComposeParameterBox);
-            }
-
-            if (_data.Summary is { } summary)
-            {
-                col.Item().ShowOnce().PaddingBottom(6).Element(c => ComposeSummary(c, summary));
             }
 
             col.Item().Element(ComposeTable);
@@ -108,6 +174,11 @@ internal sealed class Farm360ReportDocument : IDocument
             if (_data.NotesOrEmpty.Count > 0)
             {
                 col.Item().PaddingTop(8).Element(ComposeNotes);
+            }
+
+            if (_data.Glossary.Count > 0)
+            {
+                col.Item().PaddingTop(6).Element(ComposeGlossary);
             }
 
             if (_data.Page.ShowSignatureBlock)
@@ -162,7 +233,7 @@ internal sealed class Farm360ReportDocument : IDocument
         if (_data.Rows.Count == 0)
         {
             container.PaddingVertical(20).AlignCenter()
-                .Text(_data.Text(ReportStrings.NoData))
+                .Text(_data.EmptyText)
                 .FontSize(10).FontColor(Muted);
             return;
         }
@@ -417,17 +488,31 @@ internal sealed class Farm360ReportDocument : IDocument
 
             if (summary.Figures.Count > 0)
             {
+                // The first few figures are the headline cards; any others follow in a smaller band.
                 const int perRow = 5;
-                foreach (var chunk in summary.Figures.Chunk(perRow))
+                var headline = summary.Figures.Take(perRow).ToArray();
+                col.Item().Row(row =>
+                {
+                    foreach (var figure in headline)
+                    {
+                        row.RelativeItem().Border(RuleWidth).BorderColor(Colors.Grey.Lighten1).Padding(5).Column(cell =>
+                        {
+                            cell.Item().Text(figure.Label).FontSize(FooterFontSize).FontColor(Muted);
+                            cell.Item().Text(figure.Value).Bold().FontSize(BodyFontSize + 4).FontColor(ToneColor(figure.Tone));
+                        });
+                    }
+                });
+
+                foreach (var chunk in summary.Figures.Skip(perRow).Chunk(perRow))
                 {
                     col.Item().Row(row =>
                     {
                         foreach (var figure in chunk)
                         {
-                            row.RelativeItem().Border(RuleWidth).BorderColor(Colors.Grey.Lighten1).Padding(4).Column(cell =>
+                            row.RelativeItem().Border(RuleWidth).BorderColor(Colors.Grey.Lighten2).Padding(3).Column(cell =>
                             {
                                 cell.Item().Text(figure.Label).FontSize(FooterFontSize).FontColor(Muted);
-                                cell.Item().Text(figure.Value).Bold().FontSize(BodyFontSize + 2).FontColor(ToneColor(figure.Tone));
+                                cell.Item().Text(figure.Value).SemiBold().FontSize(BodyFontSize + 1).FontColor(ToneColor(figure.Tone));
                             });
                         }
 
@@ -472,6 +557,22 @@ internal sealed class Farm360ReportDocument : IDocument
                 {
                     row.ConstantItem(8).Text("•").FontSize(FooterFontSize + 0.5f);
                     row.RelativeItem().Text(note).FontSize(FooterFontSize + 0.5f);
+                });
+            }
+        });
+
+    // ── Words used (jargon explained) ───────────────────────────────────────
+
+    private void ComposeGlossary(IContainer container) =>
+        container.Column(col =>
+        {
+            col.Item().Text(ReportStrings.WordsUsed.For(_data.Language)).Bold().FontSize(FooterFontSize + 0.5f);
+            foreach (var line in _data.Glossary)
+            {
+                col.Item().PaddingTop(1).Row(row =>
+                {
+                    row.ConstantItem(8).Text("*").FontSize(FooterFontSize);
+                    row.RelativeItem().Text(line).FontSize(FooterFontSize).FontColor(Muted);
                 });
             }
         });

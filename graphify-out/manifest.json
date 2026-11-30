@@ -3240,8 +3240,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/feeding/pages/animal-feeding-plan-list/animal-feeding-plan-list.component.ts": {
-    "mtime": 1795755974.8566008,
-    "ast_hash": "3425244b56235c9a765ede37e0503c9e",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "a6feacdd38b69d9794989f58c6c4d48b",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/feeding/pages/feeding-dashboard/feeding-dashboard.component.ts": {
@@ -3270,8 +3270,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/feeding/pages/today-feeding-dashboard/today-feeding-dashboard.component.ts": {
-    "mtime": 1795755974.8716655,
-    "ast_hash": "c2616b60ca00b40c6639859bcc86f011",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "a3937398850d48b90b1d8ab87f957a3f",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/feeding/services/feeding.service.ts": {
@@ -3310,13 +3310,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/animal-cost-ledger/animal-cost-ledger.ts": {
-    "mtime": 1795755974.8988447,
-    "ast_hash": "c0717ae9552297dc60555bc81b997e78",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "4eabd645e389c7dad5d8d443eadd5a73",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/batch-pnl-report/batch-pnl-report.ts": {
-    "mtime": 1795861375.3306994,
-    "ast_hash": "c82f2c8dc220aea850892f9213bc2ed5",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "2b20b9ffbf0baf0f30825221b31738ce",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/finance-dashboard/finance-dashboard.ts": {
@@ -3335,8 +3335,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/monthly-pnl-report/monthly-pnl-report.ts": {
-    "mtime": 1795755974.9164588,
-    "ast_hash": "9c06ce0229d6dc816079338734e29441",
+    "mtime": 1796009152.2829583,
+    "ast_hash": "797d79b51c88b17bf8e54b3b82fb43af",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/services/finance.service.ts": {
@@ -3570,8 +3570,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/inventory/inventory.routes.ts": {
-    "mtime": 1794820767.3208342,
-    "ast_hash": "d7f5b7c54ff8ef25fc9f3823ad936f59",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "49c88fd7bb640a337408ce1b20954165",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/inventory/models/inventory.models.ts": {
@@ -3725,8 +3725,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-list/animal-list.component.ts": {
-    "mtime": 1795935360.9729106,
-    "ast_hash": "aea87f260b05fd946ae01cb1e4d6ca44",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "9950f0a4f778a96174d93d9472c55d08",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-register/animal-register.component.ts": {
@@ -4220,8 +4220,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Api/Endpoints/ReportEndpoints.cs": {
-    "mtime": 1794820296.478707,
-    "ast_hash": "477f4541b661b9b77ac080b987b3021e",
+    "mtime": 1796007599.8233802,
+    "ast_hash": "5736d2e46e659a87698762b6810ce4fb",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Finance/Commands/ConfigureFarmSharesCommand.cs": {
@@ -4360,8 +4360,8 @@
     "semantic_hash": "41a2c30a854422303c902f49f5b9f3ba"
   },
   "src/Farm360.Application/Reporting/Abstractions/IReportDefinition.cs": {
-    "mtime": 1795487963.8343747,
-    "ast_hash": "599eb8e901a533a9b910824ec92da3f5",
+    "mtime": 1796007945.4737444,
+    "ast_hash": "c001b42ce7827e1d763170eec7ccfa7e",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Abstractions/IReportRenderer.cs": {
@@ -4374,24 +4374,19 @@
     "ast_hash": "56dafe67392a3cef1dcea1eecac10e27",
     "semantic_hash": ""
   },
-  "src/Farm360.Application/Reporting/Definitions/Livestock/AnimalHealthReportDefinition.cs": {
-    "mtime": 1795861194.5952344,
-    "ast_hash": "9047adbf75da7dbf281b72b512bc6373",
-    "semantic_hash": ""
-  },
   "src/Farm360.Application/Reporting/DependencyInjection/ReportingServiceExtensions.cs": {
     "mtime": 1794984938.43282,
     "ast_hash": "7b265acc952ffaa71fdac12f53c435f3",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Model/ReportColumn.cs": {
-    "mtime": 1794818712.2972107,
-    "ast_hash": "40ce857694f3b8482e537ebb9d313d7b",
+    "mtime": 1796007434.7288299,
+    "ast_hash": "911a1ad00460042afb7312c91e507f2c",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Model/ReportDataSet.cs": {
-    "mtime": 1795487963.8333192,
-    "ast_hash": "97aedcf4b40bc65263956c181a391c79",
+    "mtime": 1796007478.0970438,
+    "ast_hash": "4cff23a6812d83975360e16e8c3670f2",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Model/ReportParameter.cs": {
@@ -4400,23 +4395,23 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Model/ReportPrimitives.cs": {
-    "mtime": 1795506229.6511219,
-    "ast_hash": "33b97bb3e8a68fcc6df671397ef0a45f",
+    "mtime": 1796007478.0970438,
+    "ast_hash": "f016a7d75e8e5e576eba27a0ad6e829e",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Model/ReportValueFormatter.cs": {
-    "mtime": 1794818693.1927285,
-    "ast_hash": "6ee2c3261eb057c9948237a72aff8945",
+    "mtime": 1796007535.3915355,
+    "ast_hash": "064f572278c2d16fe73efa24c8dd862d",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Registry/ReportRegistry.cs": {
-    "mtime": 1789800941.147657,
-    "ast_hash": "60069a9bc956ec36363ae7d9881a14c4",
-    "semantic_hash": "60069a9bc956ec36363ae7d9881a14c4"
+    "mtime": 1796007550.6046174,
+    "ast_hash": "ba3b73567b9a586dc19ea050a2561f30",
+    "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Services/ReportExecutionService.cs": {
-    "mtime": 1795847759.720041,
-    "ast_hash": "17c27df1ef3d58ea568f934dd375361f",
+    "mtime": 1796007590.0903566,
+    "ast_hash": "9c92168f01bf9c47ad8536c9aca0bb16",
     "semantic_hash": ""
   },
   "src/Farm360.Contracts/Finance/BalanceSheetDto.cs": {
@@ -4585,13 +4580,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Infrastructure/Reporting/Excel/ClosedXmlReportRenderer.cs": {
-    "mtime": 1795506341.4365761,
-    "ast_hash": "53074f4a7ffb2d1392a338f10312b73e",
+    "mtime": 1796007629.3069901,
+    "ast_hash": "0707d3c34b91cc331755ca27fee8d14c",
     "semantic_hash": ""
   },
   "src/Farm360.Infrastructure/Reporting/Pdf/Farm360ReportDocument.cs": {
-    "mtime": 1795506337.0326211,
-    "ast_hash": "7c26309dd6cac4af170199d6c91e38a8",
+    "mtime": 1796009291.685741,
+    "ast_hash": "29af2d6fdae36b02dd9b7d73a0ea7ca4",
     "semantic_hash": ""
   },
   "src/Farm360.Infrastructure/Reporting/Pdf/QuestPdfReportRenderer.cs": {
@@ -5320,13 +5315,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-detail/animal-detail.component.html": {
-    "mtime": 1795935331.626797,
-    "ast_hash": "fc3fdd5c9500ccb41b0d11ab2eeec3d8",
+    "mtime": 1796009141.5105562,
+    "ast_hash": "cf8fa3f8cec893c99a9cf7d071bdff0c",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-list/animal-list.component.html": {
-    "mtime": 1795935360.9729106,
-    "ast_hash": "cae2cfd5192718956564c9e8aebfcb1b",
+    "mtime": 1796009141.5105562,
+    "ast_hash": "21bbce9394e578809afa623cacca8769",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/livestock/pages/animal-register/animal-register.component.html": {
@@ -5434,11 +5429,6 @@
     "ast_hash": "f5597fec4563c023e8916f65d07209cb",
     "semantic_hash": ""
   },
-  "src/Farm360.Application/Reporting/Definitions/Feeding/AnimalFeedingReportDefinition.cs": {
-    "mtime": 1795861194.5962343,
-    "ast_hash": "0f1e1cf574510582be0d4fbb1b930c8d",
-    "semantic_hash": ""
-  },
   "src/Farm360.Domain/BusinessRules/FarmBusinessRules.cs": {
     "mtime": 1795786525.9946103,
     "ast_hash": "20da390b8087fe29a1f3c9b161aa20d0",
@@ -5500,8 +5490,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/components/report-paper/report-paper.component.ts": {
-    "mtime": 1795530916.359112,
-    "ast_hash": "8008b40c8aad1c3e0cadef8beecc5966",
+    "mtime": 1796009096.6980655,
+    "ast_hash": "05d06c7f13ceae869923ab20c6bdebb6",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/components/report-parameter-panel/report-parameter-panel.component.ts": {
@@ -5510,24 +5500,24 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/models/report.models.ts": {
-    "mtime": 1795847791.3464594,
-    "ast_hash": "9ebd69656fc193d675a824d05c8346e6",
+    "mtime": 1796008949.54759,
+    "ast_hash": "2cc3023274614f5e0de0c11dd343322f",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/pages/report-center/report-center.component.ts": {
-    "mtime": 1795849307.5133624,
-    "ast_hash": "32bcc653d666d7bebb73f59ae9c5ef03",
+    "mtime": 1796008996.495437,
+    "ast_hash": "5b460f5d320b8984dad5c957fb00f3d5",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/pages/report-viewer/report-viewer.component.ts": {
-    "mtime": 1795530876.1992161,
-    "ast_hash": "524c776e7da86205d8f863e5bcb0fa76",
+    "mtime": 1796009024.1044736,
+    "ast_hash": "cda8d6f250f370f635fdf7dd69d71f99",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/reports.routes.ts": {
-    "mtime": 1789804619.9296856,
-    "ast_hash": "076bfc6259b215827dc374ce8aea97f7",
-    "semantic_hash": "076bfc6259b215827dc374ce8aea97f7"
+    "mtime": 1796009291.7261038,
+    "ast_hash": "1b730ca7b1ec0b844d1243a847f04793",
+    "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/services/report.service.ts": {
     "mtime": 1795530887.0758638,
@@ -5545,13 +5535,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Livestock/AnimalGrowthReportDefinition.cs": {
-    "mtime": 1795861183.202322,
-    "ast_hash": "83e8dc333efe8d67c7f53e2133fed24c",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Livestock/HerdPerformanceReportDefinition.cs": {
-    "mtime": 1795861183.2324927,
-    "ast_hash": "f89293e400489125535663a304d1ac01",
+    "mtime": 1796008434.4305754,
+    "ast_hash": "f4ad16270aaea18e6321420acca9a304",
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Common/ProportionalSplit.cs": {
@@ -5610,63 +5595,33 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Feeding/ActiveFeedingPlansCostReportDefinition.cs": {
-    "mtime": 1795093166.6804206,
-    "ast_hash": "45f3ec67545623ca026ba48bf1838934",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Feeding/DailyFeedingWorkflowReportDefinition.cs": {
-    "mtime": 1795861183.1294818,
-    "ast_hash": "4edb89d187b4ae06329eb26c7ac01dc2",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/AnimalCostLedgerReportDefinition.cs": {
-    "mtime": 1795085640.3923678,
-    "ast_hash": "651690f1f5db5c9218cd78ee7db0be2e",
+    "mtime": 1796008434.440132,
+    "ast_hash": "aafa5bc2a0d1515aabd0ad0f2ca3f09c",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/BalanceSheetReportDefinition.cs": {
-    "mtime": 1795861342.957856,
-    "ast_hash": "875cfb49298882b2bd1449fe21022e59",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/BatchPnlReportDefinition.cs": {
-    "mtime": 1795861360.906155,
-    "ast_hash": "a0210dbe45aaec244f49a25e502909ad",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/MonthlyPnlReportDefinition.cs": {
-    "mtime": 1795708297.1162956,
-    "ast_hash": "495c895289883a83ace49b34e9622720",
+    "mtime": 1796008434.436875,
+    "ast_hash": "a5e7e4a7f496a20367a30ddd0fe72530",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/TrialBalanceReportDefinition.cs": {
-    "mtime": 1795085847.9357665,
-    "ast_hash": "4edd44f19fe02fedd4587323b57d6ae4",
+    "mtime": 1796008434.4391303,
+    "ast_hash": "fd60ec47f832622a4b2cf2b61995bc09",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Health/VaccinationComplianceReportDefinition.cs": {
-    "mtime": 1795085919.1983695,
-    "ast_hash": "97bc349e547c84271b2ab25349866b4f",
+    "mtime": 1796008434.4325755,
+    "ast_hash": "ef7e9759fb9e3e35b695c571e1f498e4",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Inventory/FeedStockValuationReportDefinition.cs": {
-    "mtime": 1795086018.5030942,
-    "ast_hash": "718ccd3b4fee00082bfa3f6ced5939d3",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Livestock/AnimalSummaryReportDefinition.cs": {
-    "mtime": 1795861331.4002967,
-    "ast_hash": "53c5afd33eafb2c9f9fb43d6452f11c0",
+    "mtime": 1796008434.4315753,
+    "ast_hash": "0c9666cffbeac1d880bc4edc2a26e495",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Livestock/HerdRegisterReportDefinition.cs": {
-    "mtime": 1795861183.2481508,
-    "ast_hash": "c68bcd03238bb5d9c8f853f332eaf22a",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Livestock/HerdSummaryReportDefinition.cs": {
-    "mtime": 1795861183.264773,
-    "ast_hash": "91bdea024f2849d55b9c230de846cf3a",
+    "mtime": 1796008434.4305754,
+    "ast_hash": "6a37f68da3a00f26bc0957bf7aec70e8",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/components/report-entity-picker/report-entity-picker.component.ts": {
@@ -5742,21 +5697,6 @@
   "src/Farm360.Application/Inventory/Queries/PurchaseReturns/GetReturnablePoItemsQuery.cs": {
     "mtime": 1792220910.2730815,
     "ast_hash": "d491723420286820f6879d4de68fcf9b",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Feeding/AnimalWiseConsumptionReportDefinition.cs": {
-    "mtime": 1795861183.1160262,
-    "ast_hash": "d26b7f90f0daa22b7ca9785ccdb47348",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Inventory/DailyInventoryConsumptionReportDefinition.cs": {
-    "mtime": 1795086103.0105236,
-    "ast_hash": "ef380972d645d22caf01c5144aaf281c",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Inventory/ItemWiseConsumptionReportDefinition.cs": {
-    "mtime": 1795086040.2480614,
-    "ast_hash": "fc16e6c788a18eeeae036fbaa435708d",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Subscriptions/Commands/AdminExtendTrialCommand.cs": {
@@ -6005,13 +5945,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/FullAccountsReportDefinition.cs": {
-    "mtime": 1795708318.317407,
-    "ast_hash": "701a11ebaf7921c150ac543aa6938818",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/IncomeExpenseReportDefinition.cs": {
-    "mtime": 1795085809.8166623,
-    "ast_hash": "3a49aa8a8db5ac3001599b9704545deb",
+    "mtime": 1796008434.436875,
+    "ast_hash": "69b1d6f26c4cf82cc5c99a3cd9bf4813",
     "semantic_hash": ""
   },
   "src/Farm360.Contracts/Finance/FullAccountsReportDto.cs": {
@@ -6030,8 +5965,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/income-expense-report/income-expense-report.ts": {
-    "mtime": 1795701716.5536246,
-    "ast_hash": "86233a68f6a0b6c1316733193aa60302",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "9823c3c4f5d3c23bca67e5b5f663a9a1",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/utils/accounts-report-print.ts": {
@@ -6265,13 +6200,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/FixedAssetScheduleReportDefinition.cs": {
-    "mtime": 1795085882.273494,
-    "ast_hash": "a7c6deeb18734b377e57821026278953",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/IncomeStatementReportDefinition.cs": {
-    "mtime": 1795708297.1173046,
-    "ast_hash": "bda77a8f3cf61a90da3b3f088417f487",
+    "mtime": 1796008434.4391303,
+    "ast_hash": "53c3e078e601a0042f123dcc4a3e450e",
     "semantic_hash": ""
   },
   "src/Farm360.Contracts/Finance/FinancialStatementsDtos.cs": {
@@ -6345,8 +6275,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/income-statement/income-statement.component.ts": {
-    "mtime": 1795755974.9102104,
-    "ast_hash": "0f96420d7f026a5664e92ad70fa2bb00",
+    "mtime": 1796009152.2829583,
+    "ast_hash": "ae67915a7577f4f433dc320fa3dd5aa3",
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Finance/FinancialStatementsTests.cs": {
@@ -6405,13 +6335,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Feeding/AnimalNutritionReportDefinition.cs": {
-    "mtime": 1795085757.1648362,
-    "ast_hash": "b26fcc80afcb97a5569c42691270ddec",
+    "mtime": 1796008434.440132,
+    "ast_hash": "e693f7f6eedf1efbd8751312459f6b2c",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Feeding/FeedRequirementReportDefinition.cs": {
-    "mtime": 1795085916.5576856,
-    "ast_hash": "c6fc56cb1913557b2f425252bbf092d8",
+    "mtime": 1796008434.4315753,
+    "ast_hash": "e2c638de4323d88c96413e1102b0ea29",
     "semantic_hash": ""
   },
   "src/Farm360.Domain/Inventory/Units.cs": {
@@ -6805,48 +6735,38 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/CashFlowStatementReportDefinition.cs": {
-    "mtime": 1795085812.0646825,
-    "ast_hash": "f6e8343db1dd771463fc99ac1b16f4e8",
+    "mtime": 1796008434.4381294,
+    "ast_hash": "6d6684481b4fd435bf2870f822414797",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/PurchaseRegisterReportDefinition.cs": {
-    "mtime": 1795861183.1736126,
-    "ast_hash": "88dd408dddef08f7c804a0d5bc8a561d",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/SalesRegisterReportDefinition.cs": {
-    "mtime": 1795085880.16811,
-    "ast_hash": "91ad80ca86cb8e94afcc7fd336d5d1cf",
+    "mtime": 1796008434.4348767,
+    "ast_hash": "d5ecd311275da71bf4751e525bbbcefe",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/TradeAgeingReportDefinition.cs": {
-    "mtime": 1795085926.3677278,
-    "ast_hash": "cdebd92677c7ea5b1fcf99ad155447e9",
+    "mtime": 1796008434.4358752,
+    "ast_hash": "68e719a7b1b6d04a7616cebc233b5467",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Health/MortalityMorbidityReportDefinition.cs": {
-    "mtime": 1795085843.0485227,
-    "ast_hash": "d5dae0783dc2504d834698934e7ea971",
+    "mtime": 1796008468.077829,
+    "ast_hash": "1b70a69fba8b71d3f80659fd786c12b2",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Health/TreatmentWithdrawalReportDefinition.cs": {
-    "mtime": 1795934695.792017,
-    "ast_hash": "fff59af1cab6b7029f85317eb068b7a5",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Livestock/BatchPerformanceReportDefinition.cs": {
-    "mtime": 1795085675.3463778,
-    "ast_hash": "eda155cf1e61127b3e70c8ae5a73a579",
+    "mtime": 1796008434.4338763,
+    "ast_hash": "ae0f55d9380f770d2364c2c73e9807a0",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Operations/DailyFarmSummaryReportDefinition.cs": {
-    "mtime": 1795085966.4604099,
-    "ast_hash": "07cade0b9ce9922a568285d026687de5",
+    "mtime": 1796008434.4296744,
+    "ast_hash": "4eee10b1d4c279773604ac4ddb01e1a7",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Services/FarmScopedReportExecutionService.cs": {
-    "mtime": 1794820729.6810808,
-    "ast_hash": "9431fa6379806527383e1491df145bb9",
+    "mtime": 1796007590.0903566,
+    "ast_hash": "bc162418000c4ac251d4c731f7eba147",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Services/ReportEnvironment.cs": {
@@ -7155,8 +7075,8 @@
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Reporting/NewStandardReportsTests.cs": {
-    "mtime": 1794909803.5065331,
-    "ast_hash": "f3fbeb5c366b77b02c585eea8f364eec",
+    "mtime": 1796008608.5372846,
+    "ast_hash": "a0e838bc11e601de37e0192ceedec6cb",
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Reporting/ReportExecutionServiceTests.cs": {
@@ -7170,8 +7090,8 @@
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Reporting/ReportTotalsTests.cs": {
-    "mtime": 1794820677.371116,
-    "ast_hash": "e2da7a4ca2c74019c3e63eb888445878",
+    "mtime": 1796008608.5372846,
+    "ast_hash": "a4278fa500ae9f4326b8cae2132709fb",
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Reporting/ReportingTestKit.cs": {
@@ -7234,24 +7154,14 @@
     "ast_hash": "c448360fac43e5f9eac0c012a9e8194d",
     "semantic_hash": ""
   },
-  "src/Farm360.Application/Reporting/Definitions/Finance/AnimalDailyCostByAnimalReportDefinition.cs": {
-    "mtime": 1795861183.1466131,
-    "ast_hash": "e3e394d26f0cc61bb4b764fbd8e8636d",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/AnimalDailyCostReportDefinition.cs": {
-    "mtime": 1795085594.90311,
-    "ast_hash": "0edac0b0743fa89d394f303d52622a6c",
-    "semantic_hash": ""
-  },
   "src/Farm360.Application/Reporting/Definitions/Finance/DailyAnimalCostCalculator.cs": {
     "mtime": 1795081124.1508274,
     "ast_hash": "e0ee5342814f3fbc48ea331104bc0391",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Finance/HerdDailyCostReportDefinition.cs": {
-    "mtime": 1795861424.510135,
-    "ast_hash": "ce3186b0a2e306afcb34aa9c3276bbdf",
+    "mtime": 1796008434.44113,
+    "ast_hash": "4f2ea3647c56ca08698bbfb80f7409f7",
     "semantic_hash": ""
   },
   "src/Farm360.Infrastructure/Messaging/BulkSmsBdSmsService.cs": {
@@ -7270,8 +7180,8 @@
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Reporting/DailyAnimalCostReportTests.cs": {
-    "mtime": 1795081410.9587927,
-    "ast_hash": "b335419868b85da6206f55b25937e57f",
+    "mtime": 1796008584.2773962,
+    "ast_hash": "cf0b2f5c0cedef39867109e26f2e85cd",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Feeding/Commands/DailyFeedSheets/FeedSheetPlanCommands.cs": {
@@ -7357,26 +7267,6 @@
   "src/Farm360.Web/src/app/features/livestock/dialogs/undo-exit-dialog/undo-exit-dialog.component.ts": {
     "mtime": 1795589689.899092,
     "ast_hash": "a2e9d180e386d78581a5c47c31f31132",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/SoldAnimalsProfitReportDefinition.cs": {
-    "mtime": 1795491029.5451405,
-    "ast_hash": "1fe9fae73131b6633d0c1d306b84de6c",
-    "semantic_hash": ""
-  },
-  "tests/Farm360.Application.UnitTests/Reporting/SoldAnimalsProfitReportTests.cs": {
-    "mtime": 1795488300.0792284,
-    "ast_hash": "6875cd8a56f050733cad9d6112a85f3d",
-    "semantic_hash": ""
-  },
-  "src/Farm360.Application/Reporting/Definitions/Finance/AnimalLifeHistoryReportDefinition.cs": {
-    "mtime": 1795797142.8858821,
-    "ast_hash": "323781492637400f340c00f2b5124389",
-    "semantic_hash": ""
-  },
-  "tests/Farm360.Application.UnitTests/Reporting/AnimalLifeHistoryReportTests.cs": {
-    "mtime": 1795787176.0610087,
-    "ast_hash": "6a85052d25a61b4f75ef3547dd22391f",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Common/Phones/PhoneNumberNormalizer.cs": {
@@ -7610,8 +7500,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/reports.ts": {
-    "mtime": 1795847802.169074,
-    "ast_hash": "93d6be4b3582b17bbcb6d50149390a2a",
+    "mtime": 1796009167.533947,
+    "ast_hash": "662f92b7cd9a2443f66decd0f4aea247",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/settings.ts": {
@@ -7740,8 +7630,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/inventory/components/inventory-subnav/inventory-subnav.component.ts": {
-    "mtime": 1795753391.5153604,
-    "ast_hash": "bafb180d4f5d4f3d313220977f70e08d",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "a5ce318890d7f1d1ef16949017e9f4d5",
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Feeding/GetFcrAnalyticsQueryTests.cs": {
@@ -7905,8 +7795,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Application/Reporting/Definitions/Livestock/SellOrKeepReportDefinition.cs": {
-    "mtime": 1795786670.853454,
-    "ast_hash": "ac661db4d55df52294b3c3513d0d3aeb",
+    "mtime": 1796007861.5275936,
+    "ast_hash": "2ff30a6a7dd2e3d305e993528f9b8e44",
     "semantic_hash": ""
   },
   "src/Farm360.Persistence/Migrations/20261127090000_AddBreedExpectedPricePerKg.Designer.cs": {
@@ -7940,8 +7830,8 @@
     "semantic_hash": ""
   },
   "tests/Farm360.Application.UnitTests/Reporting/SellOrKeepReportTests.cs": {
-    "mtime": 1795787299.7309127,
-    "ast_hash": "50710b7348d05f149f836954e0e93052",
+    "mtime": 1796008721.2445629,
+    "ast_hash": "aac2b67aa53e6bfb9b9e454cd40c16aa",
     "semantic_hash": ""
   },
   "src/Farm360.Api/Endpoints/NotificationEndpoints.cs": {
@@ -8339,11 +8229,6 @@
     "ast_hash": "3b06b4e9bf6f6be4f8a1b818a74cb200",
     "semantic_hash": ""
   },
-  "src/Farm360.Application/Reporting/Definitions/Finance/MoneyAccountReportDefinitions.cs": {
-    "mtime": 1795861337.012257,
-    "ast_hash": "1fa2e5b72e886af1d883faf8704ad81b",
-    "semantic_hash": ""
-  },
   "src/Farm360.Contracts/Finance/MoneyAccountDtos.cs": {
     "mtime": 1795844565.261329,
     "ast_hash": "b8d61a4a1593a71185facd2780fc6692",
@@ -8415,8 +8300,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/money-accounts/money-accounts.component.ts": {
-    "mtime": 1795845574.3952005,
-    "ast_hash": "bc89b043a75b33b2b66af25c758ef701",
+    "mtime": 1796009141.5129235,
+    "ast_hash": "bd0b42e374940eef673316e0d872b3da",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/finance/pages/partners/partner-statement.component.ts": {
@@ -8450,8 +8335,8 @@
     "semantic_hash": ""
   },
   "tests/Farm360.Application.IntegrationTests/Scenario/FarmYearReportsTests.cs": {
-    "mtime": 1795861491.4781673,
-    "ast_hash": "705f8f1a2699cdf4a935557e32b80d9d",
+    "mtime": 1796008820.8957856,
+    "ast_hash": "6a82e48d3886176007c2e0923109bb22",
     "semantic_hash": ""
   },
   "tests/Farm360.Application.IntegrationTests/Scenario/FarmYearScenario.cs": {
@@ -8460,8 +8345,8 @@
     "semantic_hash": ""
   },
   "tests/Farm360.Application.IntegrationTests/Scenario/ReportSweepTests.cs": {
-    "mtime": 1795848794.9589827,
-    "ast_hash": "ce96349c0af16987d1d6b40175e2827d",
+    "mtime": 1796008802.82234,
+    "ast_hash": "4c79e443dee239d3e81f59169e0b8cc4",
     "semantic_hash": ""
   },
   "tests/Farm360.Application.IntegrationTests/Scenario/ScenarioHost.cs": {
@@ -8552,6 +8437,81 @@
   "tests/Farm360.Domain.UnitTests/Health/DosePlanTests.cs": {
     "mtime": 1795934956.9845543,
     "ast_hash": "2ef90771ed8361857ced1f7c618530f2",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Abstractions/ReportKpi.cs": {
+    "mtime": 1796007670.5135407,
+    "ast_hash": "71f88dbbd660d049587d03c4853adfbb",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Feeding/FeedReportText.cs": {
+    "mtime": 1796007869.8365488,
+    "ast_hash": "3b7bf39a8cef395ac1961fca727658b8",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Feeding/FeedingRecordReportDefinition.cs": {
+    "mtime": 1796007915.1997716,
+    "ast_hash": "e2d755a7ef3867e89a77d96080fcfc7c",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Finance/CashBookReportDefinition.cs": {
+    "mtime": 1796008046.8636067,
+    "ast_hash": "4f72e4b4739b6d562ce838d90d02361f",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Finance/PartnerStatementReportDefinition.cs": {
+    "mtime": 1796008434.4358752,
+    "ast_hash": "17a51570e2cd3e6a8a7812f1a40d3a8e",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Finance/ProfitLossReportDefinition.cs": {
+    "mtime": 1796008008.4819908,
+    "ast_hash": "c78b28ea8a48401a12a7edbaabda724c",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Finance/SalesProfitReportDefinition.cs": {
+    "mtime": 1796008166.293899,
+    "ast_hash": "6c0031de80566686e5851f9b3c7887d6",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Inventory/StockUsageReportDefinition.cs": {
+    "mtime": 1796008088.623306,
+    "ast_hash": "6f07eb4113465719a2b221d410cfdf53",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Livestock/AnimalReportDefinition.cs": {
+    "mtime": 1796010382.9844644,
+    "ast_hash": "4b4b60e55167b20e4dce29ffa1b66ce6",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Definitions/Livestock/BatchReportDefinition.cs": {
+    "mtime": 1796008295.0619614,
+    "ast_hash": "acc46adb0d7dbfb6dec566afe72f17e2",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Model/ReportGlossary.cs": {
+    "mtime": 1796007464.1722462,
+    "ast_hash": "906d3c4933e1e92c0c4c5eb5b850144c",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Application/Reporting/Registry/ReportAliases.cs": {
+    "mtime": 1796007582.586334,
+    "ast_hash": "eb5b65acbd9c23d52999bc80326dff07",
+    "semantic_hash": ""
+  },
+  "tests/Farm360.Application.UnitTests/Reporting/AnimalReportTests.cs": {
+    "mtime": 1796008578.755496,
+    "ast_hash": "14152287667b30f2633d6b724d54b6ad",
+    "semantic_hash": ""
+  },
+  "tests/Farm360.Application.UnitTests/Reporting/ReportAliasTests.cs": {
+    "mtime": 1796008642.6036816,
+    "ast_hash": "fbfa74ffb5ff638113f491cbecb2345b",
+    "semantic_hash": ""
+  },
+  "tests/Farm360.Application.UnitTests/Reporting/SalesProfitReportTests.cs": {
+    "mtime": 1796008608.33555,
+    "ast_hash": "67637c59e75beabfd97b4e85abc76be9",
     "semantic_hash": ""
   }
 }

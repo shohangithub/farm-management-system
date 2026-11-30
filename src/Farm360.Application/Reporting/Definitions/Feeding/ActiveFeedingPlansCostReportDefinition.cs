@@ -35,6 +35,28 @@ public sealed class ActiveFeedingPlansCostReportDefinition : ReportDefinition<Ac
         "Active Feeding Plans & Cost Projection Report",
         "সক্রিয় খাদ্য পরিকল্পনা ও খরচ পূর্বাভাস প্রতিবেদন");
 
+    public override LocalizedText Question => new("What will feeding cost us this month?", "এই মাসে খাওয়াতে কত খরচ হবে?");
+
+    public override LocalizedText WhenToUse => new(
+        "To budget feed: every animal on a feeding plan, its daily ration and cost.",
+        "খাদ্যের বাজেট করতে: পরিকল্পনায় থাকা প্রতিটি পশুর দৈনিক রেশন ও খরচ।");
+
+    public override int Order => 20;
+
+    public override ReportShelf Shelf => ReportShelf.Advanced;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No animal has an active feeding plan. Assign a feed chart on the Feeding page.",
+        "কোনো পশুর চলমান খাদ্য পরিকল্পনা নেই। খাদ্য পাতায় খাদ্য তালিকা দিন।");
+
+    protected override IReadOnlyList<ReportKpi<ActiveFeedingPlansCostReportRow>> Kpis =>
+    [
+        ReportKpi<ActiveFeedingPlansCostReportRow>.Count("Animals on a plan", "পরিকল্পনায় পশু"),
+        ReportKpi<ActiveFeedingPlansCostReportRow>.Number("Feed per day", "দৈনিক খাদ্য", rows => rows.Sum(r => r.ExpectedDailyFeedKg), 1, " kg", " কেজি"),
+        ReportKpi<ActiveFeedingPlansCostReportRow>.Money("Cost per day", "দৈনিক খরচ", rows => rows.Sum(r => r.EstimatedDailyCostBdt)),
+        ReportKpi<ActiveFeedingPlansCostReportRow>.Money("Cost per month", "মাসিক খরচ", rows => rows.Sum(r => r.EstimatedMonthlyCostBdt)),
+    ];
+
     public override LocalizedText Description => new(
         "Animal-wise ration breakdown with concentrate/roughage splits, daily feed volumes and monthly cost projections.",
         "পশুভিত্তিক খাদ্যের পরিমাণ, দানাদার ও আঁশজাত খাদ্য বিভাজন, দৈনিক খাদ্য ও মাসিক ব্যয়ের পূর্বাভাস।");

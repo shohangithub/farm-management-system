@@ -131,7 +131,7 @@ public sealed class ReportExecutionService : IReportExecutionService
     public Task<bool> HasPermissionAsync(string? permission, CancellationToken cancellationToken = default) =>
         CanRunAsync(permission, cancellationToken);
 
-    public ReportDescriptor GetMetadata(string key) => _registry.Describe(key);
+    public ReportDescriptor GetMetadata(string key) => _registry.Describe(_registry.Canonical(key));
 
     public Task<ReportDataSet> RunAsync(ReportRequest request, CancellationToken cancellationToken = default) =>
         ExecuteAsync(request, ReportOutputFormat.Screen, cancellationToken);
@@ -195,6 +195,8 @@ public sealed class ReportExecutionService : IReportExecutionService
     {
         ArgumentNullException.ThrowIfNull(request);
 
+        // An old report code opens the report that replaced it, with the parameters it implies.
+        request = ReportAliases.Rewrite(request);
         var definition = _registry.Get(request.Key);
 
         await EnsurePermittedAsync(definition, cancellationToken).ConfigureAwait(false);

@@ -39,6 +39,28 @@ public sealed class FixedAssetScheduleReportDefinition : ReportDefinition<FixedA
 
     public override LocalizedText Title => new("Fixed Asset Schedule", "স্থায়ী সম্পদের তফসিল");
 
+    public override LocalizedText Question => new("What are our sheds and machines worth after wear and tear?", "শেড ও যন্ত্রপাতির ক্ষয়ের পর মূল্য কত?");
+
+    public override LocalizedText WhenToUse => new(
+        "At year end, for the accounts and before replacing equipment.",
+        "বছর শেষে, হিসাবের জন্য ও যন্ত্রপাতি বদলানোর আগে।");
+
+    public override int Order => 50;
+
+    public override ReportShelf Shelf => ReportShelf.Accountant;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No sheds, machines or other fixed assets are recorded yet.",
+        "এখনো কোনো শেড, যন্ত্রপাতি বা স্থায়ী সম্পদ লেখা হয়নি।");
+
+    protected override IReadOnlyList<ReportKpi<FixedAssetScheduleReportRow>> Kpis =>
+    [
+        ReportKpi<FixedAssetScheduleReportRow>.Money("Cost", "ক্রয়মূল্য", rows => rows.Sum(r => r.CostClosingBdt)),
+        ReportKpi<FixedAssetScheduleReportRow>.Money("Wear and tear this period", "এই সময়ের অবচয়", rows => rows.Sum(r => r.DepreciationChargeBdt)),
+        ReportKpi<FixedAssetScheduleReportRow>.Money("Book value now", "বর্তমান খাতা মূল্য", rows => rows.Sum(r => r.WrittenDownValueBdt)),
+        ReportKpi<FixedAssetScheduleReportRow>.Count("Assets", "সম্পদ"),
+    ];
+
     public override LocalizedText Description => new(
         "What the farm's sheds, machinery and vehicles cost, how much they have worn down (depreciation) and what they are worth on the books, for a period.",
         "নির্দিষ্ট সময়ে খামারের শেড, যন্ত্রপাতি ও যানবাহনের ক্রয়মূল্য, কতটা ক্ষয় হয়েছে (অবচয়) এবং খাতায় এখন কত মূল্য।");

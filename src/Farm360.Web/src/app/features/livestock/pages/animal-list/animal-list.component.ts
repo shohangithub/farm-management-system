@@ -234,7 +234,7 @@ export class AnimalListComponent {
     });
   }
 
-  openInReportCenter(reportKey: string = 'livestock.herd-summary'): void {
+  openInReportCenter(reportKey: string = 'livestock.sell-or-keep'): void {
     const farmId = this.contextService.currentFarmValue?.id || this.params().farmId;
     this.router.navigate([`/reports/${reportKey}`], {
       queryParams: farmId ? { farmId } : {}
@@ -242,11 +242,11 @@ export class AnimalListComponent {
   }
 
   exportToCsv(): void {
-    this.exportReport('livestock.herd-summary', 'csv');
+    this.exportReport('livestock.sell-or-keep', 'csv');
   }
 
   exportPdf(): void {
-    this.exportReport('livestock.herd-summary', 'pdf');
+    this.exportReport('livestock.sell-or-keep', 'pdf');
   }
 
   // ── Filters ───────────────────────────────────────────────────────────────

@@ -92,33 +92,24 @@ public class ReportTotalsTests
     }
 
     [Fact]
-    public void Monthly_pnl_signs_expenses_so_the_total_is_the_net_result()
+    public void Profit_and_loss_month_columns_cover_the_period_and_clip_its_ends()
     {
-        var rows = MonthlyPnlReportDefinition.BuildRows(
-            new Dictionary<string, decimal> { ["AnimalSales"] = 100_000m, ["MilkSales"] = 20_000m },
-            new Dictionary<string, decimal> { ["FeedCost"] = 70_000m, ["LabourCost"] = 15_000m },
-            ReportLanguage.En);
+        var months = ProfitLossReportDefinition.MonthWindows(new DateRange(new DateOnly(2025, 7, 15), new DateOnly(2025, 10, 10)));
 
-        rows.Sum(r => r.AmountBdt).Should().Be(35_000m, "net = income 120,000 − expenses 85,000");
-        rows.Where(r => r.Section.StartsWith("2.", StringComparison.Ordinal)).Should().OnlyContain(r => r.AmountBdt < 0);
-        rows.Select(r => r.Category).Should().Contain("Animal Sales");
+        months.Should().HaveCount(4);
+        months[0].Should().Be(new DateRange(new DateOnly(2025, 7, 15), new DateOnly(2025, 7, 31)));
+        months[^1].Should().Be(new DateRange(new DateOnly(2025, 10, 1), new DateOnly(2025, 10, 10)));
+        months.Sum(m => m.Days).Should().Be(new DateRange(new DateOnly(2025, 7, 15), new DateOnly(2025, 10, 10)).Days, "every day is in exactly one month");
     }
 
     [Fact]
-    public void Monthly_pnl_prints_an_explicit_net_line_instead_of_a_grand_total()
+    public void Profit_and_loss_prints_an_explicit_net_line_and_offers_month_by_month()
     {
-        var definition = new MonthlyPnlReportDefinition();
+        var definition = new ProfitLossReportDefinition();
 
         definition.GrandTotalLabel!.En.Should().Contain("Net profit");
-        definition.Parameters.Single(p => p.Name == "year").DefaultValue
-            .Should().Be(ReportTimeZone.Today(DateTime.UtcNow, ReportTimeZone.Default).Year.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                "the default period is the current one, not a year frozen in the code");
-    }
-
-    [Fact]
-    public void Batch_pnl_has_no_grand_total()
-    {
-        new BatchPnlReportDefinition().ShowGrandTotals.Should().BeFalse("revenue + cost + profit + ROI is not a number");
+        definition.Parameters.Should().Contain(p => p.Name == "monthly" && p.Type == ReportParameterType.Boolean);
+        definition.Question.Bn.Should().Be("এই সময়ে লাভ হল কত?");
     }
 }
 

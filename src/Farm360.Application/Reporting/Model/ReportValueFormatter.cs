@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Linq;
 
 namespace Farm360.Application.Reporting.Model;
 
@@ -47,10 +48,51 @@ public static class ReportValueFormatter
             _ => value.ToString() ?? string.Empty,
         };
 
+        // A Bangla report groups thousands the way Bangladesh writes them: 12,34,567 (lakh, crore).
+        if (language == ReportLanguage.Bn && type is ReportColumnType.WholeNumber or ReportColumnType.Number or ReportColumnType.Money)
+        {
+            text = ToLakhGrouping(text);
+        }
+
         // Only figures get Bengali digits. A text cell — a tag "BD-0042", a voucher "JV-2026-17",
         // a batch name — is an identifier, and rewriting its digits makes it unsearchable and
         // no longer matches the ear tag on the animal.
         return bengaliNumerals && UsesNumerals(type) ? ToBengaliNumerals(text) : text;
+    }
+
+    /// <summary>"1,234,567.50" → "12,34,567.50": the last three digits, then pairs (South Asian grouping).</summary>
+    public static string ToLakhGrouping(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return text;
+        }
+
+        var sign = text[0] is '-' or '(' ? text[0].ToString() : string.Empty;
+        var body = sign.Length > 0 ? text[1..] : text;
+        var dot = body.IndexOf('.', StringComparison.Ordinal);
+        var whole = (dot < 0 ? body : body[..dot]).Replace(",", string.Empty, StringComparison.Ordinal);
+        var rest = dot < 0 ? string.Empty : body[dot..];
+        if (whole.Length <= 3 || !whole.All(char.IsAsciiDigit))
+        {
+            return text;
+        }
+
+        var head = whole[..^3];
+        var tail = whole[^3..];
+        var parts = new System.Collections.Generic.List<string>();
+        while (head.Length > 2)
+        {
+            parts.Insert(0, head[^2..]);
+            head = head[..^2];
+        }
+
+        if (head.Length > 0)
+        {
+            parts.Insert(0, head);
+        }
+
+        return sign + string.Join(",", parts) + "," + tail + rest;
     }
 
     /// <summary>True for the column types whose printed form is a figure or a date.</summary>

@@ -16,6 +16,8 @@ import {
   ReportExportFormat,
   ReportLanguage,
   RunReportRequest,
+  resolveAlias,
+  translateLegacyParameters,
 } from '../../models/report.models';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
@@ -42,8 +44,11 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
           <mat-icon>arrow_back</mat-icon> {{ 'All reports' | t }}
         </a>
 
-        <h2 class="name">{{ reportTitle() }}</h2>
-        @if (reportDescription(); as desc) {
+        <h2 class="name">{{ reportQuestion() }}</h2>
+        <p class="formal">{{ reportTitle() }}</p>
+        @if (reportWhenToUse(); as when) {
+          <p class="desc"><strong>{{ 'When to use' | t }}:</strong> {{ when }}</p>
+        } @else if (reportDescription(); as desc) {
           <p class="desc">{{ desc }}</p>
         }
 
@@ -103,10 +108,10 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
 
         @if (data(); as d) {
           @if (d.totalRowCount === 0) {
-            <div class="state empty no-print">
+            <div class="state empty no-print" role="status">
               <mat-icon>inbox</mat-icon>
-              <p class="title">{{ (language() === 'bn' ? 'কোনো তথ্য পাওয়া যায়নি' : 'Nothing to show for these choices') | t }}</p>
-              <p>{{ (language() === 'bn' ? 'সময়কাল বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।' : 'Try a wider period or fewer filters, then run the report again.') | t }}</p>
+              <p class="title">{{ language() === 'bn' ? 'এখানে এখনো কিছু নেই' : 'Nothing here yet' }}</p>
+              <p>{{ d.emptyText || (language() === 'bn' ? 'সময়কাল বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।' : 'Try a wider period or fewer filters, then run the report again.') }}</p>
             </div>
           }
           <app-report-paper [data]="d" [language]="language()" />
@@ -129,11 +134,13 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
     :host-context(.dark) .params .back { color: #d1d5db; }
     .params .name { margin: 4px 16px 0; font-size: 16px; font-weight: 700; color: #111827; }
     :host-context(.dark) .params .name { color: #f9fafb; }
-    .params .desc { margin: 4px 16px 0; font-size: 12px; color: #4b5563; }
+    .params .formal { margin: 2px 16px 0; font-size: 12px; font-weight: 600; color: #6b7280; }
+    :host-context(.dark) .params .formal { color: #9ca3af; }
+    .params .desc { margin: 6px 16px 0; font-size: 12px; color: #4b5563; line-height: 1.45; }
     :host-context(.dark) .params .desc { color: #9ca3af; }
 
     /* Canvas background so the white sheet reads as paper */
-    .canvas { background: #f8fafc; padding: 16px; overflow-x: auto; }
+    .canvas { background: #f8fafc; padding: 16px; min-width: 0; overflow-x: auto; }
     :host-context(.dark) .canvas { background: #0f172a; }
 
     .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
@@ -152,6 +159,9 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
     @media (max-width: 900px) {
       .viewer { grid-template-columns: 1fr; }
       .params { border-right: none; border-bottom: 1px solid var(--mat-sys-outline-variant, #ddd); }
+      .canvas { padding: 8px; }
+      .toolbar { flex-wrap: wrap; }
+      .state { padding: 32px 16px; }
     }
 
     /* Printing sends the sheet alone; chrome must not appear on paper. */
@@ -195,7 +205,23 @@ export class ReportViewerComponent implements OnInit {
     // independent of how the user arrived at it (deep link, refresh, or the Report Center).
     this.reports.getCatalog().subscribe({
       next: items => {
-        const found = items.find(i => i.key === this.key) ?? null;
+        let found = items.find(i => i.key === this.key) ?? null;
+
+        // A retired report code (an old bookmark, a saved run, a link from an older page) opens the
+        // report that replaced it, with the parameters it implies.
+        let aliasParams: Record<string, string | null> = {};
+        const alias = found ? null : resolveAlias(items, this.key);
+        if (alias) {
+          found = alias.report;
+          this.key = alias.report.key;
+          const fromQuery: Record<string, string | null> = {};
+          for (const name of this.route.snapshot.queryParamMap.keys) {
+            fromQuery[name] = this.route.snapshot.queryParamMap.get(name);
+          }
+          aliasParams = { ...alias.parameters, ...translateLegacyParameters(fromQuery) };
+          this.router.navigate(['/reports', alias.report.key], { queryParams: aliasParams, replaceUrl: true, state: this.rerun ? { rerun: this.rerun } : undefined });
+        }
+
         this.definition.set(found);
 
         if (!found) {
@@ -214,6 +240,9 @@ export class ReportViewerComponent implements OnInit {
           if (queryParams.has(p.name)) {
             params[p.name] = queryParams.get(p.name);
           }
+          if (aliasParams[p.name] !== undefined) {
+            params[p.name] = aliasParams[p.name];
+          }
         }
 
         this.lastParameters.set(params);
@@ -227,7 +256,8 @@ export class ReportViewerComponent implements OnInit {
           return;
         }
 
-        if (queryParams.get('autoRun') === 'true' || queryParams.get('autoRun') === '1') {
+        const autoRun = queryParams.get('autoRun') ?? aliasParams['autoRun'];
+        if (autoRun === 'true' || autoRun === '1') {
           const runParams: Record<string, string | null> = {};
           for (const p of found.parameters) {
             runParams[p.name] = params[p.name] || p.defaultValue || null;
@@ -315,6 +345,20 @@ export class ReportViewerComponent implements OnInit {
     const def = this.definition();
     if (!def) return this.i18n.t('Report');
     return this.i18n.isBangla && def.titleBn ? def.titleBn : def.title;
+  }
+
+  /** The plain question the report answers, in the interface language. */
+  protected reportQuestion(): string {
+    const def = this.definition();
+    if (!def) return this.i18n.t('Report');
+    const q = this.i18n.isBangla ? def.questionBn || def.question : def.question;
+    return q || this.reportTitle();
+  }
+
+  protected reportWhenToUse(): string {
+    const def = this.definition();
+    if (!def) return '';
+    return (this.i18n.isBangla ? def.whenToUseBn || def.whenToUse : def.whenToUse) ?? '';
   }
 
   protected reportDescription(): string {

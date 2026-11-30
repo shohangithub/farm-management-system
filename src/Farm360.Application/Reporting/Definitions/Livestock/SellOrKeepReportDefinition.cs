@@ -37,14 +37,20 @@ public sealed record SellOrKeepReportRow(
     int? DaysLeft,
     decimal? BestProfitBdt,
     string Advice,
-    string Confidence);
+    string Confidence,
+    decimal? CostPerKgGainBdt = null,
+    decimal? DailyCostBdt = null,
+    decimal? PurchaseBdt = null,
+    decimal? FeedBdt = null,
+    decimal? CostPerLiveKgBdt = null);
 
 /// <summary>
-/// Report LV-SK — "Sell or Keep?": for every animal on the farm, what it has cost, what it is worth
+/// Report LV-SK — "Sell or Keep?", the herd money view: for every animal on the farm, what it has cost, what it is worth
 /// today, how fast it is growing against its breed, and the most profitable day to sell it, with one
 /// plain verdict (sell now / keep about N days / losing money / weigh it first). With an animal
 /// chosen it shows that animal's day-by-day projection and its history (weighings, monthly costs,
-/// treatments).
+/// treatments). Replaces the Herd Cost, Value &amp; Profit, Cost per kg ranking, Daily Cost of Every
+/// Animal and Feed &amp; Treatment Cost by Animal reports (their old codes open this one, sorted to match).
 /// </summary>
 /// <remarks>
 /// All the maths is <see cref="SellOrKeepCalculator"/> through <see cref="IAnimalSellOrKeepAdvisor"/> — the
@@ -76,17 +82,34 @@ public sealed class SellOrKeepReportDefinition : ReportDefinition<SellOrKeepRepo
 
     public override string Key => "livestock.sell-or-keep";
 
-    public override LocalizedText Title => new("Sell or Keep? Animal Decision Report", "রাখবেন না বিক্রি করবেন? পশুভিত্তিক সিদ্ধান্ত");
+    public override LocalizedText Title => new("Sell or Keep? — Herd Money View", "বিক্রি না রাখা? — পালের টাকার হিসাব");
+
+    public override LocalizedText Question => new("Which animals should I sell now, and which should I keep?", "কোন পশু এখন বিক্রি করব, কোনটা রাখব?");
+
+    public override LocalizedText WhenToUse => new(
+        "Before a market day or Eid: see what each animal has cost, what it is worth today and whether to sell.",
+        "হাটের দিন বা ঈদের আগে: প্রতিটি পশুর খরচ, আজকের দাম এবং বিক্রি করবেন কি না দেখুন।");
 
     public override LocalizedText Description => new(
-        "For every animal on the farm: what it has cost, what it is worth today, how fast it grows against its breed, and the most profitable day to sell — with a plain verdict. Choose one animal to see its day-by-day projection and history.",
-        "খামারের প্রতিটি পশুর জন্য: এ পর্যন্ত খরচ, আজকের দাম, জাতের তুলনায় বৃদ্ধি এবং বিক্রির সবচেয়ে লাভজনক দিন — সাথে সহজ পরামর্শ। একটি পশু বেছে নিলে দিনভিত্তিক হিসাব ও ইতিহাস দেখাবে।");
+        "Every animal on the farm: cost so far, value today, profit if sold today, cost per kg gained and daily gain against its breed — with a plain recommendation and the herd totals. Sort by recommendation, profit, cost per kg or growth. Choose one animal to see its day-by-day projection.",
+        "খামারের প্রতিটি পশু: এ পর্যন্ত খরচ, আজকের দাম, আজ বিক্রি করলে লাভ, প্রতি কেজি বৃদ্ধির খরচ ও জাতের তুলনায় দৈনিক বৃদ্ধি — সহজ পরামর্শ ও পালের মোটসহ। পরামর্শ, লাভ, প্রতি কেজি খরচ বা বৃদ্ধি অনুযায়ী সাজান। একটি পশু বেছে নিলে দিনভিত্তিক হিসাব দেখাবে।");
 
     public override ReportCategory Category => ReportCategory.Livestock;
+
+    public override int Order => 50;
+
+    public override LocalizedText? EmptyMessage => new(
+        "No animals on the farm match these choices. Add animals, or clear the batch filter.",
+        "এই বাছাইয়ে খামারে কোনো পশু নেই। পশু যোগ করুন বা ব্যাচ ফিল্টার সরান।");
 
     public override PageSetup Page => PageSetup.A4LandscapeSigned;
 
     public override bool ShowGrandTotals => false;
+
+    /// <summary>The herd list totals cost, value and profit; one animal's projection does not.</summary>
+    protected override bool ShowGrandTotalsFor(ReportContext context) => context?.IdOrNull("animalId") is null;
+
+    public override LocalizedText? GrandTotalLabel => new("Whole herd", "পুরো পাল");
 
     public override IReadOnlyList<LocalizedText> Notes
     {
@@ -110,6 +133,8 @@ public sealed class SellOrKeepReportDefinition : ReportDefinition<SellOrKeepRepo
                     $"সেরা দিন = আগামী {a.HorizonDays} দিনে যেদিন লাভ সবচেয়ে বেশি: যতদিন একদিনের বৃদ্ধির দাম সেদিনের খরচের চেয়ে বেশি, ততদিন রাখুন। {a.SellNowWithinDays} দিনের মধ্যে হলে, বা প্রায়ই অসুস্থ পশু লাভে থাকলে এখনই বিক্রি।"),
                 new($"Often sick = {a.FrequentlySickTreatments} or more treatments in {a.HealthWindowDays} days, or health cost above {(a.FrequentlySickHealthShareOfFeed * 100m).ToString("0", Invariant)}% of feed cost. Confidence is lower with few or scattered weighings, sickness, or a weighing older than {a.StaleWeighingDays} days.",
                     $"প্রায়ই অসুস্থ = {a.HealthWindowDays} দিনে {a.FrequentlySickTreatments}টি বা বেশি চিকিৎসা, বা খাদ্য খরচের {(a.FrequentlySickHealthShareOfFeed * 100m).ToString("0", Invariant)}%-এর বেশি স্বাস্থ্য খরচ। ওজন কম বা এলোমেলো হলে, অসুস্থতায়, বা শেষ ওজন {a.StaleWeighingDays} দিনের বেশি পুরনো হলে নির্ভরযোগ্যতা কম।"),
+                new("Cost per kg gained = today's cost per day ÷ the kg the animal gains per day. If it is above the price per kg, each extra day loses money.",
+                    "প্রতি কেজি বৃদ্ধির খরচ = আজকের দৈনিক খরচ ÷ দৈনিক ওজন বৃদ্ধি। এটি প্রতি কেজির দামের চেয়ে বেশি হলে প্রতিটি বাড়তি দিনে লোকসান।"),
                 new("A projection, not a promise: market prices change. Weigh animals every 2–4 weeks to keep the advice accurate.",
                     "এটি অনুমান, নিশ্চয়তা নয়: বাজারদর বদলায়। পরামর্শ সঠিক রাখতে প্রতি ২–৪ সপ্তাহে ওজন নিন।"),
             ];
@@ -121,25 +146,53 @@ public sealed class SellOrKeepReportDefinition : ReportDefinition<SellOrKeepRepo
         ReportParameter.Farm(required: true),
         ReportParameter.Batch(name: "batchId", required: false),
         ReportParameter.Animal("animalId", required: false),
+        ReportParameter.Select(
+            "sortBy",
+            new LocalizedText("Sort by", "যেভাবে সাজাবেন"),
+            [
+                new ReportSelectOption("recommendation", new LocalizedText("Recommendation (sell now first)", "পরামর্শ (এখনই বিক্রি আগে)")),
+                new ReportSelectOption("profit", new LocalizedText("Profit if sold today (highest first)", "আজ বিক্রি করলে লাভ (বেশি আগে)")),
+                new ReportSelectOption("cost-per-kg", new LocalizedText("Cost per kg gained (most expensive first)", "প্রতি কেজি বৃদ্ধির খরচ (বেশি আগে)")),
+                new ReportSelectOption("adg", new LocalizedText("Daily gain (slowest first)", "দৈনিক বৃদ্ধি (ধীর আগে)")),
+            ],
+            @default: "recommendation"),
     ];
 
-    public override IReadOnlyList<ReportColumn<SellOrKeepReportRow>> Columns =>
-    [
-        ReportColumn<SellOrKeepReportRow>.Text("item", new LocalizedText("Animal / line", "পশু / বিষয়"), r => r.Item, width: 1.7f),
-        ReportColumn<SellOrKeepReportRow>.Date("date", new LocalizedText("Date", "তারিখ"), r => r.Date, widthMm: 19f),
-        ReportColumn<SellOrKeepReportRow>.WholeNumber("days", new LocalizedText("Days", "দিন"), r => r.Days, widthMm: 11f),
-        ReportColumn<SellOrKeepReportRow>.Number("weight", new LocalizedText("Weight (kg)", "ওজন (কেজি)"), r => r.WeightKg, 1, 15f),
-        ReportColumn<SellOrKeepReportRow>.Number("adg", new LocalizedText("Gain/day (kg)", "দৈনিক বৃদ্ধি (কেজি)"), r => r.AdgKg, 2, 14f),
-        ReportColumn<SellOrKeepReportRow>.Text("growth", new LocalizedText("vs breed", "জাতের তুলনায়"), r => r.Growth, width: 0.8f),
-        ReportColumn<SellOrKeepReportRow>.Money("cost", new LocalizedText("Invested / cost (BDT)", "বিনিয়োগ / খরচ (টাকা)"), r => r.CostBdt, decimals: 0, widthMm: 19f),
-        ReportColumn<SellOrKeepReportRow>.Money("value", new LocalizedText("Value (BDT)", "মূল্য (টাকা)"), r => r.ValueBdt, decimals: 0, widthMm: 19f),
-        ReportColumn<SellOrKeepReportRow>.Money("profit", new LocalizedText("Profit / (loss) (BDT)", "লাভ / (ক্ষতি) (টাকা)"), r => r.ProfitBdt, decimals: 0, widthMm: 19f),
-        ReportColumn<SellOrKeepReportRow>.Date("sellAround", new LocalizedText("Sell around", "বিক্রির সময়"), r => r.SellAround, widthMm: 19f),
-        ReportColumn<SellOrKeepReportRow>.WholeNumber("daysLeft", new LocalizedText("Days left", "বাকি দিন"), r => r.DaysLeft, widthMm: 12f),
-        ReportColumn<SellOrKeepReportRow>.Money("bestProfit", new LocalizedText("Profit at best day (BDT)", "সেরা দিনে লাভ (টাকা)"), r => r.BestProfitBdt, decimals: 0, widthMm: 19f),
-        ReportColumn<SellOrKeepReportRow>.Text("advice", new LocalizedText("Advice", "পরামর্শ"), r => r.Advice, width: 1.9f),
-        ReportColumn<SellOrKeepReportRow>.Text("confidence", new LocalizedText("Confidence", "নির্ভরযোগ্যতা"), r => r.Confidence, width: 0.7f),
-    ];
+    public override IReadOnlyList<ReportColumn<SellOrKeepReportRow>> Columns => BuildColumns(totals: true);
+
+    /// <summary>One animal's projection lines are not added up, so its columns carry no totals.</summary>
+    protected override IReadOnlyList<ReportColumn<SellOrKeepReportRow>> ColumnsFor(ReportContext context) =>
+        context?.IdOrNull("animalId") is null ? Columns : BuildColumns(totals: false);
+
+    private static IReadOnlyList<ReportColumn<SellOrKeepReportRow>> BuildColumns(bool totals)
+    {
+        var sum = totals ? ReportAggregate.Sum : ReportAggregate.None;
+        return
+        [
+            ReportColumn<SellOrKeepReportRow>.Text("item", new LocalizedText("Animal / line", "পশু / বিষয়"), r => r.Item, width: 1.7f),
+            ReportColumn<SellOrKeepReportRow>.Number("weight", new LocalizedText("Weight (kg)", "ওজন (কেজি)"), r => r.WeightKg, 1, 15f),
+            ReportColumn<SellOrKeepReportRow>.Number("adg", new LocalizedText("Daily gain, ADG (kg)", "দৈনিক ওজন বৃদ্ধি, ADG (কেজি)"), r => r.AdgKg, 2, 15f),
+            ReportColumn<SellOrKeepReportRow>.Text("growth", new LocalizedText("vs breed", "জাতের তুলনায়"), r => r.Growth, width: 0.8f)
+                .Explain("Daily gain against the breed's standard: below, at or above target.", "জাতের মান অনুযায়ী দৈনিক বৃদ্ধি: লক্ষ্যের কম, সমান বা বেশি।"),
+            ReportColumn<SellOrKeepReportRow>.Money("cost", new LocalizedText("Cost so far (BDT)", "এ পর্যন্ত খরচ (টাকা)"), r => r.CostBdt, decimals: 0, widthMm: 19f, aggregate: sum)
+                .Explain("Purchase + feed + vet & medicine + share of labour and overhead so far.", "ক্রয়মূল্য + খাদ্য + চিকিৎসা ও ওষুধ + এ পর্যন্ত শ্রম ও পরোক্ষ খরচের অংশ।"),
+            ReportColumn<SellOrKeepReportRow>.Money("value", new LocalizedText("Value today (BDT)", "আজকের দাম (টাকা)"), r => r.ValueBdt, decimals: 0, widthMm: 19f, aggregate: sum),
+            ReportColumn<SellOrKeepReportRow>.Money("profit", new LocalizedText("Profit if sold today (BDT)", "আজ বিক্রি করলে লাভ (টাকা)"), r => r.ProfitBdt, decimals: 0, widthMm: 19f, aggregate: sum),
+            ReportColumn<SellOrKeepReportRow>.Money("costPerKgGain", new LocalizedText("Cost per kg gained (BDT)", "প্রতি কেজি বৃদ্ধির খরচ (টাকা)"), r => r.CostPerKgGainBdt, decimals: 0, widthMm: 17f),
+            ReportColumn<SellOrKeepReportRow>.Text("advice", new LocalizedText("What to do", "পরামর্শ"), r => r.Advice, width: 1.9f),
+            ReportColumn<SellOrKeepReportRow>.Date("date", new LocalizedText("Last weighed", "শেষ ওজন"), r => r.Date, widthMm: 19f).More(),
+            ReportColumn<SellOrKeepReportRow>.WholeNumber("days", new LocalizedText("Days on farm", "খামারে দিন"), r => r.Days, widthMm: 11f).More(),
+            ReportColumn<SellOrKeepReportRow>.Money("dailyCost", new LocalizedText("Cost per day (BDT)", "দৈনিক খরচ (টাকা)"), r => r.DailyCostBdt, decimals: 0, widthMm: 15f, aggregate: sum).More(),
+            ReportColumn<SellOrKeepReportRow>.Money("purchase", new LocalizedText("Purchase (BDT)", "ক্রয়মূল্য (টাকা)"), r => r.PurchaseBdt, decimals: 0, widthMm: 17f, aggregate: sum).More(),
+            ReportColumn<SellOrKeepReportRow>.Money("feed", new LocalizedText("Feed so far (BDT)", "এ পর্যন্ত খাদ্য (টাকা)"), r => r.FeedBdt, decimals: 0, widthMm: 17f, aggregate: sum).More(),
+            ReportColumn<SellOrKeepReportRow>.Money("costPerLiveKg", new LocalizedText("Cost per live kg (BDT)", "প্রতি জীবন্ত কেজিতে খরচ (টাকা)"), r => r.CostPerLiveKgBdt, decimals: 0, widthMm: 17f).More()
+                .Explain("Cost so far ÷ today's weight: the price per kg needed just to break even.", "এ পর্যন্ত খরচ ÷ আজকের ওজন: খরচ তুলতে প্রতি কেজিতে যত দাম দরকার।"),
+            ReportColumn<SellOrKeepReportRow>.Date("sellAround", new LocalizedText("Sell around", "বিক্রির সময়"), r => r.SellAround, widthMm: 19f).More(),
+            ReportColumn<SellOrKeepReportRow>.WholeNumber("daysLeft", new LocalizedText("Days left", "বাকি দিন"), r => r.DaysLeft, widthMm: 12f).More(),
+            ReportColumn<SellOrKeepReportRow>.Money("bestProfit", new LocalizedText("Profit at best day (BDT)", "সেরা দিনে লাভ (টাকা)"), r => r.BestProfitBdt, decimals: 0, widthMm: 19f).More(),
+            ReportColumn<SellOrKeepReportRow>.Text("confidence", new LocalizedText("Confidence", "নির্ভরযোগ্যতা"), r => r.Confidence, width: 0.7f).More(),
+        ];
+    }
 
     public override ReportGroup<SellOrKeepReportRow>? Group =>
         ReportGroup<SellOrKeepReportRow>.By(r => r.GroupKey, r => r.GroupLabel);
@@ -195,22 +248,39 @@ public sealed class SellOrKeepReportDefinition : ReportDefinition<SellOrKeepRepo
                 return new Loaded(advice, one, rows);
             }
 
-            return new Loaded(advice, null, HerdRows(advice, context.Language));
+            return new Loaded(advice, null, HerdRows(advice, context.Language, context.Text("sortBy", "recommendation")));
         });
 
     /// <summary>Herd mode: one row per animal, grouped by verdict with "Sell now" first.</summary>
-    public static IReadOnlyList<SellOrKeepReportRow> HerdRows(IReadOnlyList<SellOrKeepAdvice> advice, ReportLanguage language)
+    public static IReadOnlyList<SellOrKeepReportRow> HerdRows(IReadOnlyList<SellOrKeepAdvice> advice, ReportLanguage language, string sortBy = "recommendation")
     {
         ArgumentNullException.ThrowIfNull(advice);
         var bn = language == ReportLanguage.Bn;
-        return advice
-            .OrderBy(x => GroupOrder(x.Verdict))
-            .ThenBy(x => x.Verdict == SellOrKeepVerdict.Keep ? x.BestDay ?? 0 : 0)
-            .ThenByDescending(x => x.Verdict == SellOrKeepVerdict.LosingMoney ? -(x.ProfitTodayBdt ?? 0m) : x.ProfitTodayBdt ?? 0m)
+        var flat = sortBy is "profit" or "cost-per-kg" or "adg";
+        var allLabel = sortBy switch
+        {
+            "profit" => bn ? "সব পশু — আজ বিক্রি করলে লাভ অনুযায়ী" : "All animals — by profit if sold today",
+            "cost-per-kg" => bn ? "সব পশু — প্রতি কেজি বৃদ্ধির খরচ অনুযায়ী (বেশি আগে)" : "All animals — by cost per kg gained (most expensive first)",
+            _ => bn ? "সব পশু — দৈনিক বৃদ্ধি অনুযায়ী (ধীর আগে)" : "All animals — by daily gain (slowest first)",
+        };
+
+        IOrderedEnumerable<SellOrKeepAdvice> ordered = sortBy switch
+        {
+            // The ranking the old reports used: the costly and slow ones first, unmeasured ones last.
+            "profit" => advice.OrderBy(x => x.ProfitTodayBdt is null ? 1 : 0).ThenByDescending(x => x.ProfitTodayBdt ?? 0m),
+            "cost-per-kg" => advice.OrderBy(x => x.CostPerKgGainBdt is null ? 1 : 0).ThenByDescending(x => x.CostPerKgGainBdt ?? 0m),
+            "adg" => advice.OrderBy(x => x.AdgKgPerDay is null ? 1 : 0).ThenBy(x => x.AdgKgPerDay ?? 0m),
+            _ => advice
+                .OrderBy(x => GroupOrder(x.Verdict))
+                .ThenBy(x => x.Verdict == SellOrKeepVerdict.Keep ? x.BestDay ?? 0 : 0)
+                .ThenByDescending(x => x.Verdict == SellOrKeepVerdict.LosingMoney ? -(x.ProfitTodayBdt ?? 0m) : x.ProfitTodayBdt ?? 0m),
+        };
+
+        return ordered
             .ThenBy(x => x.TagId, StringComparer.OrdinalIgnoreCase)
             .Select(x =>
             {
-                var (key, label) = VerdictGroup(x.Verdict, language);
+                var (key, label) = flat ? ("0", allLabel) : VerdictGroup(x.Verdict, language);
                 var advice1 = VerdictShort(x, language);
                 if (x.FrequentlySick)
                     advice1 += bn ? " · প্রায়ই অসুস্থ" : " · often sick";
@@ -229,7 +299,12 @@ public sealed class SellOrKeepReportDefinition : ReportDefinition<SellOrKeepRepo
                     x.Verdict == SellOrKeepVerdict.Keep ? x.BestDay : null,
                     x.ProfitAtBestDayBdt,
                     advice1,
-                    ConfidenceText(x.Confidence, language));
+                    ConfidenceText(x.Confidence, language),
+                    x.CostPerKgGainBdt is { } cpk ? decimal.Round(cpk, 2, MidpointRounding.AwayFromZero) : null,
+                    decimal.Round(x.DailyCostBdt, 2, MidpointRounding.AwayFromZero),
+                    x.Cost.PurchaseBdt,
+                    x.Cost.FeedBdt,
+                    x.WeightTodayKg is > 0m and var kg ? decimal.Round(x.InvestedBdt / kg, 2, MidpointRounding.AwayFromZero) : null);
             })
             .ToList();
     }
@@ -452,16 +527,17 @@ public sealed class SellOrKeepReportDefinition : ReportDefinition<SellOrKeepRepo
         var extra = keep.Sum(x => x.ExtraProfitBdt ?? 0m);
         var sick = advice.Where(x => x.FrequentlySick).ToList();
 
+        // The first five are the headline cards.
         var figures = new List<ReportSummaryFigure>
         {
-            new(T("Animals on the farm", "খামারের পশু"), N(advice.Count)),
-            new(T("Sell now", "এখনই বিক্রি"), N(sellNow.Count), sellNow.Count > 0 ? ReportTone.Good : ReportTone.Neutral),
-            new(T("Keep for now", "আরও রাখুন"), N(keep.Count)),
-            new(T("Losing money", "লোকসানে"), N(losing.Count), losing.Count > 0 ? ReportTone.Bad : ReportTone.Neutral),
-            new(T("Weigh first", "আগে ওজন নিন"), N(weigh.Count)),
-            new(T("Total invested", "মোট বিনিয়োগ"), Bdt(invested)),
-            new(T("Value today", "আজকের মূল্য"), Bdt(valueToday)),
             new(profitToday >= 0m ? T("Profit if all sold today", "আজ সব বিক্রি করলে লাভ") : T("Loss if all sold today", "আজ সব বিক্রি করলে ক্ষতি"), Bdt(profitToday), Tone(profitToday)),
+            new(T("Cost so far (whole herd)", "এ পর্যন্ত মোট খরচ"), Bdt(invested)),
+            new(T("Value today", "আজকের দাম"), Bdt(valueToday)),
+            new(T("Sell now", "এখনই বিক্রি"), N(sellNow.Count), sellNow.Count > 0 ? ReportTone.Good : ReportTone.Neutral),
+            new(T("Losing money", "লোকসানে"), N(losing.Count), losing.Count > 0 ? ReportTone.Bad : ReportTone.Neutral),
+            new(T("Animals on the farm", "খামারের পশু"), N(advice.Count)),
+            new(T("Keep for now", "আরও রাখুন"), N(keep.Count)),
+            new(T("Weigh first", "আগে ওজন নিন"), N(weigh.Count)),
             new(T("Extra profit by following the advice", "পরামর্শ মানলে বাড়তি লাভ"), Bdt(extra), Tone(extra)),
         };
 

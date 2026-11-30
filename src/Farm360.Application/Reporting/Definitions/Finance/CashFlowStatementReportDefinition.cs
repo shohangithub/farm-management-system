@@ -124,6 +124,23 @@ public sealed class CashFlowStatementReportDefinition : ReportDefinition<CashFlo
 
     public override LocalizedText Title => new("Cash Flow Statement", "নগদ প্রবাহ বিবরণী");
 
+    public override LocalizedText Question => new("How did our cash change, and why?", "নগদ টাকা কেন ও কতটা বাড়ল বা কমল?");
+
+    public override LocalizedText WhenToUse => new(
+        "For the accountant: cash from farming, from buying assets and from loans or partners.",
+        "হিসাবরক্ষকের জন্য: খামার চালানো, সম্পদ কেনা আর ঋণ বা অংশীদার থেকে নগদ।");
+
+    public override int Order => 30;
+
+    public override ReportShelf Shelf => ReportShelf.Accountant;
+
+    protected override IReadOnlyList<ReportKpi<CashFlowReportRow>> Kpis =>
+    [
+        ReportKpi<CashFlowReportRow>.Money("Net change in cash", "নগদের নিট পরিবর্তন", rows => rows.Sum(r => r.FlowBdt ?? 0m), toned: true),
+        ReportKpi<CashFlowReportRow>.Money("Cash at the start", "শুরুতে নগদ", rows => rows.FirstOrDefault(r => r.Particulars.StartsWith("Cash & bank at the start", StringComparison.Ordinal) || r.Particulars.StartsWith("শুরুতে নগদ", StringComparison.Ordinal))?.BalanceBdt),
+        ReportKpi<CashFlowReportRow>.Money("Cash at the end", "শেষে নগদ", rows => rows.FirstOrDefault(r => r.Particulars.StartsWith("Cash & bank at the end", StringComparison.Ordinal) || r.Particulars.StartsWith("শেষে নগদ", StringComparison.Ordinal))?.BalanceBdt),
+    ];
+
     public override LocalizedText Description => new(
         "Where the farm's cash came from and where it went in a period — day-to-day farming, sheds and machinery, and loans or owner money — from opening to closing cash.",
         "নির্দিষ্ট সময়ে খামারের নগদ কোথা থেকে এল আর কোথায় গেল — দৈনন্দিন খামার পরিচালনা, শেড ও যন্ত্রপাতি, এবং ঋণ বা মালিকের অর্থ — প্রারম্ভিক থেকে সমাপনী নগদ পর্যন্ত।");

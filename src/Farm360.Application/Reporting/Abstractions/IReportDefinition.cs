@@ -25,7 +25,19 @@ public interface IReportDefinition
 
     LocalizedText Description { get; }
 
+    /// <summary>The plain question the report answers ("Did we make a profit?"), shown as its heading.</summary>
+    LocalizedText Question { get; }
+
+    /// <summary>One line on when to reach for this report.</summary>
+    LocalizedText WhenToUse { get; }
+
     ReportCategory Category { get; }
+
+    /// <summary>The catalogue shelf: Farm, Money, Accountant or Advanced.</summary>
+    ReportShelf Shelf { get; }
+
+    /// <summary>Position on its shelf (lower first).</summary>
+    int Order { get; }
 
     /// <summary>Permission code required on top of <c>reports.view</c>, or null for none.</summary>
     string? Permission { get; }
@@ -89,7 +101,26 @@ public abstract class ReportDefinition<TRow> : IReportDefinition
 
     public virtual LocalizedText Description => new(string.Empty, string.Empty);
 
+    /// <summary>Defaults to the title; every catalogue report overrides it with a plain question.</summary>
+    public virtual LocalizedText Question => Title;
+
+    public virtual LocalizedText WhenToUse => new(string.Empty, string.Empty);
+
     public abstract ReportCategory Category { get; }
+
+    /// <summary>Money reports by default for finance, the farm shelf for everything else.</summary>
+    public virtual ReportShelf Shelf => Category == ReportCategory.Finance ? ReportShelf.Money : ReportShelf.Farm;
+
+    public virtual int Order => 100;
+
+    /// <summary>A friendly line for an empty result, saying what to do next. Null prints the platform's own.</summary>
+    public virtual LocalizedText? EmptyMessage => null;
+
+    /// <summary>
+    /// The 3–5 headline figures printed as cards above the table, worked out from the rows. Used
+    /// when <see cref="SummarizeAsync"/> gives no summary of its own.
+    /// </summary>
+    protected virtual IReadOnlyList<ReportKpi<TRow>> Kpis => [];
 
     /// <summary>
     /// The permission needed to run this report: by default its module's view permission
@@ -105,6 +136,18 @@ public abstract class ReportDefinition<TRow> : IReportDefinition
     public abstract IReadOnlyList<ReportColumn<TRow>> Columns { get; }
 
     public virtual ReportGroup<TRow>? Group => null;
+
+    /// <summary>The columns for one run. Defaults to <see cref="Columns"/>; a report whose columns depend on its parameters (a month per column) overrides it.</summary>
+    protected virtual IReadOnlyList<ReportColumn<TRow>> ColumnsFor(ReportContext context) => Columns;
+
+    /// <summary>The grouping for one run. Defaults to <see cref="Group"/>.</summary>
+    protected virtual ReportGroup<TRow>? GroupFor(ReportContext context) => Group;
+
+    /// <summary>The page for one run (a wide month-by-month statement turns to landscape). Defaults to <see cref="Page"/>.</summary>
+    protected virtual PageSetup PageFor(ReportContext context) => Page;
+
+    /// <summary>Whether this run prints a grand-total band. Defaults to <see cref="ShowGrandTotals"/>.</summary>
+    protected virtual bool ShowGrandTotalsFor(ReportContext context) => ShowGrandTotals;
 
     /// <summary>Set false for registers where a column sum is meaningless (e.g. a list of statuses).</summary>
     public virtual bool ShowGrandTotals => true;
@@ -143,13 +186,16 @@ public abstract class ReportDefinition<TRow> : IReportDefinition
         ArgumentNullException.ThrowIfNull(context);
 
         var source = await FetchAsync(context, cancellationToken).ConfigureAwait(false);
-        var summary = source.Count == 0 ? null : await SummarizeAsync(context, source, cancellationToken).ConfigureAwait(false);
+        var summary = source.Count == 0
+            ? null
+            : await SummarizeAsync(context, source, cancellationToken).ConfigureAwait(false) ?? KpiSummary(context, source);
 
         // Before formatting: building cells is the expensive part, so refuse here rather than after.
         context.EnsureWithinRowLimit(source.Count, Key);
 
-        var columns = Columns;
-        var descriptors = ColumnDescriptors;
+        var columns = ColumnsFor(context);
+        var descriptors = ReferenceEquals(columns, Columns) ? ColumnDescriptors : columns.Select(c => c.ToDescriptor()).ToList();
+        var group = GroupFor(context);
         var fmt = new CellFormat(context.BengaliNumerals, context.Language);
 
         var rows = new List<ReportRow>(source.Count);
@@ -160,14 +206,14 @@ public abstract class ReportDefinition<TRow> : IReportDefinition
         foreach (var item in source)
         {
             string? groupKey = null;
-            if (Group is not null)
+            if (group is not null)
             {
-                groupKey = Group.KeySelector(item);
+                groupKey = group.KeySelector(item);
                 if (!groupBuckets.TryGetValue(groupKey, out var bucket))
                 {
                     bucket = [];
                     groupBuckets[groupKey] = bucket;
-                    groupLabels[groupKey] = Group.LabelSelector(item, context.Language);
+                    groupLabels[groupKey] = group.LabelSelector(item, context.Language);
                     groupOrder.Add(groupKey);
                 }
 
@@ -188,7 +234,7 @@ public abstract class ReportDefinition<TRow> : IReportDefinition
                 Aggregate(bucket, columns, descriptors, fmt)));
         }
 
-        var grandTotals = ShowGrandTotals && HasAnyAggregate(columns)
+        var grandTotals = ShowGrandTotalsFor(context) && HasAnyAggregate(columns)
             ? Aggregate(source, columns, descriptors, fmt)
             : [];
 
@@ -199,7 +245,7 @@ public abstract class ReportDefinition<TRow> : IReportDefinition
             Key,
             Title.For(context.Language),
             Category,
-            Page,
+            PageFor(context),
             meta,
             descriptors,
             rows,
@@ -211,7 +257,32 @@ public abstract class ReportDefinition<TRow> : IReportDefinition
             context.BengaliNumerals,
             GrandTotalLabel?.For(context.Language),
             Notes.Select(n => n.For(context.Language)).Where(n => !string.IsNullOrWhiteSpace(n)).ToList(),
-            summary);
+            summary)
+        {
+            Question = Question.For(context.Language),
+            WhenToUse = WhenToUse.For(context.Language) is { Length: > 0 } when ? when : null,
+            EmptyMessage = EmptyMessage?.For(context.Language),
+            Glossary = ReportGlossary.FootnotesFor(descriptors, context.Language),
+        };
+    }
+
+    /// <summary>The headline cards from <see cref="Kpis"/>, or null when the report declares none.</summary>
+    private ReportSummary? KpiSummary(ReportContext context, IReadOnlyList<TRow> rows)
+    {
+        var kpis = Kpis;
+        if (kpis.Count == 0)
+        {
+            return null;
+        }
+
+        var figures = kpis
+            .Select(k => k.Evaluate(rows, context))
+            .Where(f => f is not null)
+            .Select(f => f!)
+            .ToList();
+        return figures.Count == 0
+            ? null
+            : new ReportSummary(new LocalizedText("At a glance", "এক নজরে").For(context.Language), figures, null, []);
     }
 
     private readonly record struct CellFormat(bool BengaliNumerals, ReportLanguage Language);
