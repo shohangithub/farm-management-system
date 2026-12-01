@@ -40,6 +40,9 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
     GlobalSearchComponent
   ],
   templateUrl: './header.component.html',
+  // Its own layer above the page: the search suggestions and menus drop down over the content
+  // (page cards make their own layers with blur and entrance animations).
+  host: { class: 'relative z-30 block shrink-0' },
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HeaderComponent implements OnInit {

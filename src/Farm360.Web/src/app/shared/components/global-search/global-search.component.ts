@@ -43,7 +43,7 @@ interface SearchResultGroup {
 
       <!-- Dropdown Results -->
       <div *ngIf="isOpen() && (hasResults() || isLoading() || searchControl.value)" 
-           class="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-100 dark:border-gray-700 max-h-96 overflow-y-auto z-50">
+           class="search-panel absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 max-h-96 overflow-y-auto z-50">
         
         <div *ngIf="isLoading()" class="p-4 text-center text-sm text-gray-500 dark:text-gray-400">
           {{ 'Searching...' | t }}

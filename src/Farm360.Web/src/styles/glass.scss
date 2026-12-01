@@ -79,6 +79,17 @@
       &:focus { background: var(--glass-bg-strong) !important; }
     }
 
+    /* Search suggestions: thick frosted glass so the page underneath never shows through the text */
+    app-global-search .search-panel {
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: var(--glass-blur-strong);
+      -webkit-backdrop-filter: var(--glass-blur-strong);
+      border-color: var(--glass-border) !important;
+      box-shadow: var(--glass-hl), 0 24px 48px -14px rgba(30, 20, 80, 0.3) !important;
+    }
+
+    &.dark app-global-search .search-panel { background: rgba(22, 24, 44, 0.96) !important; }
+
     /* Page titles: a quiet ink-to-violet gradient */
     app-page-header h1 {
       background: linear-gradient(90deg, #111827 0%, #4c1d95 100%);
