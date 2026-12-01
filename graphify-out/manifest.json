@@ -5510,8 +5510,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/pages/report-viewer/report-viewer.component.ts": {
-    "mtime": 1796009024.1044736,
-    "ast_hash": "cda8d6f250f370f635fdf7dd69d71f99",
+    "mtime": 1796010585.9997785,
+    "ast_hash": "e93cf293787c03664bd1d1fb59cdf726",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/reports/reports.routes.ts": {
@@ -7995,8 +7995,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/weather.ts": {
-    "mtime": 1795794917.6144075,
-    "ast_hash": "4942285474ce67019143e6e0fbbee25f",
+    "mtime": 1796023431.957215,
+    "ast_hash": "4712b33eed8db69839ae0bffe608a63d",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/weather/components/weather-banner/weather-banner.component.ts": {
@@ -8005,8 +8005,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/weather/components/weather-card/weather-card.component.ts": {
-    "mtime": 1795775358.0287435,
-    "ast_hash": "b59d92774ba3ea73ee75bb38c05d1247",
+    "mtime": 1796023426.4336698,
+    "ast_hash": "609a5b588c76fa1db5cbd37c3a8329a2",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/weather/models/weather.model.ts": {
@@ -8512,6 +8512,11 @@
   "tests/Farm360.Application.UnitTests/Reporting/SalesProfitReportTests.cs": {
     "mtime": 1796008608.33555,
     "ast_hash": "67637c59e75beabfd97b4e85abc76be9",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/app/features/weather/sun.ts": {
+    "mtime": 1796023328.4474065,
+    "ast_hash": "a03c869f79097383af88d00bf48764de",
     "semantic_hash": ""
   }
 }
