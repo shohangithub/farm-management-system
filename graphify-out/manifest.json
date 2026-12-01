@@ -2940,8 +2940,8 @@
     "semantic_hash": "8bc730ddfb61d980828d051d011b3a72"
   },
   "src/Farm360.Web/angular.json": {
-    "mtime": 1796094760.4314382,
-    "ast_hash": "14c69103bd5a7e6ac274ee43c9e6eb9b",
+    "mtime": 1796098217.5172515,
+    "ast_hash": "85e4001cbdd6ba6c909cac055276ac70",
     "semantic_hash": ""
   },
   "src/Farm360.Web/package.json": {
@@ -2960,8 +2960,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/app.config.ts": {
-    "mtime": 1795844978.4054534,
-    "ast_hash": "b49a80998071ebd514d886c71b8d6c12",
+    "mtime": 1796098217.5162518,
+    "ast_hash": "a95121f7ba24af5fea31682e23daf154",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/app.routes.ts": {

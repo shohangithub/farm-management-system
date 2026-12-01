@@ -4,7 +4,7 @@ import localeBn from '@angular/common/locales/bn';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { loadTranslations, readStoredLanguage } from './core/i18n/i18n.service';
 import { TranslatedPaginatorIntl } from './core/i18n/paginator-intl';
-import { provideRouter, withRouterConfig } from '@angular/router';
+import { NavigationError, provideRouter, withNavigationErrorHandler, withRouterConfig } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
@@ -25,10 +25,29 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => inject(AuthService).initializeSession()),
     { provide: LOCALE_ID, useFactory: () => (readStoredLanguage() === 'bn' ? 'bn' : 'en-US') },
     { provide: MatPaginatorIntl, useClass: TranslatedPaginatorIntl },
-    provideRouter(routes, withRouterConfig({ onSameUrlNavigation: 'reload' })),
+    provideRouter(routes, withRouterConfig({ onSameUrlNavigation: 'reload' }), withNavigationErrorHandler(reloadOnStaleChunk)),
     provideHttpClient(withInterceptors([languageInterceptor, authInterceptor, warningsInterceptor])),
     provideAnimations(),
     provideEchartsCore({ echarts: () => import('echarts') }),
     provideCharts(withDefaultRegisterables())
   ],
 };
+
+/**
+ * After a new version is deployed, a tab that is still open asks for page code (chunk-XXXX.js) that the
+ * server no longer has. Instead of failing silently, load the address fresh once — that pulls the new
+ * version. The session flag stops a reload loop if the file is really missing.
+ */
+function reloadOnStaleChunk(error: NavigationError): void {
+  const message = String((error.error as Error | undefined)?.message ?? error.error ?? '');
+  const staleChunk = /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|ChunkLoadError/i.test(message);
+  if (!staleChunk) return;
+  const key = 'farm360-chunk-reload';
+  try {
+    if (sessionStorage.getItem(key) === error.url) return;
+    sessionStorage.setItem(key, error.url);
+  } catch {
+    // Storage blocked: still try one reload.
+  }
+  window.location.assign(error.url);
+}
