@@ -21,7 +21,7 @@
     <button type="button" (click)="i18n.toggle()"
       [matTooltip]="(i18n.isBangla ? 'Switch to English' : 'Switch to Bangla') | t"
       [attr.aria-label]="(i18n.isBangla ? 'Switch to English' : 'Switch to Bangla') | t"
-      class="h-9 px-3 rounded-full text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+      class="h-9 px-3.5 rounded-full text-[13px] font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
       {{ i18n.isBangla ? 'English' : 'বাংলা' }}
     </button>
 
@@ -103,7 +103,7 @@
     </mat-menu>
 
     <!-- User Profile Menu -->
-    <button mat-icon-button [matMenuTriggerFor]="userMenu" [matTooltip]="displayName()" [attr.aria-label]="'Account menu for {name}' | t: { name: displayName() }" class="ml-2 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full h-8 w-8 flex items-center justify-center shadow-sm hover:shadow transition-all">
+    <button type="button" [matMenuTriggerFor]="userMenu" [matTooltip]="displayName()" [attr.aria-label]="'Account menu for {name}' | t: { name: displayName() }" class="ml-1 shrink-0 w-9 h-9 rounded-full inline-flex items-center justify-center bg-gradient-to-br from-primary-500 to-primary-700 ring-2 ring-white dark:ring-gray-800 shadow-sm hover:shadow-md hover:scale-105 transition-all focus-visible:outline-none focus-visible:ring-primary-400">
       <span class="text-white font-bold text-xs tracking-wider">{{ initials() }}</span>
     </button>
     <mat-menu #userMenu="matMenu" xPosition="before" class="bg-white dark:bg-surface-dark rounded-lg shadow-lg border border-gray-100 dark:border-gray-800 min-w-[220px]">

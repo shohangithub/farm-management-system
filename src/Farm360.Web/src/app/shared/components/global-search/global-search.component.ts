@@ -26,18 +26,19 @@ interface SearchResultGroup {
   imports: [CommonModule, FormsModule, ReactiveFormsModule, MatIconModule, TranslatePipe],
   template: `
     <div class="relative w-full group" (clickOutside)="close()">
-      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <mat-icon class="text-gray-400 dark:text-gray-500 text-[20px] h-5 w-5 group-focus-within:text-primary-500 transition-colors">search</mat-icon>
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+        <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-gray-400 dark:text-gray-500 group-focus-within:text-primary-500 transition-colors" aria-hidden="true">search</mat-icon>
       </div>
-      <input #searchInput type="text" [formControl]="searchControl" [placeholder]="'Search everywhere...' | t" 
+      <input #searchInput type="text" [formControl]="searchControl" [placeholder]="'Search everywhere...' | t"
+             [attr.aria-label]="'Search everywhere...' | t" [attr.aria-keyshortcuts]="isMac ? 'Meta+K' : 'Control+K'"
              (focus)="isOpen.set(true)"
-             class="block w-full pl-10 pr-12 py-1.5 border border-gray-200 dark:border-gray-700/80 rounded-md text-[13px] leading-5 bg-gray-50/50 dark:bg-gray-800/50 placeholder-gray-400 focus:outline-none focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 dark:text-white transition-all duration-200">
-      
-      <div class="absolute inset-y-0 right-0 pr-2 flex items-center">
-        <span *ngIf="isLoading()" class="mr-2">
+             class="search-input block w-full h-9 pl-10 pr-20 rounded-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 text-[13px] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 outline-none hover:border-primary-200 dark:hover:border-primary-800 focus:bg-white dark:focus:bg-gray-800 focus:border-primary-400 focus:ring-4 focus:ring-primary-500/10 transition-all duration-200">
+
+      <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
+        <span *ngIf="isLoading()" class="mr-1 flex">
           <mat-icon class="animate-spin text-primary-500 !text-[16px] !w-[16px] !h-[16px]">autorenew</mat-icon>
         </span>
-        <span *ngIf="!isLoading()" class="text-gray-400 dark:text-gray-500 text-[11px] font-semibold border border-gray-200 dark:border-gray-700 rounded px-1.5 py-0.5 bg-white dark:bg-gray-800 pointer-events-none">⌘K</span>
+        <kbd *ngIf="!isLoading()" class="inline-flex items-center gap-0.5 h-6 px-2 rounded-full bg-white dark:bg-gray-800 ring-1 ring-gray-200 dark:ring-gray-700 text-[11px] font-semibold font-sans text-gray-500 dark:text-gray-400 shadow-sm group-focus-within:opacity-0 transition-opacity">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
       </div>
 
       <!-- Dropdown Results -->
@@ -90,9 +91,12 @@ export class GlobalSearchComponent implements OnInit {
   readonly results = signal<SearchResultGroup[]>([]);
   readonly hasResults = computed(() => this.results().length > 0);
 
+  /** Mac shows ⌘K; Windows / Linux / phones show Ctrl K (both shortcuts work everywhere). */
+  readonly isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+
   @HostListener('window:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
-    if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (this.searchInput && this.searchInput.nativeElement) {
         this.searchInput.nativeElement.focus();
@@ -171,7 +175,8 @@ export class GlobalSearchComponent implements OnInit {
             title: i.name,
             subtitle: this.i18n.t('Category: {category}', { category: this.i18n.t(i.category) }),
             icon: 'inventory_2',
-            route: `/inventory/items/${i.id}`
+            // There is no item detail page: open the item list filtered to this item.
+            route: `/inventory/items?search=${encodeURIComponent(i.name)}`
           }))
         });
       }

@@ -2980,8 +2980,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/layout/context-selector/context-selector.component.ts": {
-    "mtime": 1795754164.6249177,
-    "ast_hash": "a2554b3c87444a9e874888724bc66018",
+    "mtime": 1796096153.3997972,
+    "ast_hash": "85a06805ca4279fa4aa336a322cc8285",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/layout/header/header.component.ts": {
@@ -3875,8 +3875,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/shared/components/global-search/global-search.component.ts": {
-    "mtime": 1795509165.5072024,
-    "ast_hash": "c24e9f5cfd685161c41db4602d774aa7",
+    "mtime": 1796096559.1087525,
+    "ast_hash": "e63c1f902d2a7711a4e824fc4a2ee0b3",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/shared/components/loading/loading.component.ts": {
@@ -5090,8 +5090,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/layout/header/header.component.html": {
-    "mtime": 1796093758.5007372,
-    "ast_hash": "d10b1c5300caf878e32b1c8a468ac471",
+    "mtime": 1796096162.9737592,
+    "ast_hash": "7e47efafbc430f8e89ddc812e0381576",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/layout/main-layout/main-layout.component.html": {
@@ -8545,8 +8545,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/assets/logo.svg": {
-    "mtime": 1796095369.642208,
-    "ast_hash": "6895881d5753eeb6311c6f22100e0c05",
+    "mtime": 1796096063.358365,
+    "ast_hash": "01299b1a0139ec68666a0422a64c4f0d",
     "semantic_hash": ""
   }
 }

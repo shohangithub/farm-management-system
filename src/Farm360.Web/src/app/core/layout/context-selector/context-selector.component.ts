@@ -12,6 +12,7 @@ import { Subject, takeUntil, combineLatest, take } from 'rxjs';
 @Component({
   selector: 'app-context-selector',
   standalone: true,
+  host: { '[class.is-stacked]': 'stacked' },
   imports: [CommonModule, MatSelectModule, MatFormFieldModule, MatIconModule, MatTooltipModule, ReactiveFormsModule, TranslatePipe],
   template: `
     <div [class]="stacked ? 'flex flex-col gap-3 w-full' : 'flex items-center gap-2 mr-2'">
@@ -80,6 +81,47 @@ import { Subject, takeUntil, combineLatest, take } from 'rxjs';
       padding-top: 4px !important;
       padding-bottom: 4px !important;
       min-height: 32px !important;
+    }
+
+    /* Header (inline) mode: the dropdowns match the other 36px pills in the bar — language switch,
+       bell, avatar — with a light rounded border instead of Material's dark square outline. */
+    ::ng-deep app-context-selector:not(.is-stacked) {
+      .mat-mdc-form-field { line-height: 1; }
+      .mdc-notched-outline { display: none !important; }
+      .mat-mdc-text-field-wrapper {
+        height: 36px;
+        padding: 0 10px 0 14px !important;
+        border: 1px solid #e5e7eb;
+        border-radius: 9999px;
+        background: #fff;
+        transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+      }
+      .mat-mdc-text-field-wrapper:hover { border-color: #c4b5fd; }
+      .mat-focused .mat-mdc-text-field-wrapper {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, .15);
+      }
+      .mat-mdc-form-field-flex { height: 100%; align-items: center; }
+      .mat-mdc-form-field-infix {
+        padding: 0 !important;
+        min-height: 0 !important;
+        width: auto;
+        display: flex;
+        align-items: center;
+      }
+      .mat-mdc-select { font-size: 13px; font-weight: 600; }
+      .mat-mdc-select-value { color: #1f2937; }
+      .mat-mdc-select-arrow { color: #6b7280; }
+    }
+    ::ng-deep html.dark app-context-selector:not(.is-stacked) {
+      .mat-mdc-text-field-wrapper { border-color: #374151; background: rgba(255, 255, 255, .04); }
+      .mat-mdc-text-field-wrapper:hover { border-color: #6d28d9; }
+      .mat-mdc-select-value { color: #e5e7eb; }
+      .mat-mdc-select-arrow { color: #9ca3af; }
+    }
+    ::ng-deep html.glass app-context-selector:not(.is-stacked) .mat-mdc-text-field-wrapper {
+      background: var(--glass-bg-soft);
+      border-color: var(--glass-border);
     }
     /* Brief green-pulse animation when the active farm context changes */
     @keyframes context-flash-anim {

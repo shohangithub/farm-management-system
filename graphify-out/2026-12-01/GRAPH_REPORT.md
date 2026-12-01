@@ -1,88 +1,88 @@
 # Graph Report - Farm Management System  (2026-12-01)
 
 ## Corpus Check
-- 1634 files · ~1,251,761 words
+- 1634 files · ~1,252,249 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 18300 nodes · 46555 edges · 849 communities (772 shown, 77 thin omitted)
+- 18299 nodes · 46554 edges · 828 communities (752 shown, 76 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2065 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2eb91ae7`
+- Built from commit: `14b9a3aa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - animal-detail.component.ts
-- Farm360.Persistence.Context
+- Farm360.Application.Intelligence.Interfaces
 - FinancialTransactionRepository
-- WithdrawalStatus.cs
+- DoseAndWithdrawalTests
 - FinancialTransaction
 - AccountingReconciliationService
 - Farm360.Domain.Finance
 - IConsumableUsagePlanRepository
-- batch-weight-dialog.component.ts
+- record-weight-dialog.component.ts
 - DemoSeedPlan
 - DosePlanTests
 - location.service.ts
 - SalesProfitReportDefinition
 - AnimalCommandValidatorTests
 - IDomainEvent
-- Farm360.Domain.Livestock
+- Farm360.Domain.Health.Interfaces.Repositories
 - AuthService
 - PartnerBook
-- Farm360.Application.Intelligence.Interfaces
+- BaseValueObject
 - ConsumableUsagePlan
 - ReportRun
 - TradeCreditDto.cs
 - TradeBill
 - Task
-- InventoryItem
+- StockTransaction
 - WeatherProviderAndServiceTests
 - AnimalFeedingPlan
-- .RequirementAsync
+- .Handle
 - .SelectPurgeable
 - .Range
-- DoseAndWithdrawalTests
+- .Handle
 - 🌾 Farm360 AI — Comprehensive Enterprise User Manual
-- ITenantSubscriptionRepository
+- IInvestorRepository
 - MoneyAccountCommands.cs
-- ReportCenterComponent
-- Farm360.Application.Common.Exceptions
+- Investor
+- Farm360.Domain.Common
 - LivestockEndpoints
 - FeedAllocationServiceTests
 - .Format
 - GetHealthTrendsQuery.cs
 - projection.model.ts
-- IEntityTypeConfiguration
-- FeedFormula
+- IAggregateRoot
+- FeedIngredient
 - Farm360 AI — Complete Solution Structure
 - .Handle
 - dependencies
 - .Create
-- FarmClock
+- PartnerCapital
 - FeedingRuleSet
-- UnitConversion
+- UnitRequests.cs
 - Frontend (`Farm360.Web`)
 - IOrganizationRepository
-- TradeBillDto
-- MeasureUnit
+- IRequestHandler
+- InventoryItem
 - IPurchaseOrderRepository
 - Angular Frontend
 - Animal
 - .LoadManageableAsync
 - IAnimalFeedAllocationRepository
-- ReportContext
+- ManualExpenseLedgerPostingTests
 - IFinancialTransactionRepository
-- PageSetup
+- ProfitLossReportDefinition
 - VaccinationProtocol
 - DemoSeedRun
-- .Handle
-- ReportCategory
+- IAnimalCostLedgerRepository
+- .Context
 - devDependencies
-- IInvestorRepository
+- IFarmShareRepository
 - Farm360.Persistence.Migrations.ApplicationDb
 - Farm360.Persistence.Migrations.Application
 - BalanceSheetEntryRepository
@@ -102,31 +102,31 @@
 - IAnimalFeedingPlanRepository
 - .Allocate
 - Phase 1: Authentication & Organization CRUD — Production-Ready Audit & Fix Plan
-- MedicalTreatment
+- FarmBusinessRules
 - HealthDomainTests
 - DirectFeedService
 - Branch
 - weather-page.component.ts
 - index.ts
 - GetAnimalNutritionQueryHandler
-- SellOrKeepReportDefinition
+- ReportLanguage
 - .Handle
-- InvitationCommands.cs
+- .Handle
 - CattleWeatherRulesTests
 - What You Must Do When Invoked
 - ITradeBillRepository
 - .AverageDailyGain
-- business-rules.component.ts
+- farm-form.component.ts
 - Farm360 AI — Database Migration Guide
 - HealthReminderTests
 - OverheadAllocationServiceTests
 - Farm360.Infrastructure.csproj
 - IFeedFormulaRepository
 - Guid
-- .ReallocateTransactionAsync
+- OverheadAllocationService
 - AnimalRepository
-- IAnimalValuationService
-- IPenRepository
+- .LoadAsync
+- Pen
 - AnimalDetailComponent
 - IShedRepository
 - feeding.models.ts
@@ -134,32 +134,32 @@
 - FinanceLedgerComponent
 - AnimalCostLedger
 - Health Module — Animal Picker UX Overhaul
-- TreatmentListComponent
+- AutomatedFinanceEventHandlersTests
 - TenantBusinessSettings
 - Notification
 - Livestock Module — Production-Readiness Audit & Gap Analysis
 - Farm360 AI: Smart Farm Intelligence Platform Evolution Strategy
-- .Resolve
+- GetHealthTasksQuery.cs
 - MortalityRecord
 - TeamComponent
 - FarmLedger
 - ICurrentUserService
-- IFarmClock
+- .EvaluateAnimalPerformanceAsync
 - AnimalPrice
 - 34. User Management
 - Farm360 AI: Smart Farm Intelligence Platform Evolution Strategy
 - SellOrKeepAdvice
 - .GetByIdAsync
-- parseApiError
+- paid-from.component.ts
 - backend_architecture_pattern/SKILL.md
 - IIntelligenceEventChannel
 - TapeWeightTests
 - 5. Login / Onboarding
 - Farm360 AI — Production Stabilization Audit
-- SellOrKeepAdvice
+- fattening-plan.component.ts
 - ReportDefinition
 - .Create
-- Farm360.Application.Common.Interfaces
+- Farm360.Persistence.Context
 - AnimalFeedAllocation
 - TenantDeletePlan
 - Farm360 AI — Database Design Document (DDD)
@@ -175,35 +175,35 @@
 - VetVisit
 - PurchaseOrder
 - Tenant
-- FeedRequirementTests
+- FeedFormula
 - Application Layer (Commands & Queries)
 - IdentityDbContext
 - AnalyticsQueryService
-- CsvReportRenderer
+- BreedDto
 - .Handle
 - FinancialStatementsTests
 - inventory.models.ts
 - AnimalOverheadAllocation
 - production
-- ReportTimeZone
-- ReportGroup
+- FarmClock
+- TradeAgeingReportDefinition
 - AnimalFeedingPlanListComponent
 - ReportExecutionService
-- FinancialStatementsDtos.cs
+- ApplicationDbContext.cs
 - 22. Screen Designs — All MVP Screens
 - 🏛️ Farm360 AI — Project Constitution
 - tsconfig.app.json
-- .LoadAsync
+- AmountInWords
 - .Create
 - .GetAnimalList_FillsShedAndPenNames_WithOneLookupPerTable
-- LookupDto
+- .Handle
 - 25. Inventory List
 - .Plan
 - HealthScheduleFeatureTests
 - .For
-- 3. Global Component Library
+- 10_Farm360_UI_Blueprint.md
 - Farm360 AI — UI/UX Design System & Screen Design Document
-- Organization
+- Exception
 - options
 - LookupDto
 - .DeleteDemoOwnersAsync
@@ -223,28 +223,28 @@
 - WeatherPageComponent
 - ReportParameterPanelComponent
 - DataSeeder
-- IAnimalOverheadAllocationRepository
-- GetBreedingAnalyticsQueryHandler
-- Shed
+- Farm360.Application.IntegrationTests.Infrastructure
+- CancellationToken
+- ITenantBusinessSettingsRepository
 - NullableDateOnlyJsonConverter
 - Task
 - 20. Vaccination Due List
 - Smart Feeding & Nutrition Module — Implementation Plan
 - Farm360 AI — Software Architecture Document (SAD)
 - Farm360.Identity.csproj
-- ILedgerPostingService
+- .Handle
 - OtpService
 - .Handle
 - ExecutiveDashboardRepository
 - AuditableEntity
 - PurchaseOrderDetail
 - StockLedgerComponent
-- GetPendingSubscriptionsQueryHandler
+- GetSubscriptionPlansQuery.cs
 - .CreateAsync
 - .TagsForAsync
 - .HandlerWithItems
 - GuardClause
-- DocumentModels.cs
+- .ComposeBody
 - analytics.service.ts
 - AnimalExitTests
 - Farm360 AI
@@ -257,13 +257,13 @@
 - Enterprise Finance Module Implementation Plan & Architecture Analysis
 - Global Working Context — Implementation Plan
 - DocumentHeaderAndLetterheadTests
-- ReportFonts
+- DocumentModels.cs
 - .LoadInputsAsync
 - GetReconciliationsQuery
 - scripts
-- InventoryItemListComponent
+- HealthTaskCommands.cs
 - BreedList
-- GetAnimalHealthHistoryQuery.cs
+- ProjectionDefaultsResolver
 - TreatmentWithdrawalReportDefinition
 - .SavingChangesAsync
 - Farm360 AI - User Manual
@@ -275,14 +275,14 @@
 - AnimalOverheadAllocationRepository
 - FeedingBoardComponent
 - .Advise
-- .CheckAsync
+- .Handle
 - MasterDataEntry
 - .RouteEndpoints
 - RedisCacheService
 - AssignFeedingPlanDialogComponent
 - PurchaseRegisterReportDefinition
 - .CompleteAsync
-- .RunAsync
+- FarmYearScenario
 - DependencyRuleTests
 - Farm360 AI — Product Vision Document (PVD)
 - 11. Table Design — Platform Schema
@@ -294,9 +294,9 @@
 - FarmWeatherDto
 - IBackgroundJobService
 - RefreshTokenService
-- farm360-web
+- angular.json
 - SupplierListComponent
-- LivestockCarriedCostTests
+- .Compute
 - Farm360.Application.IntegrationTests.csproj
 - Premium Dialog Design Pattern
 - RuleSetListComponent
@@ -308,20 +308,20 @@
 - Balance Sheet & Financial Statements – Implementation Plan (Farm360)
 - TenantRepository
 - Farm360.Application.UnitTests.csproj
-- .Handle
-- SignalRServices.cs
+- DemoTenantManager
+- INotificationService
 - CancellationToken
 - FarmYearReportsTests
 - Farm360.Api.FunctionalTests.csproj
 - BusinessRulesSettings.cs
-- NotificationFeatures.cs
+- EndFeedingPlansForAnimalsCommand
 - WeatherAdvice
-- FarmListDto
+- Farm360.Domain.Farms.Repositories
 - Program.cs
 - FakeAllocations
 - .InvokeAsync
 - PermissionServiceTests
-- IFinancialStatementEngine
+- GetIncomeStatementQueryHandler
 - Proposed Architecture (Option A)
 - 17.2 Subscription Tiers
 - 14. Table Design — Health Schema
@@ -331,27 +331,27 @@
 - Farm360.Architecture.Tests.csproj
 - Farm360.Persistence.csproj
 - Animal Detail Page Template
-- Invitation
+- InvitationAndMembershipTests
 - AddReportRuns
 - .Handle
 - HealthDashboardRepository
 - Livestock_AddAnimalAggregate
 - ApplicationDbContext
-- SaleInvoicePdf
-- BalanceSheetEntry
+- .Money
+- .GetByFarmIdAsync
 - PermissionPolicyProvider
-- FeedingCycleReconciliation
+- IEntityTypeConfiguration
 - .Tag
 - ProjectionScenario
-- .ResolveTenantContextAsync
+- .Handle
 - HealthScheduleTests
 - InventoryDashboardComponent
-- WithdrawalRecord
+- .Resolve
 - Farm360 AI Agent Instructions & Frontend Architecture Rules
-- .Handle
+- UploadAnimalPhotoCommandHandler
 - graphify reference: extra exports and benchmark
 - EndpointPermissionExtensions
-- LivestockCarriedCostService
+- LivestockCarriedCostTests
 - .SimulateSaleAsync
 - DemoTenantPurger.cs
 - IInventoryItemRepository
@@ -365,20 +365,20 @@
 - Farm360 Angular Frontend Guidelines & Patterns
 - GlobalSearchComponent
 - tsconfig.spec.json
-- sell-or-keep.models.ts
+- .InvokeAsync
 - RequestLanguageTests
-- .Compute
+- TradeAgeingTests
 - .Handle
 - Farm360.slnx
-- AnimalPhoto
-- Pen
-- translate.pipe.ts
+- BaseEntity
+- AnimalGrowthReportDefinition
+- parseApiError
 - ReportSweepTests
 - UserAccountService
 - CreatePurchaseReturnDialogComponent
 - ConsumablePlanDialogComponent
 - TimeZones
-- MedicalTreatmentRepository
+- MedicalTreatment
 - AnimalValuationService
 - 9. Functional Scope — MVP
 - Health & Vaccination Module — Phase 2 Tasks
@@ -394,25 +394,25 @@
 - Sprint 5: Platform Core Features (F-007, F-009, F-012)
 - Sprint 6: Export, Polish & Quality Assurance
 - IMortalityRecordRepository
-- DemoTenantManager
+- .ResolveTenantContextAsync
 - Farm360.Application.csproj
 - ConfirmFeedingAtomicityTests
 - DemoTenantManagerTests
 - development
 - NutritionGrowthComponent
 - .InvokeAsync
-- GetFarmSetupStatusQueryTests
+- GetBreedingAnalyticsQueryHandler
 - Role
-- Migration
-- GetExecutiveDashboardQueryHandler
-- DailyFarmSummaryReportDefinition
+- AddMasterDataModule
+- GetFarmSetupStatusQueryTests
+- ReportParameter
 - MappingProfile.cs
-- HealthCheckSetup
-- .Text
+- GetFcrAnalyticsQueryHandler
+- DocumentPdf
 - 11. Animal Detail
 - report.models.ts
 - .Handle
-- TeamService
+- TradeCreditPayablesReceivables
 - IReportDefinition
 - IAnimalRepository
 - PartnersComponent
@@ -421,11 +421,11 @@
 - FeedingRuleSetDialogComponent
 - FarmScopedReportExecutionService
 - UnitConversionsComponent
-- PurchaseReturnListComponent
+- BalanceSheetEntry
 - Farm360 Accounting Policy
 - MortalityListComponent
 - schematics
-- DomainException
+- DocumentService
 - FarmFormComponent
 - MonthlyPnlReportComponent
 - TrialBalanceComponent
@@ -436,7 +436,7 @@
 - Farm360 Pagination Pattern
 - [Unreleased]
 - IInvitationRepository
-- AccountingSetupCommands.cs
+- ITransactionalCommand
 - DailyFeedSheetComponent
 - 12. Register Animal
 - 16. Ingredient Catalog
@@ -456,41 +456,41 @@
 - 21. Security Rules
 - 22. Multi-Tenant Rules
 - 1.3 Application Layer (CQRS)
-- ITenantRepository
+- IUnitOfWork
 - ApproveFeedingReconciliationCommandHandler
 - .CalculateAsync
-- .Handle
+- SslCommerzGatewayService
 - .ToDto
-- fattening-plan.component.ts
+- PurchaseOrderForm
 - IdentitySeeder
 - DataTableComponent
-- FarmMapComponent
+- farm-map.component.ts
 - AddUnitConversionDescription
 - BackfillPlannedCostForExistingDailyFeedingEntries
-- IRequestHandler
+- ITenantService
 - BranchFormComponent
 - architect
-- .AddAnimal
-- HerdDailyCostReportDefinition
+- GetExpiringItemsQueryHandler
+- .Evaluate
 - Executive Dashboard Page Template
-- .BuildAsync
-- FixedAssetScheduleReportDefinition
+- GetAnimalFeedingSummaryQueryHandler
+- ReportContext
 - BreadcrumbComponent
-- PenRepository
+- BalanceSheetReportDefinition
 - MarkOneOffFeedingPlans
-- .GenerateAccessTokenAsync
+- IApplicationServices.cs
 - ShedListComponent
-- InvitationRepository
+- Invitation
 - LocalizedText
 - package.json
-- CreateFormulaDialogComponent
+- .ValidateAsync
 - HealthCheckSetup.cs
 - HealthDashboardComponent
 - AddMedicineDosePlansAndWithdrawal
 - BreedEndpoints
-- BalanceSheetComponent
+- IncomeStatementComponent
 - LivestockExceptions.cs
-- IRequest
+- AbstractValidator
 - graphify reference: query, path, explain
 - BaseIntegrationEvent
 - Phase 1 Tasks: Authentication & Organization CRUD
@@ -512,22 +512,22 @@
 - 15. Future Integrations
 - 5. Session Management & Auto-Login Lifecycle
 - Sprint 1: Finance & Accounting Module (F-058 → F-070)
-- AccountsSetupComponent
+- formatMoney
 - Sprint 4: Intelligence UI & Breed Integration (Doc 29 Phases 2.5/3)
 - Breed
-- SellOrKeepCardComponent
+- SecurityMiddlewareTests
 - HealthTaskAuthorizationTests
-- DemoAnimalSpec
-- GetAnimalIntelligenceDataQuery.cs
+- PermissionHandler
+- CreateFeedingRuleSetCommandHandler
 - ReportExecutionServiceTests
 - .RunnerWithTwoTenants
 - GetFeedingRuleSetsQueryHandler
 - Farm360.Domain.Organizations.Events
-- InvestorPnLComponent
-- SqlServerFixture.cs
+- .Handle
+- SqlServerFixture
 - FullAccountsReportComponent
 - BuySellSharesDialogComponent
-- IFileStorageService
+- .Handle
 - AddFarmManagementModule
 - FarmAccessBehaviorTests
 - .IsAllowedAsync
@@ -536,9 +536,9 @@
 - TokenVersionValidator
 - SetFarmLocationCommandTests
 - OutboxMessage
-- AllocateOverheadAcrossTenantsCommandHandler
+- TradeBillTests
 - Farm360.Application.UnitTests/UnitTest1.cs
-- IOperationWarnings
+- AddCarryLivestockGrowingCostsRule
 - OpenApiConfiguration.cs
 - Farm360.Domain.UnitTests/UnitTest1.cs
 - Farm360 — Livestock Module Implementation Plan
@@ -580,8 +580,8 @@
 - VaccinationProtocolDetailComponent
 - LoginComponent
 - .GenerateForFarmAsync
-- IncidentStatus
-- Farm360.Domain.Common
+- HealthService
+- Farm360.Application.Common.Interfaces
 - SensitiveDataAttribute.cs
 - graphify reference: add a URL and watch a folder
 - graphify reference: commit hook and native CLAUDE.md integration
@@ -632,10 +632,10 @@
 - 7. Multi-Device Login
 - 8. Account Lockout
 - ActionableInsight
-- ShareMarketDashboardComponent
+- IFarmAccessService
 - DewormingCalendarComponent
 - Log Veterinary Visit Dialog
-- .EnqueueEventAsync
+- IntelligenceEventChannel
 - .Compose
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
@@ -663,7 +663,7 @@
 - IVetVisitRepository
 - ReportAliases
 - GetFinanceAnalyticsQueryHandler
-- Farm360.Application.Subscriptions.Commands
+- SubscriptionCommandHandlerTests
 - .Metadata
 - farm-map.config.ts
 - CLAUDE.md
@@ -674,51 +674,51 @@
 - Farm Card Widget Template
 - FarmDetailComponent
 - VaccinationProtocolDto
-- GetHealthAnalyticsQueryHandler
+- AddAnimalFeedingPlanModule
 - AnimalExitService
-- FeedRequirementReportDefinition
+- .Handle
 - IDateTimeService
 - FeedQuantityRulesTests
 - zone.js
 - ShedDetailComponent
-- BreedingRecord
+- Sprint 3: Executive Dashboard & Analytics (F-071 → F-080)
 - HerdRegisterReportDefinition
 - .CompletedMonths
-- HostingSetup
-- AddPurchaseReturns
-- AddBreedExpectedPricePerKg
-- AddInventoryModuleEntities
+- GetAnimalCostLedgerQueryHandler
+- AddSubscriptionAndTrialFeatures
+- AddByProductsValuationRules
+- UpdateFeedingRuleSetModel
 - Vet Visit Detail Dialog
 - AddFarmShareMarketTables
 - Stock Write-Off Dialog
-- .AddInfrastructureServices
+- .Reason
 - .InvokeAsync
-- FarmBusinessRules
+- FarmBusinessRulesCache
 - IntelligenceEndpoints
 - Application Root HTML Shell
 - PenDetailComponent
 - AnimalDiedEvent
 - .Handle
 - AddInventoryFieldsToMedicalTreatment
-- .Handle
-- AnimalCostLedgerComponent
+- IRequest
+- .EditingARuleSetReplacesItsLines
 - HeaderComponent
 - .Handler
-- BatchPnlReportComponent
+- ResyncAnimalFeedCostsCommand.cs
 - PenFormComponent
 - FarmAccountingSettings
 - PenListComponent
 - AddCostSnapshotToDailyFeedingEntry
-- PenConfiguration
+- .ProcessEventAsync
 - AddInvestorTables
 - .GroupedDataAsync
 - ShedFormComponent
 - DailyRoutineComponent
-- TenantJobRunner.cs
+- MilkWithdrawalComponent
 - AddUnitsOfMeasure
 - .BuildEndpoints
 - billing.component.ts
-- Farm360.Application.Common.Phones
+- .Handle
 - chart.js
 - DemoAccountService
 - .BuildRolePermissionMappings
@@ -728,8 +728,8 @@
 - AddPenManagementModule
 - IDiseaseIncidentRepository
 - AddRuleLineIdToDailyFeedingEntry
+- .Evaluate
 - .Handle
-- AnimalExitReversedEvent
 - AddProjectionScenarios
 - AddBranchManagementFeatures
 - AddHealthScheduleRemindersAndNotifications
@@ -752,102 +752,81 @@
 - AddMoneyAccountsAndPartnerFunding
 - UsersEndpoints
 - InitialIdentity
-- .EvaluateAnimalPerformanceAsync
-- RecordVaccinationAdministrationCommand.cs
+- AcceptInvitationComponent
+- AccountingHealthComponent
 - VaccinationComplianceReportDefinition
-- TradeCreditPayablesReceivables
+- HealthFilterBarComponent
 - .PurgeInTransactionAsync
 - VaccinationProtocolListComponent
 - .Handle
-- AddCarryLivestockGrowingCostsRule
+- PublicLinkBuilder
 - CashFlowStatementReportDefinition
 - .ValueAtEndOf
-- GetDiseaseIncidentDetailQuery.cs
-- RecordMatingCommand.cs
-- .CreateTenantForUserAsync
+- AllocateOverheadDialogComponent
+- Farm360.Domain.Livestock
+- ConfigureSharesDialogComponent
 - WidenFeedQuantityAndCostPrecision
 - finance.model.ts
 - HealthDashboardComponent
 - FarmLocationEndpointTests
-- ConfigureSharesDialogComponent
+- InventoryMovementReport
 - RecordWeightEndpointTests
-- 10_Farm360_UI_Blueprint.md
+- LogVetVisitDialog
 - MoneyAccount
-- .GetAsync
+- BatchList
 - FeedPlannerComponent
-- .Configure
+- .CashPostingSavedWithoutAnAccountLandsInTheFarmsDefaultAccount
 - BulkSmsBdSmsService
-- Farm360.Infrastructure.Caching
+- farm360-web
 - MakeVetVisitTenantScoped
-- IAnimalCostLedgerRepository
-- GetConsolidatedPnLReportQueryHandler
+- .ProcessEventAsync
+- AdjustFeedingEntryDialogComponent
 - CancellationToken
 - PagedResult
 - FinanceEndpoints
-- GetPenByIdQueryHandler
+- FeedingDashboardComponent
 - GetCurrentUserQuery.cs
-- GetPensByShedQueryHandler
-- ReverseAnimalExitCommand.cs
-- ContextSelectorComponent
-- IReportRenderer
+- UpdateMyProfileCommand.cs
+- ForgotPasswordComponent
+- ResetPasswordComponent
+- RegisterComponent
 - BatchDetail
 - TeamQueries.cs
 - .IsMortality
 - .GetFarmWeather
-- .LoadAsync
-- AddFinanceModule
+- .IsOnFarm_MatchesOnFarmArray
 - IVaccinationRepository
 - FinanceDashboardComponent
 - TapeWeightCommandTests
-- AddInventoryToHealthEvents
 - Current Stock Component (Unused Stub)
 - FarmAccessService
 - FarmListComponent
-- RedisXmlRepository
 - FixedFarmClock
 - FeedEvents.cs
 - InventoryEvents.cs
 - @angular/router
-- Sprint 3: Executive Dashboard & Analytics (F-071 → F-080)
 - jspdf
 - PartnerStatementComponent
-- AddLivestockPenAndSaleFields
+- Migration
 - karma-chrome-launcher
-- BaseValueObject
 - RecipesComponent
 - @microsoft/signalr
 - ngx-echarts
 - echarts
 - DocumentHeader
-- MessagingOptions.cs
 - .HandleExceptionAsync
 - tailwindcss
 - .constructor
-- TransferAnimalDialogComponent
-- TenantJobSummary
 - Farm360.Identity.Services
-- ConfirmPregnancyCommand.cs
 - Farm360.Infrastructure.Messaging
 - GetBreakEvenCalculatorQueryHandler
-- RecordCalvingCommand.cs
 - weather-card.component.ts
 - @angular/platform-browser
-- .GetTagsAsync
-- MainLayoutComponent
-- PasswordPolicy
 - .GetPagedAsync
-- InventoryMovementReport
-- BreedDetailDialogComponent
-- ConfirmPregnancyDialogComponent
-- RecordSaleDialogComponent
-- styles
-- WeatherThresholds
-- PurchaseOrderFulfilledEvent
 - PurchaseReturnCompletedEvent
 - StockWriteOffEvent
 - Farm360.Application.Reporting.Model
 - CompleteReturnDialogComponent
-- FakeTenantService
 
 ## God Nodes (most connected - your core abstractions)
 1. `Farm360.Application.Common.Interfaces` - 354 edges
@@ -886,27 +865,27 @@
 - **Pen Detail/Form/List CRUD Triad** — src_farm360_web_src_app_features_farms_pen_detail_pen_detail_component_page, src_farm360_web_src_app_features_farms_pen_form_pen_form_component_page, src_farm360_web_src_app_features_farms_pen_list_pen_list_component_page [INFERRED 0.85]
 - **Shed Detail/Form/List CRUD Triad** — src_farm360_web_src_app_features_farms_shed_detail_shed_detail_component_page, src_farm360_web_src_app_features_farms_shed_form_shed_form_component_page, src_farm360_web_src_app_features_farms_shed_list_shed_list_component_page [INFERRED 0.85]
 
-## Communities (849 total, 77 thin omitted)
+## Communities (828 total, 76 thin omitted)
 
 ### Community 0 - "animal-detail.component.ts"
 Cohesion: 0.01
-Nodes (125): CreatePenCommand, Pen, PenList, UpdatePenCommand, CreateShedCommand, Shed, ShedList, UpdateShedCommand (+117 more)
+Nodes (140): CreatePenCommand, Pen, PenList, UpdatePenCommand, CreateShedCommand, Shed, ShedList, UpdateShedCommand (+132 more)
 
-### Community 1 - "Farm360.Persistence.Context"
-Cohesion: 0.09
-Nodes (10): Farm360.Persistence.Repositories.Finance, Farm360.Persistence.Queries, Farm360.Persistence.Repositories.Reporting, Farm360.Persistence.Context, Farm360.Persistence.Repositories.Dashboard, Farm360.Application.UnitTests.Analytics, Farm360.Persistence.Repositories.BusinessRules, Farm360.Application.Analytics.Queries (+2 more)
+### Community 1 - "Farm360.Application.Intelligence.Interfaces"
+Cohesion: 0.06
+Nodes (17): Farm360.Domain.Intelligence, Farm360.Persistence.Queries, Farm360.Application.UnitTests.Dashboard, Farm360.Persistence.Repositories.Dashboard, Farm360.Application.UnitTests.Analytics, Farm360.Application.Intelligence.Interfaces, Farm360.Domain.Dashboard.Interfaces, Farm360.Application.Intelligence.EventHandlers (+9 more)
 
 ### Community 2 - "FinancialTransactionRepository"
 Cohesion: 0.20
 Nodes (13): CancellationToken, DateOnly, DateTime, Guid, IReadOnlyList, Items, Task, TotalCount (+5 more)
 
-### Community 3 - "WithdrawalStatus.cs"
-Cohesion: 0.17
-Nodes (21): CancellationToken, DateOnly, Guid, IEnumerable, IReadOnlyCollection, IReadOnlyDictionary, IReadOnlyList, Task (+13 more)
+### Community 3 - "DoseAndWithdrawalTests"
+Cohesion: 0.07
+Nodes (47): Harness, MilkWithdrawalDto, CancellationToken, IReadOnlyList, Task, GetMilkWithdrawalAnimalsQuery, GetMilkWithdrawalAnimalsQueryHandler, CancellationToken (+39 more)
 
 ### Community 4 - "FinancialTransaction"
 Cohesion: 0.05
-Nodes (46): AccountHead, Credit, Debit, Amount, Dictionary, IEnumerable, IReadOnlyList, string (+38 more)
+Nodes (41): AccountHead, Credit, Debit, DateOnly, Amount, Dictionary, IEnumerable, IReadOnlyList (+33 more)
 
 ### Community 5 - "AccountingReconciliationService"
 Cohesion: 0.09
@@ -917,16 +896,16 @@ Cohesion: 0.04
 Nodes (34): Farm360.Application.Finance.Services, Farm360.Application.Finance.EventHandlers.Integration, Farm360.Domain.Livestock.Events, Farm360.Application.IntegrationTests.Scenario, Farm360.Domain.Finance.Accounting, Farm360.Domain.UnitTests.Finance, Farm360.Application.Finance.Queries, Farm360.Application.UnitTests.Finance (+26 more)
 
 ### Community 7 - "IConsumableUsagePlanRepository"
-Cohesion: 0.06
-Nodes (51): Farm360.Application.Inventory.Queries.Consumables, CancellationToken, Exception, ILogger, IPublisher, ISender, Task, BulkConfirmDailyConsumableEntriesCommand (+43 more)
+Cohesion: 0.05
+Nodes (60): Farm360.Application.Inventory.Queries.Consumables, CancellationToken, Exception, ILogger, ISender, Task, BulkConfirmDailyConsumableEntriesCommand, BulkConfirmDailyConsumableEntriesCommandHandler (+52 more)
 
-### Community 8 - "batch-weight-dialog.component.ts"
-Cohesion: 0.11
-Nodes (20): BatchWeightDialogComponent, Component, RecordWeightDialogComponent, RecordWeightDialogData, TapePreview, Component, RecordWeightRequest, CM_PER_INCH (+12 more)
+### Community 8 - "record-weight-dialog.component.ts"
+Cohesion: 0.10
+Nodes (19): BatchWeightDialogComponent, Component, RecordWeightDialogComponent, RecordWeightDialogData, TapePreview, Component, CM_PER_INCH, estimateTapeKg() (+11 more)
 
 ### Community 9 - "DemoSeedPlan"
-Cohesion: 0.10
-Nodes (31): int, IReadOnlyList, string, DemoBatchSpec, DemoChartBand, DemoChartSpec, DemoDeathSpec, DemoExpenseSpec (+23 more)
+Cohesion: 0.08
+Nodes (34): DateOnly, int, IReadOnlyList, string, DemoAnimalSpec, DemoBatchSpec, DemoChartBand, DemoChartSpec (+26 more)
 
 ### Community 10 - "DosePlanTests"
 Cohesion: 0.11
@@ -937,36 +916,36 @@ Cohesion: 0.23
 Nodes (8): Country, District, Division, Union, Upazila, Village, LocationService, Injectable
 
 ### Community 12 - "SalesProfitReportDefinition"
-Cohesion: 0.15
-Nodes (16): AnimalCostBreakdown, AnimalId, CancellationToken, Date, DateOnly, decimal, Guid, IReadOnlyList (+8 more)
+Cohesion: 0.16
+Nodes (15): AnimalId, CancellationToken, Date, DateOnly, decimal, Guid, IReadOnlyList, Key (+7 more)
 
 ### Community 13 - "AnimalCommandValidatorTests"
-Cohesion: 0.19
-Nodes (4): RegisterAnimalCommandValidator, Fact, Task, AnimalCommandValidatorTests
+Cohesion: 0.20
+Nodes (3): Fact, Task, AnimalCommandValidatorTests
 
 ### Community 14 - "IDomainEvent"
-Cohesion: 0.07
-Nodes (31): DateTime, Guid, IReadOnlyList, List, BaseEntity, IDomainEvent, FarmCreatedEvent, FarmDeletedEvent (+23 more)
+Cohesion: 0.08
+Nodes (31): Farm360.Domain.MasterData.Events, DateTime, IDomainEvent, FarmCreatedEvent, FarmDeletedEvent, FarmUpdatedEvent, PenCreatedEvent, PenDeletedEvent (+23 more)
 
-### Community 15 - "Farm360.Domain.Livestock"
+### Community 15 - "Farm360.Domain.Health.Interfaces.Repositories"
 Cohesion: 0.03
-Nodes (61): Farm360.Domain.Health.ValueObjects, Farm360.Domain.Livestock.Repositories, Farm360.Application.Livestock, Farm360.Application.Livestock.Commands, Farm360.Application.Health.Dosing, Farm360.Application.Intelligence.SellOrKeep, Farm360.Domain.Health.Events, Farm360.Domain.Health (+53 more)
+Nodes (71): Farm360.Domain.Health.ValueObjects, Farm360.Application.InAppNotifications, Farm360.Application.Health.Dosing, Farm360.Domain.Health.Events, Farm360.Domain.Health, Farm360.Application.Health.Queries.AnimalHealth, Farm360.Domain.Exceptions, Farm360.Application.Health.EventHandlers (+63 more)
 
 ### Community 16 - "AuthService"
-Cohesion: 0.03
-Nodes (60): AppComponent, Component, appConfig, routes, Permissions, authGuard(), permissionGuard(), readStoredLanguage() (+52 more)
+Cohesion: 0.02
+Nodes (76): AppComponent, Component, appConfig, routes, Permissions, authGuard(), permissionGuard(), readStoredLanguage() (+68 more)
 
 ### Community 17 - "PartnerBook"
-Cohesion: 0.05
-Nodes (49): Charity, Distributable, NameBn, CancellationToken, Task, GetInvestorPnLQuery, GetInvestorPnLQueryHandler, Amount (+41 more)
+Cohesion: 0.08
+Nodes (32): NameBn, Amount, CancellationToken, DateOnly, Dictionary, Guid, int, IReadOnlyDictionary (+24 more)
 
-### Community 18 - "Farm360.Application.Intelligence.Interfaces"
-Cohesion: 0.09
-Nodes (15): Farm360.Domain.Intelligence.ValueObjects, Farm360.Domain.Intelligence, Farm360.Application.Intelligence.Interfaces, Farm360.Infrastructure.BackgroundServices.Intelligence, Farm360.Domain.Intelligence.Interfaces.Repositories, IGrowthPredictionEngine, IRuleEngine, GrowthPredictionEngine (+7 more)
+### Community 18 - "BaseValueObject"
+Cohesion: 0.06
+Nodes (27): Farm360.Domain.Intelligence.ValueObjects, IEquatable, CancellationToken, Guid, Task, IGrowthPredictionEngine, CancellationToken, Task (+19 more)
 
 ### Community 19 - "ConsumableUsagePlan"
-Cohesion: 0.07
-Nodes (31): DateOnly, Guid, IReadOnlyCollection, List, ConsumableUsagePlan, ConsumableUsagePlanItem, DateOnly, Guid (+23 more)
+Cohesion: 0.08
+Nodes (27): DateOnly, Guid, IReadOnlyCollection, List, ConsumableUsagePlan, ConsumableUsagePlanItem, DateOnly, Guid (+19 more)
 
 ### Community 20 - "ReportRun"
 Cohesion: 0.09
@@ -977,72 +956,72 @@ Cohesion: 0.12
 Nodes (18): DateOnly, IReadOnlyList, GetTradeCreditOverviewQuery, GetTradeCreditOverviewQueryHandler, DateOnly, IEnumerable, string, TradeBillMapping (+10 more)
 
 ### Community 22 - "TradeBill"
-Cohesion: 0.05
-Nodes (40): Owed, Paid, CancellationToken, DateOnly, Guid, int, string, Task (+32 more)
+Cohesion: 0.06
+Nodes (39): Owed, Paid, CancellationToken, DateOnly, Guid, int, string, Task (+31 more)
 
 ### Community 23 - "Task"
-Cohesion: 0.09
-Nodes (19): CancellationToken, Func, Guid, Stream, Task, TimeSpan, IAuditLogService, IBlobStorageService (+11 more)
+Cohesion: 0.10
+Nodes (13): RouteGroupBuilder, CancellationToken, Guid, Stream, Task, TimeSpan, IBlobStorageService, ICacheService (+5 more)
 
-### Community 24 - "InventoryItem"
-Cohesion: 0.07
-Nodes (33): Farm360.Persistence.Configurations.Inventory, InventoryMappingExtensions, InventoryCategory, StockTransactionType, int, InventoryItem, DateOnly, Guid (+25 more)
+### Community 24 - "StockTransaction"
+Cohesion: 0.06
+Nodes (34): Farm360.Persistence.Configurations.Inventory, InventoryMappingExtensions, ConsumableUsagePlanStatus, DailyConsumableEntryStatus, InventoryCategory, InventoryStatus, PurchaseReturnReason, StockFundingSource (+26 more)
 
 ### Community 25 - "WeatherProviderAndServiceTests"
 Cohesion: 0.06
 Nodes (31): Farm360.Infrastructure.Weather, JsonElement, Provider, CancellationToken, string, Task, IWeatherProvider, WeatherForecast (+23 more)
 
 ### Community 26 - "AnimalFeedingPlan"
-Cohesion: 0.09
-Nodes (25): Guid, IReadOnlyCollection, List, AnimalFeedingPlan, FeedingPlanExclusion, FeedingPlanStatus, EntityTypeBuilder, AnimalFeedingPlanConfiguration (+17 more)
+Cohesion: 0.07
+Nodes (29): CancellationToken, Task, ManualFeedingResult, RecordManualFeedingCommand, RecordManualFeedingCommandHandler, RecordManualFeedingCommandValidator, DateOnly, Guid (+21 more)
 
-### Community 27 - ".RequirementAsync"
-Cohesion: 0.10
-Nodes (21): CancellationToken, Task, CancellationToken, IReadOnlyList, Task, AnimalFeedingPlanDto, GetFeedingPlansQuery, GetFeedingPlansQueryHandler (+13 more)
+### Community 27 - ".Handle"
+Cohesion: 0.08
+Nodes (30): CancellationToken, Task, AdjustDailyFeedingEntryCommand, CancellationToken, IPublisher, Task, ConfirmDailyFeedingEntryCommand, ConfirmDailyFeedingEntryCommandHandler (+22 more)
 
 ### Community 28 - ".SelectPurgeable"
-Cohesion: 0.16
-Nodes (12): Guid, IEnumerable, IReadOnlyList, DemoTenantCandidate, DemoTenantPurgePolicy, DemoTenantPurgeResult, DateTime, Fact (+4 more)
+Cohesion: 0.14
+Nodes (13): DemoConstants, Guid, IEnumerable, IReadOnlyList, DemoTenantCandidate, DemoTenantPurgePolicy, DemoTenantPurgeResult, DateTime (+5 more)
 
 ### Community 29 - ".Range"
-Cohesion: 0.08
-Nodes (24): Farm360.Application.Reporting.Definitions.Inventory, CancellationToken, IReadOnlyList, Task, AnimalNutritionReportDefinition, CancellationToken, Guid, IReadOnlyList (+16 more)
+Cohesion: 0.07
+Nodes (32): Func, ReportGroup, Guid, CancellationToken, IReadOnlyList, Task, ActiveFeedingPlansCostReportDefinition, ActiveFeedingPlansCostReportRow (+24 more)
 
-### Community 30 - "DoseAndWithdrawalTests"
-Cohesion: 0.19
-Nodes (11): Harness, CancellationToken, DateOnly, Fact, Guid, IReadOnlyCollection, IReadOnlyList, Task (+3 more)
+### Community 30 - ".Handle"
+Cohesion: 0.06
+Nodes (44): CancellationToken, Task, GetFinancialDashboardQuery, GetFinancialDashboardQueryHandler, CancellationToken, Task, GetFinancialTransactionSummaryQuery, GetFinancialTransactionSummaryQueryHandler (+36 more)
 
 ### Community 31 - "🌾 Farm360 AI — Comprehensive Enterprise User Manual"
 Cohesion: 0.04
 Nodes (47): 10.1 Running a Simulation, 10.2 Understanding the Simulation Outputs, 10. AI Intelligence & Profit Projections (`/livestock/:id`), 11. User Roles & Standard Operating Procedures (SOPs), 12. Troubleshooting & FAQs, 1. Fixed Quantity per Head Mode (`FixedQuantity`), 1. System Architecture & Tenant Context, 2.1 Logging In (+39 more)
 
-### Community 32 - "ITenantSubscriptionRepository"
-Cohesion: 0.16
-Nodes (15): CancellationToken, ILogger, Task, FinalizeSubscriptionCheckoutCommand, FinalizeSubscriptionCheckoutCommandHandler, CancellationToken, Task, ApprovePendingSubscriptionCommand (+7 more)
+### Community 32 - "IInvestorRepository"
+Cohesion: 0.10
+Nodes (28): CancellationToken, Task, CreateInvestorCommand, CreateInvestorCommandHandler, CancellationToken, Task, ToggleInvestorStatusCommand, ToggleInvestorStatusCommandHandler (+20 more)
 
 ### Community 33 - "MoneyAccountCommands.cs"
+Cohesion: 0.11
+Nodes (30): CancellationToken, Guid, string, Task, CreateMoneyAccountCommand, CreateMoneyAccountCommandHandler, DeleteMoneyTransferCommand, DeleteMoneyTransferCommandHandler (+22 more)
+
+### Community 34 - "Investor"
 Cohesion: 0.10
-Nodes (31): CancellationToken, Guid, string, Task, CreateMoneyAccountCommand, CreateMoneyAccountCommandHandler, DeleteMoneyTransferCommand, DeleteMoneyTransferCommandHandler (+23 more)
+Nodes (17): InvestorTransactionType, DateTime, Guid, IReadOnlyCollection, List, Investor, DateTime, Guid (+9 more)
 
-### Community 34 - "ReportCenterComponent"
-Cohesion: 0.08
-Nodes (8): ReportCatalogItem, ReportRunHistoryItem, ReportShelf, resolveAlias(), ReportCenterComponent, Component, ReportViewerComponent, Component
-
-### Community 35 - "Farm360.Application.Common.Exceptions"
+### Community 35 - "Farm360.Domain.Common"
 Cohesion: 0.04
-Nodes (39): Farm360.Application.Inventory.Commands.StockTransactions, Farm360.Application.Inventory.Queries.Reports, Farm360.Domain.Inventory.Exceptions, Farm360.Domain.Inventory.Enums, Farm360.Application.Inventory.Commands.InventoryItems, Farm360.Persistence.Repositories.Inventory, Farm360.Application.Inventory.Queries.InventoryItems, Farm360.Application.Inventory.Commands.PurchaseReturns (+31 more)
+Nodes (41): Farm360.Application.Inventory.Commands.StockTransactions, Farm360.Application.Inventory.Queries.Reports, Farm360.Domain.Inventory.Exceptions, Farm360.Domain.Inventory.Enums, Farm360.Application.Inventory.Commands.InventoryItems, Farm360.Persistence.Repositories.Inventory, Farm360.Application.Inventory.Queries.InventoryItems, Farm360.Application.Inventory.Commands.PurchaseReturns (+33 more)
 
 ### Community 36 - "LivestockEndpoints"
-Cohesion: 0.14
-Nodes (22): IFormFile, IMediator, CancellationToken, Guid, IResult, ISender, List, RouteGroupBuilder (+14 more)
+Cohesion: 0.12
+Nodes (27): IFormFile, IMediator, CancellationToken, Guid, IResult, ISender, List, RouteGroupBuilder (+19 more)
 
 ### Community 37 - "FeedAllocationServiceTests"
 Cohesion: 0.19
 Nodes (15): Animals, Origin, CancellationToken, DateOnly, IReadOnlyList, Task, FeedAllocationService, GroupReallocation (+7 more)
 
 ### Community 38 - ".Format"
-Cohesion: 0.12
-Nodes (9): IConvertible, Func, IReadOnlyList, ReportKpi, CultureInfo, string, ReportValueFormatter, InlineData (+1 more)
+Cohesion: 0.06
+Nodes (21): IConvertible, IXLCell, Func, IReadOnlyList, ReportKpi, ReportSummaryFigure, IEnumerable, IReadOnlyList (+13 more)
 
 ### Community 39 - "GetHealthTrendsQuery.cs"
 Cohesion: 0.08
@@ -1052,13 +1031,13 @@ Nodes (30): Month, CancellationToken, DateOnly, Dictionary, Guid, IEnumerable, i
 Cohesion: 0.32
 Nodes (5): AnimalMarketPrice, ProjectionDefaults, ProjectionDefaultValue, IntelligenceService, Injectable
 
-### Community 41 - "IEntityTypeConfiguration"
-Cohesion: 0.07
-Nodes (30): Farm360.Domain.MasterData.Locations, IEntityTypeConfiguration, IReadOnlyList, IAggregateRoot, Country, Guid, District, Guid (+22 more)
+### Community 41 - "IAggregateRoot"
+Cohesion: 0.08
+Nodes (32): Farm360.Persistence.Configurations.MasterData, Farm360.Domain.MasterData.Locations, IReadOnlyList, IAggregateRoot, Country, Guid, District, Guid (+24 more)
 
-### Community 42 - "FeedFormula"
-Cohesion: 0.05
-Nodes (40): FeedCategory, ScheduleFrequency, DateOnly, Guid, IReadOnlyCollection, List, ConsumptionDetail, FeedConsumptionLog (+32 more)
+### Community 42 - "FeedIngredient"
+Cohesion: 0.08
+Nodes (21): Dictionary, Guid, ScheduleFrequency, Guid, FeedIngredient, DateOnly, Guid, FeedingSchedule (+13 more)
 
 ### Community 43 - "Farm360 AI — Complete Solution Structure"
 Cohesion: 0.05
@@ -1073,20 +1052,20 @@ Cohesion: 0.07
 Nodes (27): @angular/animations, @angular/cdk, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/material, @angular/platform-browser-dynamic (+19 more)
 
 ### Community 46 - ".Create"
-Cohesion: 0.13
-Nodes (12): Clock, Source, IReadOnlyList, IFarmTimeZoneSource, Guid, IReadOnlyList, FarmTimeZoneSource, DateTime (+4 more)
+Cohesion: 0.15
+Nodes (11): Clock, Source, IFarmTimeZoneSource, Guid, IReadOnlyList, FarmTimeZoneSource, DateTime, Fact (+3 more)
 
-### Community 47 - "FarmClock"
-Cohesion: 0.26
-Nodes (9): ConcurrentDictionary, DateOnly, DateTime, Func, Guid, TimeSpan, TimeZoneInfo, FarmClock (+1 more)
+### Community 47 - "PartnerCapital"
+Cohesion: 0.13
+Nodes (17): Charity, Distributable, CancellationToken, Task, GetInvestorPnLQuery, GetInvestorPnLQueryHandler, DateOnly, decimal (+9 more)
 
 ### Community 48 - "FeedingRuleSet"
 Cohesion: 0.05
 Nodes (48): FormulaId, CancellationToken, CostPerKg, DateOnly, Dictionary, Guid, IEnumerable, IReadOnlyDictionary (+40 more)
 
-### Community 49 - "UnitConversion"
-Cohesion: 0.10
-Nodes (23): CancellationToken, IReadOnlyList, Task, DeleteMeasureUnitsCommand, DeleteMeasureUnitsCommandHandler, DeleteUnitConversionsCommand, DeleteUnitConversionsCommandHandler, GetItemUnitsQuery (+15 more)
+### Community 49 - "UnitRequests.cs"
+Cohesion: 0.16
+Nodes (20): CancellationToken, IReadOnlyList, Task, DeleteMeasureUnitsCommand, DeleteMeasureUnitsCommandHandler, DeleteUnitConversionsCommand, DeleteUnitConversionsCommandHandler, GetItemUnitsQuery (+12 more)
 
 ### Community 50 - "Frontend (`Farm360.Web`)"
 Cohesion: 0.05
@@ -1096,45 +1075,45 @@ Nodes (38): API Layer (`Farm360.Api`), Application Layer (`Farm360.Application`)
 Cohesion: 0.05
 Nodes (50): CancellationToken, Task, ActivateOrganizationCommand, ActivateOrganizationCommandHandler, CancellationToken, Guid, Task, CreateOrganizationCommand (+42 more)
 
-### Community 52 - "TradeBillDto"
-Cohesion: 0.14
-Nodes (22): CancellationToken, DateOnly, Guid, Task, CancelTradeBillCommand, CancelTradeBillCommandHandler, OpenTradeBillCommand, OpenTradeBillCommandHandler (+14 more)
+### Community 52 - "IRequestHandler"
+Cohesion: 0.04
+Nodes (77): IRequestHandler, DateOnly, DateTime, Guid, IReadOnlyList, TimeZoneInfo, IFarmClock, TenantJobSummary (+69 more)
 
-### Community 53 - "MeasureUnit"
-Cohesion: 0.10
-Nodes (22): bool, CancellationToken, Dictionary, Guid, IReadOnlyList, List, Quantity, string (+14 more)
+### Community 53 - "InventoryItem"
+Cohesion: 0.06
+Nodes (34): UnitMappings, bool, CancellationToken, Dictionary, Guid, IReadOnlyList, List, Quantity (+26 more)
 
 ### Community 54 - "IPurchaseOrderRepository"
 Cohesion: 0.05
-Nodes (53): CancellationToken, ILogger, Task, PurchaseOrderFulfilledEventHandler, CancellationToken, Task, Unit, ApprovePurchaseOrderCommand (+45 more)
+Nodes (56): PurchaseOrderDocumentLine, CancellationToken, IDocumentHeaderBuilder, PurchaseOrderDocument, Task, GetPurchaseOrderDocumentQuery, GetPurchaseOrderDocumentQueryHandler, CancellationToken (+48 more)
 
 ### Community 55 - "Angular Frontend"
 Cohesion: 0.05
 Nodes (37): Angular Frontend, API Layer, Application Layer, Automated Tests, Current State — Gap Analysis, Domain Layer, Health & Vaccination Module — Implementation Plan, Manual Verification (+29 more)
 
 ### Community 56 - "Animal"
-Cohesion: 0.10
-Nodes (16): DateOnly, Guid, IReadOnlyCollection, List, Animal, AcquisitionType, AnimalSpecies, WeightMethod (+8 more)
+Cohesion: 0.11
+Nodes (15): DateOnly, Guid, IReadOnlyCollection, List, Animal, DisposalReason, WeightMethod, IEnumerable (+7 more)
 
 ### Community 57 - ".LoadManageableAsync"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (16): CallerPermissions, Member, Guid, HashSet, MemberCommandContext, CancellationToken, Guid, HashSet (+8 more)
 
 ### Community 58 - "IAnimalFeedAllocationRepository"
-Cohesion: 0.09
-Nodes (32): CancellationToken, Task, CancellationToken, ILogger, Task, BackfillAnimalFeedAllocationsCommand, BackfillAnimalFeedAllocationsCommandHandler, BackfillAnimalFeedAllocationsResult (+24 more)
+Cohesion: 0.10
+Nodes (30): CancellationToken, ILogger, Task, SkipDailyFeedingEntryCommand, SkipDailyFeedingEntryCommandHandler, CancellationToken, ILogger, Task (+22 more)
 
-### Community 59 - "ReportContext"
-Cohesion: 0.06
-Nodes (41): CancellationToken, DateOnly, Dictionary, Func, IReadOnlyDictionary, IReadOnlyList, IRequest, ISender (+33 more)
+### Community 59 - "ManualExpenseLedgerPostingTests"
+Cohesion: 0.40
+Nodes (4): FakeAllocations, Fact, Task, ManualExpenseLedgerPostingTests
 
 ### Community 60 - "IFinancialTransactionRepository"
 Cohesion: 0.04
-Nodes (75): CancellationToken, Task, CreateFinancialTransactionCommand, CreateFinancialTransactionCommandHandler, CancellationToken, Task, DeleteFinancialTransactionCommand, DeleteFinancialTransactionCommandHandler (+67 more)
+Nodes (67): CancellationToken, Task, CreateFinancialTransactionCommand, CreateFinancialTransactionCommandHandler, CancellationToken, Task, DeleteFinancialTransactionCommand, DeleteFinancialTransactionCommandHandler (+59 more)
 
-### Community 61 - "PageSetup"
-Cohesion: 0.21
-Nodes (11): Loaded, CancellationToken, int, IReadOnlyList, string, Task, Loaded, ProfitLossReportDefinition (+3 more)
+### Community 61 - "ProfitLossReportDefinition"
+Cohesion: 0.23
+Nodes (9): Loaded, CancellationToken, int, IReadOnlyList, string, Task, Loaded, ProfitLossReportDefinition (+1 more)
 
 ### Community 62 - "VaccinationProtocol"
 Cohesion: 0.14
@@ -1144,41 +1123,41 @@ Nodes (16): IReadOnlyCollection, List, VaccinationProtocol, EntityTypeBuilder, V
 Cohesion: 0.23
 Nodes (13): CancellationToken, DateOnly, Dictionary, Func, Guid, int, ISender, IServiceProvider (+5 more)
 
-### Community 64 - ".Handle"
-Cohesion: 0.26
-Nodes (8): FakeAllocations, CancellationToken, Task, AnimalCostLedgerUpdater, FinancialTransactionCreatedEvent, Fact, Task, ManualExpenseLedgerPostingTests
+### Community 64 - "IAnimalCostLedgerRepository"
+Cohesion: 0.11
+Nodes (26): CancellationToken, Task, BackfillManualAnimalExpensesCommand, BackfillManualAnimalExpensesCommandHandler, BackfillManualAnimalExpensesCommandValidator, ManualAnimalExpenseBackfillResult, CancellationToken, Task (+18 more)
 
-### Community 65 - "ReportCategory"
-Cohesion: 0.06
-Nodes (30): LifeFacts, string, ReportPermissions, ReportCategory, Fact, Task, AnimalReportRunTests, AnimalReportTests (+22 more)
+### Community 65 - ".Context"
+Cohesion: 0.12
+Nodes (13): LifeFacts, Fact, Task, AnimalReportRunTests, AnimalReportTests, DateOnly, IReadOnlyDictionary, ReportingTestKit (+5 more)
 
 ### Community 66 - "devDependencies"
 Cohesion: 0.06
 Nodes (31): @angular/cli, @angular/compiler-cli, @angular-devkit/build-angular, autoprefixer, jasmine-core, karma, karma-coverage, karma-jasmine (+23 more)
 
-### Community 67 - "IInvestorRepository"
-Cohesion: 0.04
-Nodes (74): CancellationToken, Task, ConfigureFarmSharesCommand, ConfigureFarmSharesCommandHandler, ConfigureFarmSharesCommandValidator, CancellationToken, Task, PurchaseSharesCommand (+66 more)
+### Community 67 - "IFarmShareRepository"
+Cohesion: 0.11
+Nodes (26): CancellationToken, Task, PurchaseSharesCommand, PurchaseSharesCommandHandler, CancellationToken, Task, SellSharesCommand, SellSharesCommandHandler (+18 more)
 
 ### Community 68 - "Farm360.Persistence.Migrations.ApplicationDb"
 Cohesion: 0.05
 Nodes (19): Farm360.Persistence.Migrations.ApplicationDb, MigrationBuilder, ModelBuilder, AddHealthModule, MigrationBuilder, ModelBuilder, AddLivestockBatchAndBcs, MigrationBuilder (+11 more)
 
 ### Community 69 - "Farm360.Persistence.Migrations.Application"
-Cohesion: 0.05
-Nodes (19): Farm360.Persistence.Migrations.Application, MigrationBuilder, ModelBuilder, InitialTenancy, MigrationBuilder, ModelBuilder, AddBreedManagement, MigrationBuilder (+11 more)
+Cohesion: 0.04
+Nodes (22): Farm360.Persistence.Migrations.Application, MigrationBuilder, ModelBuilder, InitialTenancy, MigrationBuilder, ModelBuilder, AddInventoryModuleEntities, MigrationBuilder (+14 more)
 
 ### Community 70 - "BalanceSheetEntryRepository"
-Cohesion: 0.16
-Nodes (9): CancellationToken, Guid, IEnumerable, IReadOnlyList, Task, BalanceSheetEntryRepository, CodeNumbers, FarmAccountingSettingsRepository (+1 more)
+Cohesion: 0.18
+Nodes (8): CancellationToken, Guid, IEnumerable, IReadOnlyList, Task, BalanceSheetEntryRepository, CodeNumbers, FixedAssetRepository
 
 ### Community 71 - "DailyFeedingEntry"
 Cohesion: 0.14
-Nodes (13): Farm360.Persistence.Configurations.Feeding, DateOnly, Guid, DailyFeedingEntry, EntityTypeBuilder, DailyFeedingEntryConfiguration, DateOnly, Fact (+5 more)
+Nodes (14): DateOnly, Guid, DailyFeedingEntry, DateOnly, Fact, Guid, List, Task (+6 more)
 
 ### Community 72 - "MoneyAccountsAndPartnersTests"
-Cohesion: 0.05
-Nodes (34): IPublisher, Livestock, InvestorTransactionType, DateTime, Guid, IReadOnlyCollection, List, Investor (+26 more)
+Cohesion: 0.10
+Nodes (17): IPublisher, Livestock, CancellationToken, DateOnly, DateTime, Fact, Guid, Handler (+9 more)
 
 ### Community 73 - "AnimalPriceResolverTests"
 Cohesion: 0.13
@@ -1193,23 +1172,23 @@ Cohesion: 0.13
 Nodes (18): DateOnly, Guid, IEnumerable, IReadOnlyCollection, List, DiseaseIncident, IncidentSeverity, IncidentStatus (+10 more)
 
 ### Community 76 - "IFarmRepository"
-Cohesion: 0.27
-Nodes (7): CancellationToken, Farm, Guid, IReadOnlyDictionary, IReadOnlyList, Task, IFarmRepository
+Cohesion: 0.06
+Nodes (43): CancellationToken, Task, DeleteFarmCommand, DeleteFarmCommandHandler, CancellationToken, Task, UpdateFarmCommand, UpdateFarmCommandHandler (+35 more)
 
 ### Community 77 - "ReportEnvironment"
-Cohesion: 0.19
-Nodes (12): ReportParameterType, CancellationToken, Dictionary, Guid, IReadOnlyList, long, Task, IReportEnvironment (+4 more)
+Cohesion: 0.12
+Nodes (20): CancellationToken, Guid, Task, DocumentHeaderBuilder, IDocumentHeaderBuilder, ReportParameterType, CancellationToken, Dictionary (+12 more)
 
 ### Community 78 - "GenericRepository"
 Cohesion: 0.06
 Nodes (22): Farm360.Shared.Primitives, CancellationToken, Guid, IReadOnlyList, Task, IGenericRepository, CancellationToken, DbSet (+14 more)
 
 ### Community 79 - ".Create"
-Cohesion: 0.15
-Nodes (6): IEnumerable, AnimalTag, DateOnly, Fact, Guid, AnimalTests
+Cohesion: 0.13
+Nodes (7): AnimalSpecies, IEnumerable, AnimalTag, DateOnly, Fact, Guid, AnimalTests
 
 ### Community 80 - "Farm360ReportDocument"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (10): ReportAlign, Color, DocumentMetadata, float, Guid, HashSet, IContainer, IDocumentContainer (+2 more)
 
 ### Community 81 - ".Allocate"
@@ -1226,35 +1205,35 @@ Nodes (21): PreparedLine, CancellationToken, Guid, HashSet, IReadOnlyList, List,
 
 ### Community 84 - "IAnimalFeedingPlanRepository"
 Cohesion: 0.06
-Nodes (58): CancellationToken, ILogger, Task, SyncFeedingPlanWeightsCommand, SyncFeedingPlanWeightsCommandHandler, SyncFeedingPlanWeightsResultDto, CancellationToken, ILogger (+50 more)
+Nodes (52): CancellationToken, ILogger, Task, SyncFeedingPlanWeightsCommand, SyncFeedingPlanWeightsCommandHandler, SyncFeedingPlanWeightsResultDto, CancellationToken, ILogger (+44 more)
 
 ### Community 85 - ".Allocate"
 Cohesion: 0.14
-Nodes (12): ProportionalSplit, int, IReadOnlyList, FeedAllocationCalculator, FeedAllocationShare, FeedAllocationSubject, Fact, Guid (+4 more)
+Nodes (13): FeedAllocationMethod, ProportionalSplit, int, IReadOnlyList, FeedAllocationCalculator, FeedAllocationShare, FeedAllocationSubject, Fact (+5 more)
 
 ### Community 86 - "Phase 1: Authentication & Organization CRUD — Production-Ready Audit & Fix Plan"
 Cohesion: 0.07
 Nodes (28): Architecture Audit Findings, Automated Tests, Background, Component 1: Backend — Authentication Fix (Identity Layer), Component 2: Backend — Organization CRUD Fix (Application + Domain), Component 3: Frontend — Authentication Fix (Angular), Component 4: Frontend — Organization CRUD Fix (Angular), 🔴 CRITICAL (Breaks core functionality) (+20 more)
 
-### Community 87 - "MedicalTreatment"
-Cohesion: 0.18
-Nodes (9): TreatmentStatus, DateOnly, Guid, MedicalTreatment, IEnumerable, Dosage, WithdrawalPeriod, EntityTypeBuilder (+1 more)
+### Community 87 - "FarmBusinessRules"
+Cohesion: 0.14
+Nodes (15): Guid, IDisposable, IFarmBusinessRulesProvider, NoopScope, string, AnimalValuationPolicy, FarmBusinessRules, FarmBusinessRulesResolution (+7 more)
 
 ### Community 88 - "HealthDomainTests"
 Cohesion: 0.15
 Nodes (9): CancellationToken, Guid, Task, LogMedicalTreatmentCommand, LogMedicalTreatmentCommandHandler, LogMedicalTreatmentCommandValidator, Fact, Guid (+1 more)
 
 ### Community 89 - "DirectFeedService"
-Cohesion: 0.15
-Nodes (18): CancellationToken, Guid, IReadOnlyList, Task, CreateFeedingRuleSetCommand, CreateFeedingRuleSetCommandHandler, CreateFeedingRuleSetCommandValidator, FeedingRuleLineRequest (+10 more)
+Cohesion: 0.13
+Nodes (18): CancellationToken, Dictionary, Guid, string, Task, DirectFeedService, DirectRation, FeedQuantity (+10 more)
 
 ### Community 90 - "Branch"
-Cohesion: 0.10
-Nodes (15): Farm360.Persistence.Configurations.Organizations, Farm360.Application.Organizations.Branches.DTOs, BranchMappingExtensions, Guid, Branch, BranchStatus, EntityTypeBuilder, BranchConfiguration (+7 more)
+Cohesion: 0.06
+Nodes (29): BranchMappingExtensions, MappingExtensions, Guid, Branch, BranchStatus, BusinessType, OrganizationStatus, Guid (+21 more)
 
 ### Community 91 - "weather-page.component.ts"
 Cohesion: 0.10
-Nodes (26): isHotMidday(), Component, WeatherBannerComponent, FarmWeather, WeatherAdviceSeverity, WeatherBestHours, WeatherCurrent, WeatherHour (+18 more)
+Nodes (27): isHotMidday(), Component, WeatherBannerComponent, FarmWeather, WeatherAdviceSeverity, WeatherBestHours, WeatherCurrent, WeatherHour (+19 more)
 
 ### Community 92 - "index.ts"
 Cohesion: 0.08
@@ -1262,19 +1241,19 @@ Nodes (18): BN_AUTH, BN_COMMON, BN_DASHBOARD, BN_FEEDING, BN_FINANCE, BN_HEALTH,
 
 ### Community 93 - "GetAnimalNutritionQueryHandler"
 Cohesion: 0.16
-Nodes (15): CpG, DmKg, MeMj, CancellationToken, Date, DateOnly, decimal, Kg (+7 more)
+Nodes (14): CpG, DmKg, MeMj, CancellationToken, Date, DateOnly, decimal, Kg (+6 more)
 
-### Community 94 - "SellOrKeepReportDefinition"
-Cohesion: 0.10
-Nodes (21): SellOrKeepAssumptions, Guid, CancellationToken, CultureInfo, Guid, IReadOnlyList, Key, Label (+13 more)
+### Community 94 - "ReportLanguage"
+Cohesion: 0.11
+Nodes (20): CancellationToken, CultureInfo, Guid, IReadOnlyList, Key, Label, Task, Loaded (+12 more)
 
 ### Community 95 - ".Handle"
 Cohesion: 0.10
-Nodes (24): CancellationToken, DateOnly, DateTime, IEnumerable, int, IReadOnlyCollection, IReadOnlyList, List (+16 more)
+Nodes (23): CancellationToken, DateTime, IEnumerable, int, IReadOnlyCollection, IReadOnlyList, List, Task (+15 more)
 
-### Community 96 - "InvitationCommands.cs"
+### Community 96 - ".Handle"
 Cohesion: 0.10
-Nodes (25): CancellationToken, string, Task, AcceptInvitationCommand, AcceptInvitationCommandHandler, AcceptInvitationCommandValidator, AcceptInvitationResult, GetInvitationPreviewQuery (+17 more)
+Nodes (23): CancellationToken, Task, AcceptInvitationCommand, AcceptInvitationCommandHandler, AcceptInvitationCommandValidator, AcceptInvitationResult, GetInvitationPreviewQuery, GetInvitationPreviewQueryHandler (+15 more)
 
 ### Community 97 - "CattleWeatherRulesTests"
 Cohesion: 0.15
@@ -1285,16 +1264,16 @@ Cohesion: 0.07
 Nodes (26): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+18 more)
 
 ### Community 99 - "ITradeBillRepository"
-Cohesion: 0.07
-Nodes (34): CancellationToken, Guid, Task, IFarmAccessService, CancellationToken, IDocumentHeaderBuilder, PaymentReceiptDocument, Task (+26 more)
+Cohesion: 0.12
+Nodes (19): CancellationToken, IDocumentHeaderBuilder, PaymentReceiptDocument, Task, GetPaymentReceiptDocumentQuery, GetPaymentReceiptDocumentQueryHandler, CancellationToken, Guid (+11 more)
 
 ### Community 100 - ".AverageDailyGain"
-Cohesion: 0.16
-Nodes (11): DateOnly, DateTime, IEnumerable, HerdMetrics, Residency, WeighIn, Residency, DateOnly (+3 more)
+Cohesion: 0.17
+Nodes (10): DateOnly, DateTime, IEnumerable, HerdMetrics, Residency, WeighIn, Residency, DateOnly (+2 more)
 
-### Community 101 - "business-rules.component.ts"
+### Community 101 - "farm-form.component.ts"
 Cohesion: 0.03
-Nodes (40): FarmCardComponent, Component, Input, CreateFarmCommand, Farm, FarmList, UpdateFarmCommand, FarmService (+32 more)
+Nodes (34): FarmCardComponent, Component, Input, CreateFarmCommand, Farm, FarmList, UpdateFarmCommand, FarmService (+26 more)
 
 ### Community 102 - "Farm360 AI — Database Migration Guide"
 Cohesion: 0.07
@@ -1305,51 +1284,51 @@ Cohesion: 0.10
 Nodes (23): FakeStore, Live, Reminders, HealthTaskRow, IEnumerable, CancellationToken, DateOnly, DedupKey (+15 more)
 
 ### Community 104 - "OverheadAllocationServiceTests"
-Cohesion: 0.32
-Nodes (6): FakeAllocationRepository, DateOnly, Fact, Task, TestRules, OverheadAllocationServiceTests
+Cohesion: 0.24
+Nodes (10): FakeAllocationRepository, CancellationToken, Guid, HashSet, Task, DateOnly, Fact, Task (+2 more)
 
 ### Community 105 - "Farm360.Infrastructure.csproj"
 Cohesion: 0.07
 Nodes (27): AWSSDK.S3, AWSSDK.SimpleNotificationService, ClosedXML, Hangfire.AspNetCore, Hangfire.Core, Hangfire.SqlServer, Microsoft.Extensions.Http, Microsoft.Extensions.Http.Resilience (+19 more)
 
 ### Community 106 - "IFeedFormulaRepository"
-Cohesion: 0.03
-Nodes (100): Farm360.Application.Feeding.Mappings, Farm360.Application.Feeding.DTOs, Farm360.Application.Feeding.Queries.ConsumptionLogs, CancellationToken, Guid, IPublisher, Task, LogFeedConsumptionCommand (+92 more)
+Cohesion: 0.05
+Nodes (64): Farm360.Application.Feeding.Queries.FeedFormulas, Farm360.Application.Feeding.Queries.FeedingSchedules, Farm360.Application.Feeding.Queries.FeedIngredients, Farm360.Application.Feeding.Mappings, Farm360.Application.Feeding.DTOs, Farm360.Application.Feeding.Queries.ConsumptionLogs, CancellationToken, Guid (+56 more)
 
 ### Community 107 - "Guid"
-Cohesion: 0.19
-Nodes (14): IHealthReminderRecipients, CancellationToken, DateOnly, DedupKey, Guid, IReadOnlyCollection, IReadOnlyDictionary, IReadOnlyList (+6 more)
+Cohesion: 0.22
+Nodes (13): CancellationToken, DateOnly, DedupKey, Guid, IReadOnlyCollection, IReadOnlyDictionary, IReadOnlyList, IReadOnlySet (+5 more)
 
-### Community 108 - ".ReallocateTransactionAsync"
-Cohesion: 0.13
-Nodes (19): CancellationToken, Task, AllocateOverheadCommand, AllocateOverheadCommandHandler, AllocateOverheadCommandValidator, CancellationToken, DateOnly, End (+11 more)
+### Community 108 - "OverheadAllocationService"
+Cohesion: 0.14
+Nodes (15): CancellationToken, Task, AllocateOverheadCommand, AllocateOverheadCommandHandler, AllocateOverheadCommandValidator, DateOnly, End, ILogger (+7 more)
 
 ### Community 109 - "AnimalRepository"
 Cohesion: 0.14
 Nodes (19): AnimalId, CancellationToken, Date, DateOnly, DateTime, DbSet, Guid, IEnumerable (+11 more)
 
-### Community 110 - "IAnimalValuationService"
-Cohesion: 0.14
-Nodes (12): CancellationToken, Guid, int, List, Task, GetBatchPnLReportQuery, GetBatchPnLReportQueryHandler, AnimalPrice (+4 more)
+### Community 110 - ".LoadAsync"
+Cohesion: 0.08
+Nodes (24): CancellationToken, Guid, int, List, Task, GetBatchPnLReportQuery, GetBatchPnLReportQueryHandler, AnimalPrice (+16 more)
 
-### Community 111 - "IPenRepository"
-Cohesion: 0.26
-Nodes (7): CancellationToken, Guid, IReadOnlyDictionary, IReadOnlyList, Pen, Task, IPenRepository
+### Community 111 - "Pen"
+Cohesion: 0.06
+Nodes (37): CancellationToken, Task, PenDto, PenListDto, PenMappingExtensions, CancellationToken, Task, GetPenByIdQuery (+29 more)
 
 ### Community 112 - "AnimalDetailComponent"
 Cohesion: 0.08
 Nodes (4): AnimalDetailComponent, Component, ViewChild, ViewChildren
 
 ### Community 113 - "IShedRepository"
-Cohesion: 0.05
-Nodes (51): Farm360.Application.Farms.Sheds.DTOs, CancellationToken, Guid, Task, CreatePenCommand, CreatePenCommandHandler, CreatePenCommandValidator, CancellationToken (+43 more)
+Cohesion: 0.06
+Nodes (32): Farm360.Application.Farms.Sheds.DTOs, Farm360.Application.Farms.Sheds.Queries, ShedDto, ShedListDto, ShedMappingExtensions, CancellationToken, Task, GetShedByIdQuery (+24 more)
 
 ### Community 114 - "feeding.models.ts"
 Cohesion: 0.02
-Nodes (94): AnimalFeedsCostReportDialogComponent, FeedsCostReportDialogData, Component, ViewChild, FeedingCostBreakdownDialogComponent, Component, PlanTypeOption, RuleRow (+86 more)
+Nodes (97): AnimalFeedsCostReportDialogComponent, FeedsCostReportDialogData, Component, ViewChild, FeedingCostBreakdownDialogComponent, Component, PlanTypeOption, RuleRow (+89 more)
 
 ### Community 115 - ".Normalize"
-Cohesion: 0.22
+Cohesion: 0.21
 Nodes (7): IReadOnlyList, string, PhoneNumberNormalizer, Fact, InlineData, Theory, PhoneNumberNormalizerTests
 
 ### Community 116 - "FinanceLedgerComponent"
@@ -1357,24 +1336,24 @@ Cohesion: 0.10
 Nodes (3): FinanceLedgerComponent, Component, ViewChild
 
 ### Community 117 - "AnimalCostLedger"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (11): Farm360.Persistence.Configurations.Finance, Guid, TransactionCategory, AnimalCostLedger, EntityTypeBuilder, AnimalCostLedgerConfiguration, CancellationToken, Guid (+3 more)
 
 ### Community 118 - "Health Module — Animal Picker UX Overhaul"
 Cohesion: 0.08
 Nodes (25): Affected Dialogs (4 total), Architectural Approach, Automated Verification, Backend: Lightweight Animal Lookup Endpoint, Component 1: `AnimalPickerComponent` (Single Select), Component 2: `AnimalMultiPickerComponent` (Multi Select), Current State (All 4 Dialogs), Design Philosophy (+17 more)
 
-### Community 119 - "TreatmentListComponent"
-Cohesion: 0.12
-Nodes (6): LogTreatmentDialog, Component, MedicalTreatmentDto, TreatmentListComponent, Component, ViewChild
+### Community 119 - "AutomatedFinanceEventHandlersTests"
+Cohesion: 0.28
+Nodes (5): DateOnly, Fact, Guid, Task, AutomatedFinanceEventHandlersTests
 
 ### Community 120 - "TenantBusinessSettings"
-Cohesion: 0.06
-Nodes (34): Farm360.Persistence.Configurations.BusinessRules, FakeSettingsRepository, IDisposable, MemoryCache, CancellationToken, Guid, IReadOnlyList, Task (+26 more)
+Cohesion: 0.09
+Nodes (20): Farm360.Persistence.Configurations.BusinessRules, FakeSettingsRepository, IDisposable, MemoryCache, Guid, BusinessRulesOverrides, TenantBusinessSettings, EntityTypeBuilder (+12 more)
 
 ### Community 121 - "Notification"
-Cohesion: 0.09
-Nodes (26): Farm360.Persistence.Configurations, Body, CancellationToken, Category, DateOnly, DedupKey, Guid, int (+18 more)
+Cohesion: 0.08
+Nodes (27): Farm360.Persistence.Configurations, Body, CancellationToken, Category, DateOnly, DedupKey, Guid, int (+19 more)
 
 ### Community 122 - "Livestock Module — Production-Readiness Audit & Gap Analysis"
 Cohesion: 0.08
@@ -1384,9 +1363,9 @@ Nodes (24): 1.1 Add Missing FluentValidation Validators, 1.2 Enforce Photo Limit
 Cohesion: 0.08
 Nodes (24): 10. API Evolution Strategy, 11. Frontend Evolution Strategy, 12. Dashboard & KPI Strategy, 13. Reporting Strategy, 14. AI & Analytics Roadmap, 15. Implementation Roadmap (Prioritized Phases), 16. Risk Assessment, 17. Refactoring Recommendations (+16 more)
 
-### Community 124 - ".Resolve"
-Cohesion: 0.10
-Nodes (26): CancellationToken, DateOnly, Guid, IReadOnlyCollection, IReadOnlyDictionary, IReadOnlyList, string, Task (+18 more)
+### Community 124 - "GetHealthTasksQuery.cs"
+Cohesion: 0.17
+Nodes (17): CancellationToken, DateOnly, Guid, IReadOnlyCollection, IReadOnlyDictionary, IReadOnlyList, string, Task (+9 more)
 
 ### Community 125 - "MortalityRecord"
 Cohesion: 0.17
@@ -1398,18 +1377,18 @@ Nodes (4): TeamComponent, Component, TeamInvitation, TeamMember
 
 ### Community 127 - "FarmLedger"
 Cohesion: 0.06
-Nodes (42): DateOnly, CancellationToken, DateOnly, DateTime, Dictionary, Guid, int, IReadOnlyList (+34 more)
+Nodes (35): LedgerAccount, DateOnly, CancellationToken, Task, GetConsolidatedPnLReportQuery, GetConsolidatedPnLReportQueryHandler, DateOnly, CancellationToken (+27 more)
 
 ### Community 128 - "ICurrentUserService"
-Cohesion: 0.20
-Nodes (14): Guid, IEndpointRouteBuilder, IResult, ISender, Task, DashboardEndpoints, CancellationToken, DateOnly (+6 more)
+Cohesion: 0.36
+Nodes (9): Guid, IEndpointRouteBuilder, IResult, ISender, Task, DashboardEndpoints, IAnalyticsQueryService, IReadOnlyList (+1 more)
 
-### Community 129 - "IFarmClock"
-Cohesion: 0.24
-Nodes (11): DateOnly, DateTime, Guid, TimeZoneInfo, IFarmClock, MilkWithdrawalDto, CancellationToken, IReadOnlyList (+3 more)
+### Community 129 - ".EvaluateAnimalPerformanceAsync"
+Cohesion: 0.17
+Nodes (10): CancellationToken, Guid, List, Task, IRuleEngine, CancellationToken, Guid, List (+2 more)
 
 ### Community 130 - "AnimalPrice"
-Cohesion: 0.24
+Cohesion: 0.20
 Nodes (12): AnimalPrice, AnimalPriceSource, CancellationToken, DateOnly, Dictionary, Guid, IEnumerable, IReadOnlyDictionary (+4 more)
 
 ### Community 131 - "34. User Management"
@@ -1421,24 +1400,24 @@ Cohesion: 0.08
 Nodes (23): 10. API Evolution Strategy, 11. Frontend Evolution Strategy, 12. Dashboard & KPI Strategy, 13. Reporting Strategy, 14. AI & Analytics Roadmap, 15. Implementation Roadmap (Prioritized Phases), 16. Risk Assessment, 17. Refactoring Recommendations (+15 more)
 
 ### Community 133 - "SellOrKeepAdvice"
-Cohesion: 0.10
-Nodes (32): R2, SlopeKgPerDay, Bn, CultureInfo, En, IReadOnlyList, SellOrKeepCalculator, DateOnly (+24 more)
+Cohesion: 0.15
+Nodes (24): DateOnly, Guid, IReadOnlyList, FatteningPlan, SellOrKeepAdvice, SellOrKeepBreedTargetBasis, SellOrKeepConfidence, SellOrKeepCostBasis (+16 more)
 
 ### Community 134 - ".GetByIdAsync"
-Cohesion: 0.12
-Nodes (18): CancellationToken, Task, DeleteAnimalCommand, DeleteAnimalCommandHandler, QuarantineAnimalCommand, QuarantineAnimalCommandHandler, QuarantineAnimalCommandValidator, ReleaseFromQuarantineCommand (+10 more)
+Cohesion: 0.14
+Nodes (15): CancellationToken, Task, DeleteAnimalCommand, DeleteAnimalCommandHandler, ReleaseFromQuarantineCommand, ReleaseFromQuarantineCommandHandler, TransferAnimalCommand, TransferAnimalCommandHandler (+7 more)
 
-### Community 135 - "parseApiError"
-Cohesion: 0.01
-Nodes (70): parseApiError(), AcceptInvitationComponent, Component, AdjustFeedingEntryDialogComponent, Component, CreateIngredientDialogComponent, Component, ManualFeedingEntryDialogComponent (+62 more)
+### Community 135 - "paid-from.component.ts"
+Cohesion: 0.03
+Nodes (36): buildCreditTermsGroup(), CreditTermsFieldsComponent, toCreditTerms(), Component, Input, ExpenseFormDialogComponent, Component, IncomeFormDialogComponent (+28 more)
 
 ### Community 136 - "backend_architecture_pattern/SKILL.md"
 Cohesion: 0.07
 Nodes (28): 1. Domain Layer (`Farm360.Domain`), 1. The Command (`Farm360.Application/Inventory/Commands/DeleteSupplierCommand.cs`), 1. The Command (`Farm360.Application/Inventory/Commands/UpdateSupplierCommand.cs`), 1. The Domain Model (`Farm360.Domain/Livestock/Animal.cs`), 1. The Query, 1. The Query, 2. Application Layer (`Farm360.Application`), 2. The Command and Validator (`Farm360.Application/Livestock/Commands/AnimalCommands.cs`) (+20 more)
 
 ### Community 137 - "IIntelligenceEventChannel"
-Cohesion: 0.10
-Nodes (20): BackgroundService, Channel, Farm360.Application.Intelligence.EventHandlers, CancellationToken, Task, IntelligenceEventDispatcher, CancellationToken, Guid (+12 more)
+Cohesion: 0.12
+Nodes (17): BackgroundService, CancellationToken, Task, IntelligenceEventDispatcher, CancellationToken, Guid, IAsyncEnumerable, INotification (+9 more)
 
 ### Community 138 - "TapeWeightTests"
 Cohesion: 0.20
@@ -1452,25 +1431,25 @@ Nodes (19): 5. Login / Onboarding, 6. OTP Verification, 7. Registration Wizard, 
 Cohesion: 0.09
 Nodes (22): 10. Root Cause Analysis, 11. Prioritized Fix Plan, 1. Executive Audit Summary, 2. Architecture Issues, 3. Authentication Issues, 4.1 `PermissionPolicyProvider` and `PermissionHandler` Never Registered, 4.2 Wrong JWT Claim Pattern in All Non-Livestock Endpoints, 4.3 Livestock Permission Code Mismatches (+14 more)
 
-### Community 141 - "SellOrKeepAdvice"
-Cohesion: 0.13
-Nodes (5): FatteningPlanComponent, Component, breedTargetSourceText(), SellOrKeepAdvice, SellOrKeepPoint
+### Community 141 - "fattening-plan.component.ts"
+Cohesion: 0.06
+Nodes (29): FatteningPlanComponent, Lever, LeverKey, Phrase, Component, ChartMark, order(), placeChartMarks() (+21 more)
 
 ### Community 142 - "ReportDefinition"
-Cohesion: 0.16
-Nodes (11): CellFormat, CancellationToken, IEnumerable, IReadOnlyCollection, IReadOnlyList, Task, CellFormat, ReportDefinition (+3 more)
+Cohesion: 0.13
+Nodes (15): CellFormat, CancellationToken, IEnumerable, IReadOnlyCollection, IReadOnlyList, Task, CellFormat, ReportDefinition (+7 more)
 
 ### Community 143 - ".Create"
 Cohesion: 0.09
 Nodes (17): TagType, SqlServerFact, Task, TapeWeightPersistenceTests, DateOnly, Fact, Guid, Task (+9 more)
 
-### Community 144 - "Farm360.Application.Common.Interfaces"
+### Community 144 - "Farm360.Persistence.Context"
 Cohesion: 0.03
-Nodes (66): Farm360.Application.Farms.Pens.DTOs, Farm360.Application.UnitTests.Organizations.Branches.Commands, Farm360.Application.InAppNotifications, Farm360.Application.Common.Behaviors, Farm360.Application.UnitTests.Farms.Pens.Commands, Farm360.Application.Organizations.Commands, Farm360.Application.Farms.Sheds.Commands, Farm360.Application.Organizations.Branches.Queries (+58 more)
+Nodes (56): Farm360.Application.UnitTests.Organizations.Branches.Commands, Farm360.Application.Common.Behaviors, Farm360.Persistence.Repositories.Finance, Farm360.Application.Organizations.Commands, Farm360.Application.Organizations.Branches.Queries, Farm360.Persistence.Permissions, Farm360.Persistence.Context, Farm360.Domain.UnitTests.Identity (+48 more)
 
 ### Community 145 - "AnimalFeedAllocation"
-Cohesion: 0.12
-Nodes (22): FeedAllocationMethod, DateOnly, Guid, AnimalFeedAllocation, FeedAllocationOrigin, AnimalFeedDay, AnimalFeedTotals, EntityTypeBuilder (+14 more)
+Cohesion: 0.13
+Nodes (19): DateOnly, Guid, AnimalFeedAllocation, FeedAllocationOrigin, EntityTypeBuilder, AnimalFeedAllocationConfiguration, AnimalId, CancellationToken (+11 more)
 
 ### Community 146 - "TenantDeletePlan"
 Cohesion: 0.22
@@ -1482,15 +1461,15 @@ Nodes (21): 10.1 Schema Overview, 10. Database Schema — Catalog, 20.1 TenantId
 
 ### Community 148 - "IBranchRepository"
 Cohesion: 0.05
-Nodes (48): CancellationToken, Guid, Task, CreateFarmCommand, CreateFarmCommandHandler, CreateFarmCommandValidator, CancellationToken, Task (+40 more)
+Nodes (53): LookupDto, CancellationToken, IReadOnlyList, Task, GetFarmLookupQuery, GetFarmLookupQueryHandler, CancellationToken, Task (+45 more)
 
 ### Community 149 - "Farm"
-Cohesion: 0.12
-Nodes (12): FarmStatus, FarmType, Guid, Farm, EntityTypeBuilder, FarmConfiguration, CancellationToken, Guid (+4 more)
+Cohesion: 0.11
+Nodes (13): FarmMappingExtensions, FarmStatus, FarmType, Guid, Farm, EntityTypeBuilder, FarmConfiguration, CancellationToken (+5 more)
 
 ### Community 150 - "PurchaseReturn"
-Cohesion: 0.07
-Nodes (23): PurchaseReturnStatus, Guid, DateOnly, Guid, IReadOnlyCollection, List, PurchaseReturn, Guid (+15 more)
+Cohesion: 0.08
+Nodes (22): PurchaseReturnStatus, DateOnly, Guid, IReadOnlyCollection, List, PurchaseReturn, Guid, PurchaseReturnItem (+14 more)
 
 ### Community 151 - "UserManagementTests"
 Cohesion: 0.21
@@ -1506,7 +1485,7 @@ Nodes (25): Code, Description, Module, IReadOnlyList, string, AnalyticsModule, A
 
 ### Community 154 - "TenantSubscriptionRecord"
 Cohesion: 0.18
-Nodes (10): DateTime, Guid, TenantSubscriptionRecord, EntityTypeBuilder, TenantSubscriptionRecordConfiguration, CancellationToken, Guid, IReadOnlyList (+2 more)
+Nodes (11): SubscriptionBillingCycle, DateTime, Guid, TenantSubscriptionRecord, EntityTypeBuilder, TenantSubscriptionRecordConfiguration, CancellationToken, Guid (+3 more)
 
 ### Community 155 - "PART X — GLOBAL PATTERNS"
 Cohesion: 0.09
@@ -1525,12 +1504,12 @@ Cohesion: 0.07
 Nodes (26): PurchaseOrderStatus, DateOnly, Guid, IReadOnlyCollection, List, PurchaseOrder, Guid, PurchaseOrderItem (+18 more)
 
 ### Community 159 - "Tenant"
-Cohesion: 0.11
-Nodes (18): OrganizationType, SubscriptionBillingCycle, SubscriptionTier, TenantStatus, Dictionary, SubscriptionPlanCatalog, SubscriptionPlanPricing, DateTime (+10 more)
+Cohesion: 0.13
+Nodes (14): OrganizationType, SubscriptionTier, TenantStatus, DateTime, Guid, IReadOnlyCollection, List, Tenant (+6 more)
 
-### Community 160 - "FeedRequirementTests"
-Cohesion: 0.21
-Nodes (11): G, DateOnly, Fact, Guid, InlineData, Kg, List, Service (+3 more)
+### Community 160 - "FeedFormula"
+Cohesion: 0.07
+Nodes (27): Farm360.Persistence.Configurations.Feeding, G, FormulaStatus, decimal, Guid, IReadOnlyCollection, List, FeedFormula (+19 more)
 
 ### Community 161 - "Application Layer (Commands & Queries)"
 Cohesion: 0.10
@@ -1541,12 +1520,12 @@ Cohesion: 0.24
 Nodes (15): IdentityRole, IdentityUser, DateTime, DbSet, Guid, ModelBuilder, AuthAuditLog, ExternalProvider (+7 more)
 
 ### Community 163 - "AnalyticsQueryService"
-Cohesion: 0.14
+Cohesion: 0.12
 Nodes (20): ActivityFeedItemDto, AdgTrendDto, AdgTrendPointDto, FarmSummaryCardDto, FeedCostTrendDto, FeedCostTrendPointDto, HerdCompositionDto, MonthlyRevenueExpenseDto (+12 more)
 
-### Community 164 - "CsvReportRenderer"
+### Community 164 - "BreedDto"
 Cohesion: 0.17
-Nodes (12): string, ReportGroupTotals, ReportRow, ReportSummaryFigure, ReportTone, CancellationToken, Dictionary, IReadOnlyList (+4 more)
+Nodes (17): CancellationToken, Task, CreateBreedCommand, CreateBreedCommandHandler, CreateBreedCommandValidator, DeleteBreedCommand, DeleteBreedCommandHandler, UpdateBreedCommand (+9 more)
 
 ### Community 165 - ".Handle"
 Cohesion: 0.24
@@ -1558,31 +1537,31 @@ Nodes (7): DateOnly, DateTime, Fact, Guid, List, Task, FinancialStatementsTests
 
 ### Community 167 - "inventory.models.ts"
 Cohesion: 0.01
-Nodes (147): Optional, ManualFeedingDialogData, FeedSheetAnimal, FeedSheetQuantityMode, AnimalGroup, GroupBy, SheetLine, AdministerDoseData (+139 more)
+Nodes (107): Optional, CreateIngredientDialogComponent, Component, ManualFeedingDialogData, ManualFeedingEntryDialogComponent, Component, CreditTerms, CreateProtocolDialogComponent (+99 more)
 
 ### Community 168 - "AnimalOverheadAllocation"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (15): OverheadAllocationMethod, DateOnly, Guid, AnimalOverheadAllocation, OverheadBucket, EntityTypeBuilder, AnimalOverheadAllocationConfiguration, CancellationToken (+7 more)
 
 ### Community 169 - "production"
 Cohesion: 0.20
-Nodes (10): serve, production, budgets, buildTarget, fileReplacements, optimization, outputHashing, builder (+2 more)
+Nodes (10): build, builder, configurations, defaultConfiguration, production, budgets, buildTarget, fileReplacements (+2 more)
 
-### Community 170 - "ReportTimeZone"
-Cohesion: 0.17
-Nodes (12): DateOnly, DateTime, string, TimeZoneInfo, FarmTimeZones, DateOnly, DateTime, Dictionary (+4 more)
+### Community 170 - "FarmClock"
+Cohesion: 0.10
+Nodes (22): ConcurrentDictionary, Farm360.Application.Common.Time, DateOnly, DateTime, Func, Guid, TimeSpan, TimeZoneInfo (+14 more)
 
-### Community 171 - "ReportGroup"
-Cohesion: 0.15
-Nodes (14): AgeingData, Func, ReportGroup, CancellationToken, IReadOnlyList, Task, ActiveFeedingPlansCostReportDefinition, ActiveFeedingPlansCostReportRow (+6 more)
+### Community 171 - "TradeAgeingReportDefinition"
+Cohesion: 0.29
+Nodes (9): AgeingData, ILookup, CancellationToken, Guid, IReadOnlyList, Task, AgeingData, TradeAgeingReportDefinition (+1 more)
 
 ### Community 173 - "ReportExecutionService"
-Cohesion: 0.12
-Nodes (20): DataSet, ReportExportFormat, ReportMetaField, CancellationToken, DateOnly, Dictionary, Func, Guid (+12 more)
+Cohesion: 0.13
+Nodes (18): DataSet, CancellationToken, DateOnly, Dictionary, Func, Guid, IEnumerable, ILogger (+10 more)
 
-### Community 174 - "FinancialStatementsDtos.cs"
-Cohesion: 0.15
-Nodes (18): CancellationToken, Task, GetAccountingSettingsQuery, GetAccountingSettingsQueryHandler, GetAccountingSetupOptionsQuery, GetAccountingSetupOptionsQueryHandler, GetFixedAssetScheduleQuery, GetFixedAssetScheduleQueryHandler (+10 more)
+### Community 174 - "ApplicationDbContext.cs"
+Cohesion: 0.16
+Nodes (8): Farm360.Application.MasterData.Queries, Farm360.Domain.MasterData, Farm360.Domain.MasterData.Enums, Farm360.Persistence.Repositories.MasterData, Farm360.Domain.MasterData.Repositories, Farm360.Application.MasterData.DTOs, IEndpointRouteBuilder, MasterDataEndpoints
 
 ### Community 175 - "22. Screen Designs — All MVP Screens"
 Cohesion: 0.11
@@ -1596,9 +1575,9 @@ Nodes (17): 15.1 Branch Model: Trunk-Based Development, 15.2 Branch Protection R
 Cohesion: 0.20
 Nodes (9): src/main.ts, compilerOptions, outDir, types, extends, files, include, src/**/*.d.ts (+1 more)
 
-### Community 178 - ".LoadAsync"
-Cohesion: 0.05
-Nodes (33): Paisa, Func, long, string, StringBuilder, AmountInWords, CultureInfo, DateOnly (+25 more)
+### Community 178 - "AmountInWords"
+Cohesion: 0.09
+Nodes (19): Paisa, Func, long, string, StringBuilder, AmountInWords, Taka, Fact (+11 more)
 
 ### Community 179 - ".Create"
 Cohesion: 0.19
@@ -1608,9 +1587,9 @@ Nodes (5): Farm360.Domain.UnitTests.Tenancy, Fact, InlineData, Theory, TenantTes
 Cohesion: 0.14
 Nodes (16): CancellationToken, Guid, IReadOnlyCollection, IReadOnlyDictionary, Task, IAnimalLocationNames, CancellationToken, Guid (+8 more)
 
-### Community 181 - "LookupDto"
-Cohesion: 0.16
-Nodes (16): LookupDto, CancellationToken, IReadOnlyList, Task, GetFarmLookupQuery, GetFarmLookupQueryHandler, CancellationToken, IReadOnlyList (+8 more)
+### Community 181 - ".Handle"
+Cohesion: 0.18
+Nodes (11): CancellationToken, IReadOnlyCollection, Task, UpdateFeedingRuleLineDto, UpdateFeedingRuleSetCommand, UpdateFeedingRuleSetCommandValidator, CurrentStockSummaryDto, CancellationToken (+3 more)
 
 ### Community 182 - "25. Inventory List"
 Cohesion: 0.11
@@ -1621,48 +1600,48 @@ Cohesion: 0.16
 Nodes (12): DemoBreedSpec, Guid, IEnumerable, IReadOnlyDictionary, IReadOnlyList, string, BreedCategories, SeedBreedCategoryFix (+4 more)
 
 ### Community 184 - "HealthScheduleFeatureTests"
-Cohesion: 0.14
-Nodes (15): Publisher, CancellationToken, Task, AnimalExitReversedHealthHandler, DateOnly, Fact, Guid, Handler (+7 more)
+Cohesion: 0.16
+Nodes (13): Publisher, AcquisitionType, DateOnly, Fact, Guid, Handler, InlineData, IPublisher (+5 more)
 
 ### Community 185 - ".For"
 Cohesion: 0.13
-Nodes (15): Guid, TestTenantService, SqlServerFact, Task, HealthScheduleNotificationTests, SqlServerFact, Task, LivestockCarriedCostSourceTests (+7 more)
+Nodes (14): Guid, TestTenantService, SqlServerFact, Task, ByProductsValuationRulesTests, SqlServerFact, Task, HealthScheduleNotificationTests (+6 more)
 
-### Community 186 - "3. Global Component Library"
-Cohesion: 0.12
-Nodes (17): 1.1 Personality, 1.2 Design Tokens in Use, 1. Design Language, 2.1 Application Shell Layout, 2.2 Sidebar Navigation, 2.3 Topbar, 2.4 Command Bar (Page-Level), 2. Shell & Navigation (+9 more)
+### Community 186 - "10_Farm360_UI_Blueprint.md"
+Cohesion: 0.10
+Nodes (19): 1.1 Personality, 1.2 Design Tokens in Use, 1. Design Language, 2.1 Application Shell Layout, 2.2 Sidebar Navigation, 2.3 Topbar, 2.4 Command Bar (Page-Level), 2. Shell & Navigation (+11 more)
 
 ### Community 187 - "Farm360 AI — UI/UX Design System & Screen Design Document"
 Cohesion: 0.12
 Nodes (16): 10.1 Card Variants, 10.2 Card Interaction States, 10. Card Component Design, 13.1 Dialog (Modal) Anatomy, 13.2 Drawer (Side Panel) Design, 13. Dialog & Drawer Design, 16.1 Table Variants, 16. Table Design (+8 more)
 
-### Community 188 - "Organization"
-Cohesion: 0.11
-Nodes (15): BusinessType, OrganizationStatus, Guid, Organization, IEnumerable, Address, EntityTypeBuilder, OrganizationConfiguration (+7 more)
+### Community 188 - "Exception"
+Cohesion: 0.14
+Nodes (14): DateTimeOffset, Exception, IDictionary, AccountLockedException, ConflictException, ForbiddenAccessException, NotFoundException, TenantSuspendedException (+6 more)
 
 ### Community 189 - "options"
-Cohesion: 0.19
-Nodes (14): src/assets, src/favicon.ico, zone.js, zone.js/testing, options, assets, browser, index (+6 more)
+Cohesion: 0.15
+Nodes (17): node_modules/leaflet/dist/leaflet.css, src/assets, src/favicon.ico, src/styles.scss, zone.js, zone.js/testing, options, assets (+9 more)
 
 ### Community 190 - "LookupDto"
 Cohesion: 0.14
 Nodes (4): UserProfile, LookupService, Injectable, LookupDto
 
 ### Community 191 - ".DeleteDemoOwnersAsync"
-Cohesion: 0.32
+Cohesion: 0.29
 Nodes (8): Run, CancellationToken, DbTransaction, Guid, IReadOnlyCollection, IReadOnlyDictionary, Task, DemoAccountCleanup
 
 ### Community 192 - "FeedCostConsistencyTests"
-Cohesion: 0.11
-Nodes (12): IEnumerable, FeedUnits, FormulaStatus, Fact, Guid, InlineData, Task, Theory (+4 more)
+Cohesion: 0.18
+Nodes (8): IEnumerable, FeedUnits, Fact, Guid, InlineData, Task, Theory, FeedCostConsistencyTests
 
 ### Community 193 - ".Handle"
-Cohesion: 0.07
-Nodes (37): CancellationToken, Task, CancelPurchaseReturnCommand, CancelPurchaseReturnCommandHandler, CancelPurchaseReturnCommandValidator, CancellationToken, IPublisher, Task (+29 more)
+Cohesion: 0.06
+Nodes (42): CancellationToken, Task, CancelPurchaseReturnCommand, CancelPurchaseReturnCommandHandler, CancelPurchaseReturnCommandValidator, CancellationToken, IPublisher, Task (+34 more)
 
 ### Community 194 - "ReportDataSet"
-Cohesion: 0.14
-Nodes (16): DetailRows, IXLCell, IXLWorksheet, LastRow, IReadOnlyList, ReportDataSet, ReportColumnType, CancellationToken (+8 more)
+Cohesion: 0.08
+Nodes (29): DetailRows, IXLWorksheet, LastRow, CancellationToken, Task, IReportRenderer, IReadOnlyList, ReportDataSet (+21 more)
 
 ### Community 195 - ".NewFarm"
 Cohesion: 0.13
@@ -1677,7 +1656,7 @@ Cohesion: 0.14
 Nodes (15): LineSpec, CancellationToken, Dictionary, IReadOnlyList, string, Task, BalanceSheetPosition, GetBalanceSheetQuery (+7 more)
 
 ### Community 198 - "LoanRecord"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (14): Interest, Principal, LoanMapping, RepaymentSchedule, DateTime, Guid, LoanRecord, EntityTypeBuilder (+6 more)
 
 ### Community 199 - "DemoSeedPlanTests"
@@ -1693,16 +1672,16 @@ Cohesion: 0.16
 Nodes (10): Advisor, SqlServerFact, Task, BreedExpectedPriceTests, AnimalId, DateOnly, FarmId, Guid (+2 more)
 
 ### Community 202 - "PasswordCommands.cs"
-Cohesion: 0.17
-Nodes (19): CancellationToken, string, Task, TimeSpan, ChangePasswordCommand, ChangePasswordCommandHandler, ChangePasswordCommandValidator, PasswordReset (+11 more)
+Cohesion: 0.20
+Nodes (15): CancellationToken, string, Task, TimeSpan, PasswordReset, PasswordResetTokenDto, RequestPasswordResetCommand, RequestPasswordResetCommandHandler (+7 more)
 
 ### Community 203 - "MortalityMorbidityReportDefinition"
-Cohesion: 0.17
-Nodes (15): AnimalId, CancellationToken, DateTime, Dictionary, Guid, IReadOnlyList, List, PlacedAtUtc (+7 more)
+Cohesion: 0.16
+Nodes (16): AnimalId, CancellationToken, DateOnly, DateTime, Dictionary, Guid, IReadOnlyList, List (+8 more)
 
 ### Community 204 - ".RunAsync"
-Cohesion: 0.16
-Nodes (13): IConfiguration, IHostEnvironment, ILogger, IReadOnlyList, string, StartupSecurityChecks, CancellationToken, IConfiguration (+5 more)
+Cohesion: 0.29
+Nodes (7): CancellationToken, IConfiguration, IHostEnvironment, ILogger, IServiceProvider, Task, StartupTasks
 
 ### Community 205 - "WeatherPageComponent"
 Cohesion: 0.10
@@ -1716,25 +1695,25 @@ Nodes (3): ReportParameterPanelComponent, Component, ReportParameter
 Cohesion: 0.44
 Nodes (5): CancellationToken, IReadOnlyCollection, string, Task, DataSeeder
 
-### Community 208 - "IAnimalOverheadAllocationRepository"
-Cohesion: 0.18
-Nodes (16): CancellationToken, Task, BackfillManualAnimalExpensesCommand, BackfillManualAnimalExpensesCommandHandler, BackfillManualAnimalExpensesCommandValidator, ManualAnimalExpenseBackfillResult, AnimalOverheadAllocation, CancellationToken (+8 more)
+### Community 208 - "Farm360.Application.IntegrationTests.Infrastructure"
+Cohesion: 0.23
+Nodes (5): Farm360.Application.IntegrationTests.Persistence, Farm360.Application.IntegrationTests.Infrastructure, FactAttribute, SqlServerAvailability, SqlServerFactAttribute
 
-### Community 209 - "GetBreedingAnalyticsQueryHandler"
-Cohesion: 0.48
-Nodes (5): CancellationToken, Task, GetBreedingAnalyticsQuery, GetBreedingAnalyticsQueryHandler, BreedingAnalyticsDto
+### Community 209 - "CancellationToken"
+Cohesion: 0.23
+Nodes (10): CancellationToken, Task, GetHealthAnalyticsQuery, GetHealthAnalyticsQueryHandler, CancellationToken, DateOnly, Guid, IReadOnlyList (+2 more)
 
-### Community 210 - "Shed"
-Cohesion: 0.17
-Nodes (9): ShedStatus, Guid, Shed, CancellationToken, Guid, IReadOnlyDictionary, IReadOnlyList, Task (+1 more)
+### Community 210 - "ITenantBusinessSettingsRepository"
+Cohesion: 0.13
+Nodes (10): CancellationToken, Guid, IReadOnlyList, Task, ITenantBusinessSettingsRepository, CancellationToken, Guid, IReadOnlyList (+2 more)
 
 ### Community 211 - "NullableDateOnlyJsonConverter"
 Cohesion: 0.24
 Nodes (10): Farm360.Api.Converters, JsonConverter, DateOnly, Guid, JsonSerializerOptions, Type, NullableDateOnlyJsonConverter, NullableGuidJsonConverter (+2 more)
 
 ### Community 212 - "Task"
-Cohesion: 0.09
-Nodes (22): Guid, HttpContext, IEnumerable, Task, FarmAccessMiddleware, Task, TokenValidatedContext, TokenVersionCheck (+14 more)
+Cohesion: 0.26
+Nodes (7): CancellationToken, Guid, Task, TimeSpan, FakeCache, FakeFarmAccess, FakeTokenVersionValidator
 
 ### Community 213 - "20. Vaccination Due List"
 Cohesion: 0.08
@@ -1752,41 +1731,41 @@ Nodes (14): 14.1 Containerization, 14.2 Kubernetes Architecture, 14.3 Database D
 Cohesion: 0.12
 Nodes (15): AWSSDK.KeyManagementService, Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.AspNetCore.Identity.EntityFrameworkCore, Microsoft.IdentityModel.Tokens, System.IdentityModel.Tokens.Jwt, AWSSDK.Extensions.NETCore.Setup, Microsoft.EntityFrameworkCore.Design, Microsoft.EntityFrameworkCore.SqlServer (+7 more)
 
-### Community 217 - "ILedgerPostingService"
-Cohesion: 0.04
-Nodes (55): CancellationToken, Task, CreateLoanRecordCommand, CreateLoanRecordCommandHandler, CancellationToken, Task, RecordLoanRepaymentCommand, RecordLoanRepaymentCommandHandler (+47 more)
+### Community 217 - ".Handle"
+Cohesion: 0.18
+Nodes (14): CancellationToken, Task, CreateLoanRecordCommand, CreateLoanRecordCommandHandler, CancellationToken, Task, RecordLoanRepaymentCommand, RecordLoanRepaymentCommandHandler (+6 more)
 
 ### Community 218 - "OtpService"
 Cohesion: 0.33
 Nodes (6): OtpPurpose, CancellationToken, int, Task, TimeSpan, OtpService
 
 ### Community 219 - ".Handle"
-Cohesion: 0.08
-Nodes (19): CancellationToken, Guid, IReadOnlyList, Task, AssignAnimalFeedingPlanCommand, AssignAnimalFeedingPlanCommandValidator, DateOnly, DateOnly (+11 more)
+Cohesion: 0.12
+Nodes (15): CancellationToken, Guid, IReadOnlyList, Task, AssignAnimalFeedingPlanCommand, AssignAnimalFeedingPlanCommandHandler, AssignAnimalFeedingPlanCommandValidator, DateOnly (+7 more)
 
 ### Community 220 - "ExecutiveDashboardRepository"
 Cohesion: 0.18
 Nodes (14): CancellationToken, DateTime, EndExclusive, Guid, IQueryable, List, Start, Task (+6 more)
 
 ### Community 221 - "AuditableEntity"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (25): DateTime, Guid, AuditableEntity, DateTime, Guid, ISoftDeletable, ITenantEntity, ShareTransactionType (+17 more)
 
 ### Community 222 - "PurchaseOrderDetail"
 Cohesion: 0.12
 Nodes (5): PurchaseOrderDetail, Component, PurchaseOrderList, Component, PurchaseOrderStatus
 
-### Community 224 - "GetPendingSubscriptionsQueryHandler"
-Cohesion: 0.18
-Nodes (14): Farm360.Application.Subscriptions.Queries, ApproveSubscriptionRequest, RejectSubscriptionRequest, CancellationToken, IReadOnlyList, Task, GetPendingSubscriptionsQuery, GetPendingSubscriptionsQueryHandler (+6 more)
+### Community 224 - "GetSubscriptionPlansQuery.cs"
+Cohesion: 0.24
+Nodes (8): CancellationToken, Task, GetSubscriptionPlansQuery, GetSubscriptionPlansQueryHandler, SubscriptionCatalogDto, Dictionary, SubscriptionPlanCatalog, SubscriptionPlanPricing
 
 ### Community 225 - ".CreateAsync"
-Cohesion: 0.30
+Cohesion: 0.31
 Nodes (6): JsonNode, DateTime, SqlServerFact, Task, FarmYearEdgeRulesTests, Dictionary
 
 ### Community 226 - ".TagsForAsync"
-Cohesion: 0.18
-Nodes (13): CancellationToken, Guid, IEnumerable, IReadOnlyCollection, IReadOnlyDictionary, Task, AnimalTagNamesExtensions, IAnimalTagNames (+5 more)
+Cohesion: 0.12
+Nodes (19): CancellationToken, Guid, IEnumerable, IReadOnlyCollection, IReadOnlyDictionary, Task, AnimalTagNamesExtensions, IAnimalTagNames (+11 more)
 
 ### Community 227 - ".HandlerWithItems"
 Cohesion: 0.19
@@ -1796,9 +1775,9 @@ Nodes (11): Given, Ongoing, Pending, DateOnly, Fact, Guid, Handler, Mock (+3 mor
 Cohesion: 0.15
 Nodes (5): Farm360.SharedKernel.Guards, Guid, IEnumerable, Guard, GuardClause
 
-### Community 229 - "DocumentModels.cs"
-Cohesion: 0.12
-Nodes (12): IDocument, DocumentPaymentLine, PaymentReceiptDocument, PurchaseOrderDocument, PurchaseOrderDocumentLine, SaleInvoiceDocument, SaleInvoiceLine, IDocumentContainer (+4 more)
+### Community 229 - ".ComposeBody"
+Cohesion: 0.25
+Nodes (6): IDocument, DocumentField, IContainer, IDocumentContainer, List, PurchaseOrderPdf
 
 ### Community 230 - "analytics.service.ts"
 Cohesion: 0.11
@@ -1845,16 +1824,16 @@ Cohesion: 0.14
 Nodes (13): 1. `WorkingContextService` (State Management), 2. Context Selector UI (Global Navigation), 3. Module Refactoring (Integration), A. Health Module, Architectural Approach, Automated Checks, B. Livestock Module, C. Farms/Organizations Module (+5 more)
 
 ### Community 241 - "DocumentHeaderAndLetterheadTests"
-Cohesion: 0.39
-Nodes (5): Fact, Guid, Task, DocumentHeaderAndLetterheadTests, EnvironmentFixture
+Cohesion: 0.16
+Nodes (11): IEndpointRouteBuilder, OrganizationEndpoints, CancellationToken, Stream, Task, IFileStorageService, Fact, Guid (+3 more)
 
-### Community 242 - "ReportFonts"
-Cohesion: 0.32
-Nodes (4): object, bool, string, ReportFonts
+### Community 242 - "DocumentModels.cs"
+Cohesion: 0.13
+Nodes (12): object, DocumentPaymentLine, PaymentReceiptDocument, PurchaseOrderDocument, PurchaseOrderDocumentLine, SaleInvoiceDocument, SaleInvoiceLine, PdfLicenceMode (+4 more)
 
 ### Community 243 - ".LoadInputsAsync"
-Cohesion: 0.22
-Nodes (13): Basis, MaxKg, MinKg, CancellationToken, DateOnly, Guid, IReadOnlyList, Task (+5 more)
+Cohesion: 0.15
+Nodes (17): Basis, MaxKg, MinKg, CancellationToken, DateOnly, Guid, IReadOnlyList, Task (+9 more)
 
 ### Community 244 - "GetReconciliationsQuery"
 Cohesion: 0.42
@@ -1864,9 +1843,13 @@ Nodes (7): Farm360.Application.Feeding.Queries.FeedingReconciliations, Cancellat
 Cohesion: 0.25
 Nodes (8): scripts, build, build:prod, e2e, lint, ng, start, test
 
-### Community 248 - "GetAnimalHealthHistoryQuery.cs"
-Cohesion: 0.20
-Nodes (13): Farm360.Application.Health.Queries.AnimalHealth, CancellationToken, Task, AnimalHealthHistoryDto, GetAnimalHealthHistoryQuery, GetAnimalHealthHistoryQueryHandler, GetAnimalHealthHistoryQueryValidator, CancellationToken (+5 more)
+### Community 246 - "HealthTaskCommands.cs"
+Cohesion: 0.23
+Nodes (12): CancellationToken, Task, CompleteHealthTasksCommand, CompleteHealthTasksCommandHandler, CompleteHealthTasksCommandValidator, HealthTaskDoseGiven, RescheduleHealthTaskCommand, RescheduleHealthTaskCommandHandler (+4 more)
+
+### Community 248 - "ProjectionDefaultsResolver"
+Cohesion: 0.21
+Nodes (10): CancellationToken, decimal, Guid, int, Task, ProjectionDefaultsResolver, ProjectionDefaultValueDto, Fact (+2 more)
 
 ### Community 249 - "TreatmentWithdrawalReportDefinition"
 Cohesion: 0.27
@@ -1893,8 +1876,8 @@ Cohesion: 0.15
 Nodes (13): 6.1 Aggregate Boundaries and Invariants, 6. Aggregates, Aggregate: Animal, Aggregate: AnimalBatch, Aggregate: Farm, Aggregate: FeedConsumptionLog, Aggregate: FeedFormula, Aggregate: FinancialEntry (+5 more)
 
 ### Community 255 - "DosePlan"
-Cohesion: 0.16
-Nodes (14): IRuleBuilderOptionsConditions, IReadOnlyList, IRuleBuilder, DoseBandDto, DosePlanFields, IReadOnlyList, DosePlan, DewormingFrequency (+6 more)
+Cohesion: 0.14
+Nodes (15): IRuleBuilderOptionsConditions, IReadOnlyList, IRuleBuilder, DoseBandDto, DosePlanFields, IReadOnlyList, DosePlan, DoseResolution (+7 more)
 
 ### Community 256 - "10. Animal List"
 Cohesion: 0.13
@@ -1908,13 +1891,17 @@ Nodes (9): CancellationToken, DateOnly, Guid, HashSet, IEnumerable, IReadOnlyCol
 Cohesion: 0.15
 Nodes (4): BoardAnimal, RationItem, FeedingBoardComponent, Component
 
-### Community 260 - ".CheckAsync"
-Cohesion: 0.22
-Nodes (13): Date, DateOnly, Type, BalanceSheetEntryRules, CreateBalanceSheetEntryCommand, CreateBalanceSheetEntryCommandHandler, UpdateBalanceSheetEntryCommand, UpdateBalanceSheetEntryCommandHandler (+5 more)
+### Community 259 - ".Advise"
+Cohesion: 0.19
+Nodes (6): R2, SlopeKgPerDay, IReadOnlyList, SellOrKeepWeighing, Fact, SellOrKeepCalculatorTests
+
+### Community 260 - ".Handle"
+Cohesion: 0.23
+Nodes (8): CancellationToken, DateOnly, DocumentHeader, IDocumentHeaderBuilder, SaleInvoiceDocument, Task, GetSaleInvoiceDocumentQuery, GetSaleInvoiceDocumentQueryHandler
 
 ### Community 261 - "MasterDataEntry"
-Cohesion: 0.05
-Nodes (42): Farm360.Application.MasterData.Queries, Farm360.Domain.MasterData, Farm360.Persistence.Configurations.MasterData, Farm360.Domain.MasterData.Enums, Farm360.Persistence.Repositories.MasterData, Farm360.Domain.MasterData.Repositories, Farm360.Domain.MasterData.Events, IEndpointRouteBuilder (+34 more)
+Cohesion: 0.07
+Nodes (33): CancellationToken, Guid, Task, CreateMasterDataCommand, CreateMasterDataCommandHandler, CreateMasterDataCommandValidator, MasterDataDto, MasterDataMappingExtensions (+25 more)
 
 ### Community 262 - ".RouteEndpoints"
 Cohesion: 0.18
@@ -1932,9 +1919,9 @@ Nodes (9): CancellationToken, DateOnly, Dictionary, Guid, IEnumerable, IReadOnly
 Cohesion: 0.19
 Nodes (13): PlannedDose, CancellationToken, DateOnly, Dictionary, Guid, IReadOnlyCollection, IReadOnlyList, Task (+5 more)
 
-### Community 267 - ".RunAsync"
-Cohesion: 0.24
-Nodes (9): DateOnly, SqlServerFact, Task, DewormerDosingTests, DateOnly, DateTime, Guid, Task (+1 more)
+### Community 267 - "FarmYearScenario"
+Cohesion: 0.18
+Nodes (11): TradeBillKind, TradeBillStatus, DateOnly, SqlServerFact, Task, DewormerDosingTests, DateOnly, DateTime (+3 more)
 
 ### Community 268 - "DependencyRuleTests"
 Cohesion: 0.26
@@ -1980,13 +1967,13 @@ Nodes (7): Expression, TimeZoneInfo, IBackgroundJobService, Expression, TimeSpan
 Cohesion: 0.34
 Nodes (7): SessionRevokeReason, CancellationToken, DateTime, Guid, int, Task, RefreshTokenService
 
-### Community 279 - "farm360-web"
-Cohesion: 0.17
-Nodes (11): cli, analytics, prefix, projectType, root, sourceRoot, newProjectRoot, projects (+3 more)
+### Community 279 - "angular.json"
+Cohesion: 0.29
+Nodes (6): cli, analytics, newProjectRoot, projects, $schema, version
 
-### Community 281 - "LivestockCarriedCostTests"
-Cohesion: 0.26
-Nodes (6): DateOnly, Fact, Guid, List, Task, LivestockCarriedCostTests
+### Community 281 - ".Compute"
+Cohesion: 0.17
+Nodes (10): DateOnly, Guid, IEnumerable, IReadOnlyDictionary, Residency, BatchPerformanceCalculator, BatchPerformanceMetrics, Fact (+2 more)
 
 ### Community 282 - "Farm360.Application.IntegrationTests.csproj"
 Cohesion: 0.15
@@ -2001,16 +1988,16 @@ Cohesion: 0.27
 Nodes (3): FeedingRuleLine, RuleSetListComponent, Component
 
 ### Community 285 - "ScenarioHost"
-Cohesion: 0.16
-Nodes (11): IAsyncDisposable, Func, HashSet, IRequest, IServiceProvider, SemaphoreSlim, ServiceProvider, string (+3 more)
+Cohesion: 0.17
+Nodes (10): Func, HashSet, IRequest, IServiceProvider, SemaphoreSlim, ServiceProvider, string, Task (+2 more)
 
 ### Community 286 - ".GetPaymentReceipt"
 Cohesion: 0.25
 Nodes (10): CancellationToken, Guid, HttpContext, IEndpointRouteBuilder, IResult, ISender, string, Task (+2 more)
 
 ### Community 287 - "executive-dashboard.component.ts"
-Cohesion: 0.02
-Nodes (73): loadTranslations(), normalizeKey(), translate(), TranslationParams, TranslatedPaginatorIntl, Injectable, ActionableInsight, DocumentService (+65 more)
+Cohesion: 0.03
+Nodes (62): loadTranslations(), normalizeKey(), translate(), TranslationParams, ActionableInsight, ActivityFeedItem, AdgTrend, ExecutiveDashboardData (+54 more)
 
 ### Community 288 - "FixedAsset"
 Cohesion: 0.24
@@ -2032,17 +2019,17 @@ Nodes (8): AnimalsCount, CancellationToken, FarmsCount, Guid, IReadOnlyList, Tas
 Cohesion: 0.17
 Nodes (11): Moq, Bogus, coverlet.collector, FluentAssertions, FluentValidation, MediatR, Microsoft.NET.Test.Sdk, NSubstitute (+3 more)
 
-### Community 293 - ".Handle"
-Cohesion: 0.30
-Nodes (8): CancellationToken, Guid, Task, CancellationToken, Guid, IReadOnlyList, Task, IExecutiveDashboardRepository
+### Community 293 - "DemoTenantManager"
+Cohesion: 0.31
+Nodes (6): IEndpointRouteBuilder, DemoAdminEndpoints, CancellationToken, SemaphoreSlim, Task, DemoTenantManager
 
-### Community 294 - "SignalRServices.cs"
-Cohesion: 0.24
-Nodes (7): Hub, CancellationToken, Exception, Guid, Task, FarmNotificationHub, SignalRNotificationService
+### Community 294 - "INotificationService"
+Cohesion: 0.22
+Nodes (8): Hub, INotificationService, CancellationToken, Exception, Guid, Task, FarmNotificationHub, SignalRNotificationService
 
 ### Community 295 - "CancellationToken"
-Cohesion: 0.15
-Nodes (15): CancellationToken, DbTransaction, Guid, IReadOnlyCollection, IReadOnlyDictionary, IReadOnlyList, string, Task (+7 more)
+Cohesion: 0.17
+Nodes (14): CancellationToken, DbTransaction, Guid, IReadOnlyCollection, IReadOnlyDictionary, IReadOnlyList, string, Task (+6 more)
 
 ### Community 296 - "FarmYearReportsTests"
 Cohesion: 0.35
@@ -2053,24 +2040,24 @@ Cohesion: 0.17
 Nodes (11): Bogus, coverlet.collector, FluentAssertions, Microsoft.AspNetCore.Mvc.Testing, Microsoft.NET.Test.Sdk, Testcontainers, Testcontainers.MsSql, Testcontainers.Redis (+3 more)
 
 ### Community 298 - "BusinessRulesSettings.cs"
-Cohesion: 0.25
+Cohesion: 0.24
 Nodes (12): CancellationToken, decimal, Guid, Task, BusinessRulesSettingsDto, BusinessRulesSettingsMapping, BusinessRulesValuesDto, GetBusinessRulesSettingsQuery (+4 more)
 
-### Community 299 - "NotificationFeatures.cs"
-Cohesion: 0.24
-Nodes (12): CancellationToken, int, Task, GenerateTenantHealthRemindersCommand, GenerateTenantHealthRemindersCommandHandler, GetMyNotificationsQuery, GetMyNotificationsQueryHandler, MarkAllNotificationsReadCommand (+4 more)
+### Community 299 - "EndFeedingPlansForAnimalsCommand"
+Cohesion: 0.27
+Nodes (9): CancellationToken, Task, EndFeedingPlansForAnimalsCommand, EndFeedingPlansForAnimalsCommandHandler, EndFeedingPlansForAnimalsCommandValidator, EndFeedingPlansResult, RemoveFeedSheetEntryCommand, RemoveFeedSheetEntryCommandHandler (+1 more)
 
 ### Community 300 - "WeatherAdvice"
-Cohesion: 0.19
-Nodes (4): Component, WeatherCardComponent, WeatherAdvice, adviceAction()
+Cohesion: 0.20
+Nodes (3): Component, WeatherCardComponent, WeatherAdvice
 
-### Community 301 - "FarmListDto"
-Cohesion: 0.13
-Nodes (18): Farm360.Application.Farms.DTOs, FarmDto, FarmListDto, FarmMappingExtensions, CancellationToken, IReadOnlyList, Task, GetAllFarmsQuery (+10 more)
+### Community 301 - "Farm360.Domain.Farms.Repositories"
+Cohesion: 0.06
+Nodes (25): Farm360.Application.Farms.Pens.DTOs, Farm360.Application.UnitTests.Farms.Pens.Commands, Farm360.Application.Farms.Sheds.Commands, Farm360.Application.Farms.DTOs, Farm360.Persistence.Repositories.Farms, Farm360.Domain.Farms.Enums, Farm360.Application.UnitTests.Farms.Commands, Farm360.Domain.Farms.Repositories (+17 more)
 
 ### Community 302 - "Program.cs"
-Cohesion: 0.03
-Nodes (65): AuthorizationBuilder, AuthorizationHandler, AuthorizationHandlerContext, Farm360.Api.Endpoints, Farm360.Api.Endpoints.Health, Farm360.Api.Endpoints.MasterData, Farm360.Application.Auth.Commands, Farm360.Api.Endpoints.Subscriptions (+57 more)
+Cohesion: 0.02
+Nodes (64): AuthorizationBuilder, Farm360.Application.UnitTests.Common, Farm360.Api.Localization, Farm360.Api.Endpoints, Farm360.Api.Endpoints.Health, Farm360.Api.Endpoints.MasterData, Farm360.Application.Auth.Commands, Farm360.Api.Endpoints.Subscriptions (+56 more)
 
 ### Community 303 - "FakeAllocations"
 Cohesion: 0.21
@@ -2084,9 +2071,9 @@ Nodes (7): PathString, HttpContext, string, Task, CorrelationIdMiddleware, Tenan
 Cohesion: 0.38
 Nodes (4): Farm360.Application.UnitTests.Identity, Fact, Task, PermissionServiceTests
 
-### Community 306 - "IFinancialStatementEngine"
-Cohesion: 0.05
-Nodes (38): LedgerAccount, CancellationToken, Task, GetFinancialDashboardQuery, GetFinancialDashboardQueryHandler, CancellationToken, Dictionary, Func (+30 more)
+### Community 306 - "GetIncomeStatementQueryHandler"
+Cohesion: 0.13
+Nodes (15): CancellationToken, Dictionary, Func, IReadOnlyList, IReadOnlySet, List, Task, GetIncomeStatementQuery (+7 more)
 
 ### Community 307 - "Proposed Architecture (Option A)"
 Cohesion: 0.20
@@ -2124,16 +2111,16 @@ Nodes (9): Microsoft.EntityFrameworkCore, Microsoft.Extensions.Configuration.Env
 Cohesion: 0.26
 Nodes (12): Animal Edit Dialog, Assign Batch Dialog, Confirm Pregnancy Dialog, Record Mating Dialog, Quarantine Animal Dialog, Record BCS Dialog, Record Calving Dialog, Record Sale Dialog (+4 more)
 
-### Community 316 - "Invitation"
-Cohesion: 0.13
-Nodes (10): DateTime, Guid, TimeSpan, Invitation, InvitationStatus, EntityTypeBuilder, InvitationConfiguration, DateTime (+2 more)
+### Community 316 - "InvitationAndMembershipTests"
+Cohesion: 0.27
+Nodes (3): DateTime, Fact, InvitationAndMembershipTests
 
 ### Community 317 - "AddReportRuns"
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, AddReportRuns
 
 ### Community 318 - ".Handle"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (12): FeedSheetQuantityMode, CancellationToken, int, IReadOnlyList, Task, DailyFeedSheetDto, FeedSheetCopyDto, FeedSheetCopyLineDto (+4 more)
 
 ### Community 319 - "HealthDashboardRepository"
@@ -2145,52 +2132,52 @@ Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, Livestock_AddAnimalAggregate
 
 ### Community 321 - "ApplicationDbContext"
-Cohesion: 0.05
-Nodes (33): DbContext, EntityTrackedEventArgs, IDesignTimeDbContextFactory, ITenantService, Guid, IReadOnlyCollection, List, Permission (+25 more)
+Cohesion: 0.06
+Nodes (28): DbContext, EntityTrackedEventArgs, IDesignTimeDbContextFactory, ITenantService, Guid, IReadOnlyCollection, List, Permission (+20 more)
 
-### Community 322 - "SaleInvoicePdf"
-Cohesion: 0.19
-Nodes (7): Farm360.Infrastructure.Documents, Farm360.Infrastructure.Reporting, DocumentField, DocumentTotal, List, List, SaleInvoicePdf
+### Community 322 - ".Money"
+Cohesion: 0.25
+Nodes (4): IDocumentContainer, List, PaymentReceiptPdf, IContainer
 
-### Community 323 - "BalanceSheetEntry"
-Cohesion: 0.17
-Nodes (10): DateOnly, Guid, BalanceSheetEntry, BalanceSheetEntryType, CancellationToken, Guid, IReadOnlyList, Task (+2 more)
+### Community 323 - ".GetByFarmIdAsync"
+Cohesion: 0.28
+Nodes (5): CancellationToken, Guid, IReadOnlyList, Task, IFixedAssetRepository
 
 ### Community 324 - "PermissionPolicyProvider"
 Cohesion: 0.23
 Nodes (8): AuthorizationOptions, AuthorizationPolicy, AuthorizeAttribute, IAuthorizationPolicyProvider, string, Task, PermissionPolicyProvider, RequirePermissionAttribute
 
-### Community 325 - "FeedingCycleReconciliation"
-Cohesion: 0.18
-Nodes (10): DateOnly, DateTime, Guid, IReadOnlyCollection, List, FeedingCycleReconciliation, FeedingCycleReconciliationLine, EntityTypeBuilder (+2 more)
+### Community 325 - "IEntityTypeConfiguration"
+Cohesion: 0.06
+Nodes (28): IEntityTypeConfiguration, ReconciliationStatus, DateOnly, Guid, IReadOnlyCollection, List, ConsumptionDetail, FeedConsumptionLog (+20 more)
 
 ### Community 326 - ".Tag"
-Cohesion: 0.13
-Nodes (13): DateOnly, string, AnimalLabels, CancellationToken, DateOnly, IReadOnlyList, Task, AnimalGrowthReportDefinition (+5 more)
+Cohesion: 0.10
+Nodes (21): DateOnly, string, AnimalLabels, DateOnly, DateTime, StatementWording, CancellationToken, IReadOnlyList (+13 more)
 
 ### Community 327 - "ProjectionScenario"
 Cohesion: 0.10
 Nodes (19): Farm360.Persistence.Repositories.Intelligence, Farm360.Domain.Intelligence.Projections, Farm360.Persistence.Configurations.Intelligence, Farm360.Domain.Intelligence.Repositories, FatteningProjectionInputs, Guid, ProjectionScenario, CancellationToken (+11 more)
 
-### Community 328 - ".ResolveTenantContextAsync"
-Cohesion: 0.31
-Nodes (8): FarmIds, CancellationToken, Guid, IReadOnlyList, Role, Task, TenantId, AuthService
+### Community 328 - ".Handle"
+Cohesion: 0.21
+Nodes (11): CancellationToken, Task, ConfigureFarmSharesCommand, ConfigureFarmSharesCommandHandler, ConfigureFarmSharesCommandValidator, CancellationToken, Task, UpdateShareValuationCommand (+3 more)
 
 ### Community 329 - "HealthScheduleTests"
 Cohesion: 0.12
 Nodes (12): Guid, int, string, MarketCattleProgrammeTemplate, Guid, ProtocolStepOptions, DateOnly, Fact (+4 more)
 
-### Community 331 - "WithdrawalRecord"
-Cohesion: 0.41
-Nodes (9): WithdrawalRecord, CancellationToken, DateOnly, Guid, IQueryable, IReadOnlyCollection, IReadOnlyList, Task (+1 more)
+### Community 331 - ".Resolve"
+Cohesion: 0.24
+Nodes (10): HealthTaskUnit, CancellationToken, Guid, IReadOnlyCollection, IReadOnlyDictionary, Task, HealthDoseLookup, IHealthDoseLookup (+2 more)
 
 ### Community 332 - "Farm360 AI Agent Instructions & Frontend Architecture Rules"
 Cohesion: 0.22
 Nodes (8): 1. Absolute Prohibition of `ChangeDetectorRef`, 2. Default to `OnPush` Change Detection, 3. Strict Signal-Based Reactivity, 4. RxJS Memory Safety, 5. Parallel Data Fetching, 6. Premium UI Aesthetics, 7. Mandated UI Component & Layout Pattern Consistency, Farm360 AI Agent Instructions & Frontend Architecture Rules
 
-### Community 333 - ".Handle"
-Cohesion: 0.23
-Nodes (10): CancellationToken, Task, SubscribeTenantCommand, SubscribeTenantCommandValidator, TenantSubscriptionRecordDto, CancellationToken, IReadOnlyList, Task (+2 more)
+### Community 333 - "UploadAnimalPhotoCommandHandler"
+Cohesion: 0.29
+Nodes (9): AddAnimalPhotoCommand, AddAnimalPhotoCommandHandler, AddAnimalPhotoCommandValidator, CancellationToken, Task, UploadAnimalPhotoCommand, UploadAnimalPhotoCommandHandler, UploadAnimalPhotoCommandValidator (+1 more)
 
 ### Community 334 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
@@ -2200,9 +2187,9 @@ Nodes (8): graphify reference: extra exports and benchmark, Step 6b - Wiki (only
 Cohesion: 0.21
 Nodes (6): IList, IReadOnlyList, string, EndpointPermissionExtensions, RouteGroupBuilder, SubscriptionEndpoints
 
-### Community 336 - "LivestockCarriedCostService"
-Cohesion: 0.21
-Nodes (14): CancellationToken, DateOnly, Guid, IEnumerable, IReadOnlyList, string, Task, AnimalGrowingCost (+6 more)
+### Community 336 - "LivestockCarriedCostTests"
+Cohesion: 0.07
+Nodes (36): ExecutiveDashboardDto, CancellationToken, Guid, Task, GetExecutiveDashboardQuery, GetExecutiveDashboardQueryHandler, CancellationToken, DateOnly (+28 more)
 
 ### Community 337 - ".SimulateSaleAsync"
 Cohesion: 0.13
@@ -2213,12 +2200,12 @@ Cohesion: 0.33
 Nodes (5): CancellationToken, Task, DemoPurgeFailure, DemoPurgeSummary, DemoTenantPurger
 
 ### Community 339 - "IInventoryItemRepository"
-Cohesion: 0.03
-Nodes (109): Farm360.Application.Inventory.Queries.GetExpiringItems, Farm360.Application.Inventory.Queries.GetInventoryMovementReport, INotification, INotificationHandler, PurchaseOrderDocumentLine, CancellationToken, IDocumentHeaderBuilder, PurchaseOrderDocument (+101 more)
+Cohesion: 0.02
+Nodes (146): Farm360.Application.Inventory.Commands.RecordStockWriteOff, Farm360.Application.Inventory.Queries.GetInventoryMovementReport, INotification, INotificationHandler, ILogger, IPublisher, DailyEntryConfirmedEventHandler, CancellationToken (+138 more)
 
 ### Community 340 - "8. Executive Dashboard"
-Cohesion: 0.17
-Nodes (12): 8. Executive Dashboard, Breadcrumb, Cards Detail, Dashboard Widgets Grid (below KPI row), Empty State, Filters, Keyboard Shortcuts, Loading State (+4 more)
+Cohesion: 0.12
+Nodes (17): 8. Executive Dashboard, 9. Farm Dashboard, Breadcrumb, Breadcrumb, Cards Detail, Dashboard Widgets Grid (below KPI row), Empty State, Filters (+9 more)
 
 ### Community 341 - "Health & Vaccination Module — Phase 1 Tasks"
 Cohesion: 0.22
@@ -2256,17 +2243,17 @@ Nodes (4): HostListener, GlobalSearchComponent, Component, ViewChild
 Cohesion: 0.20
 Nodes (9): jasmine, src/**/*.spec.ts, compilerOptions, outDir, types, extends, include, src/**/*.d.ts (+1 more)
 
-### Community 350 - "sell-or-keep.models.ts"
-Cohesion: 0.15
-Nodes (11): AnimalPrice, FatteningPlan, FatteningPlanOverrides, Phrase, SellOrKeepBreedTargetBasis, SellOrKeepConfidence, SellOrKeepCostBasis, SellOrKeepGrowthVsTarget (+3 more)
+### Community 350 - ".InvokeAsync"
+Cohesion: 0.23
+Nodes (6): Guid, HttpContext, IEnumerable, Task, FarmAccessMiddleware, Fact
 
 ### Community 351 - "RequestLanguageTests"
-Cohesion: 0.21
-Nodes (10): HttpClient, Body, Fact, InlineData, Status, Task, Theory, ValueTask (+2 more)
+Cohesion: 0.19
+Nodes (11): HttpClient, IAsyncDisposable, Body, Fact, InlineData, Status, Task, Theory (+3 more)
 
-### Community 352 - ".Compute"
-Cohesion: 0.08
-Nodes (24): ILookup, DateOnly, Guid, IEnumerable, AgeingBucket, TradeAgeing, DateOnly, Withdrawal (+16 more)
+### Community 352 - "TradeAgeingTests"
+Cohesion: 0.18
+Nodes (8): DateOnly, IEnumerable, AgeingBucket, TradeAgeing, DateOnly, InlineData, Theory, TradeAgeingTests
 
 ### Community 353 - ".Handle"
 Cohesion: 0.23
@@ -2276,36 +2263,36 @@ Nodes (10): CancellationToken, Guid, Task, ScheduleVaccinationCommand, ScheduleV
 Cohesion: 0.15
 Nodes (12): MediatR.Contracts, Microsoft.NET.Sdk, Microsoft.NET.Sdk, Microsoft.NET.Sdk, Bogus, coverlet.collector, FluentAssertions, Microsoft.NET.Test.Sdk (+4 more)
 
-### Community 355 - "AnimalPhoto"
-Cohesion: 0.07
-Nodes (18): Farm360.Persistence.Configurations.Livestock, DateTime, Guid, AnimalMovement, DateTime, Guid, AnimalPhoto, DateOnly (+10 more)
+### Community 355 - "BaseEntity"
+Cohesion: 0.05
+Nodes (28): Farm360.Persistence.Configurations.Livestock, Guid, IReadOnlyList, List, BaseEntity, DateTime, Guid, AnimalMovement (+20 more)
 
-### Community 356 - "Pen"
-Cohesion: 0.18
-Nodes (4): PenMappingExtensions, PenStatus, Guid, Pen
+### Community 356 - "AnimalGrowthReportDefinition"
+Cohesion: 0.27
+Nodes (6): CancellationToken, DateOnly, IReadOnlyList, Task, AnimalGrowthReportDefinition, AnimalGrowthReportRow
 
-### Community 357 - "translate.pipe.ts"
+### Community 357 - "parseApiError"
 Cohesion: 0.04
-Nodes (141): Directive, RFC-7807, AppLanguage, dictionary, I18nService, Injectable, TranslatePipe, Pipe (+133 more)
+Nodes (145): Directive, RFC-7807, AppLanguage, dictionary, I18nService, Injectable, TranslatePipe, Pipe (+137 more)
 
 ### Community 358 - "ReportSweepTests"
 Cohesion: 0.23
 Nodes (7): Dictionary, HashSet, IEnumerable, List, SqlServerFact, Task, ReportSweepTests
 
 ### Community 359 - "UserAccountService"
-Cohesion: 0.12
-Nodes (19): CancellationToken, Guid, IReadOnlyCollection, IReadOnlyDictionary, Task, IAccessTokenRevoker, IPublicLinkBuilder, IUserAccountService (+11 more)
+Cohesion: 0.13
+Nodes (18): CancellationToken, Guid, IReadOnlyCollection, IReadOnlyDictionary, Task, IAccessTokenRevoker, IUserAccountService, UserAccountSummary (+10 more)
 
 ### Community 362 - "TimeZones"
 Cohesion: 0.29
 Nodes (6): Farm360.Shared.Constants, DateTime, string, TimeSpan, DateFormats, TimeZones
 
-### Community 363 - "MedicalTreatmentRepository"
-Cohesion: 0.23
-Nodes (10): AnimalTag, CancellationToken, DateOnly, Guid, IReadOnlyList, Items, Task, TotalCount (+2 more)
+### Community 363 - "MedicalTreatment"
+Cohesion: 0.11
+Nodes (19): TreatmentStatus, DateOnly, Guid, MedicalTreatment, IEnumerable, Dosage, WithdrawalPeriod, EntityTypeBuilder (+11 more)
 
 ### Community 364 - "AnimalValuationService"
-Cohesion: 0.13
+Cohesion: 0.15
 Nodes (10): AnimalValuationService, Fact, AnimalValuationServiceTests, Guid, IReadOnlyList, TestAnimals, TestPrices, Fact (+2 more)
 
 ### Community 365 - "9. Functional Scope — MVP"
@@ -2360,17 +2347,17 @@ Nodes (9): 5.1 User & Team Management (F-007), 5.2 Audit Log Viewer (F-012), 5.3
 Cohesion: 0.25
 Nodes (8): 6.1 Server-Side Report Export (F-069, F-010), 6.2 Dashboard Export (FR-DA-10), 6.3 Unit & Integration Tests, 6.4 Visual Polish Pass, [NEW] Angular: Export buttons on all report pages, [NEW] API Endpoints, [NEW] Backend: `Farm360.Infrastructure/Reporting/`, Sprint 6: Export, Polish & Quality Assurance
 
-### Community 379 - "DemoTenantManager"
-Cohesion: 0.12
-Nodes (17): Farm360.Application.Auth.Queries, IEndpointRouteBuilder, DemoAdminEndpoints, RouteGroupBuilder, AuthEndpoints, LogoutRequest, RefreshTokenApiRequest, CancellationToken (+9 more)
+### Community 379 - ".ResolveTenantContextAsync"
+Cohesion: 0.11
+Nodes (22): Farm360.Application.Auth.Queries, FarmIds, AuthEndpoints, LogoutRequest, RefreshTokenApiRequest, ChangePasswordCommand, ChangePasswordCommandHandler, ChangePasswordCommandValidator (+14 more)
 
 ### Community 380 - "Farm360.Application.csproj"
 Cohesion: 0.22
 Nodes (8): AutoMapper, FluentValidation.DependencyInjectionExtensions, FluentValidation, MediatR, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options, Microsoft.NET.Sdk
 
 ### Community 381 - "ConfirmFeedingAtomicityTests"
-Cohesion: 0.24
-Nodes (7): CancellationToken, RequestHandlerDelegate, Task, Fact, IPublisher, Task, ConfirmFeedingAtomicityTests
+Cohesion: 0.20
+Nodes (8): CancellationToken, RequestHandlerDelegate, Task, Func, Fact, IPublisher, Task, ConfirmFeedingAtomicityTests
 
 ### Community 382 - "DemoTenantManagerTests"
 Cohesion: 0.29
@@ -2378,58 +2365,62 @@ Nodes (7): Fact, Guid, InlineData, Mock, Task, Theory, DemoTenantManagerTests
 
 ### Community 383 - "development"
 Cohesion: 0.22
-Nodes (9): build, builder, configurations, defaultConfiguration, development, buildTarget, extractLicenses, optimization (+1 more)
+Nodes (9): serve, development, buildTarget, extractLicenses, optimization, sourceMap, builder, configurations (+1 more)
 
 ### Community 385 - ".InvokeAsync"
 Cohesion: 0.26
 Nodes (10): NextCalled, Fact, Guid, InlineData, IReadOnlyList, Status, Task, Theory (+2 more)
 
-### Community 386 - "GetFarmSetupStatusQueryTests"
-Cohesion: 0.28
-Nodes (9): FarmSetupCounts, Fact, Guid, InlineData, Mock, string, Task, Theory (+1 more)
+### Community 386 - "GetBreedingAnalyticsQueryHandler"
+Cohesion: 0.43
+Nodes (5): CancellationToken, Task, GetBreedingAnalyticsQuery, GetBreedingAnalyticsQueryHandler, BreedingAnalyticsDto
 
 ### Community 387 - "Role"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (15): Guid, IReadOnlyCollection, List, Role, EntityTypeBuilder, RoleConfiguration, CancellationToken, Guid (+7 more)
 
-### Community 388 - "Migration"
-Cohesion: 0.25
-Nodes (4): Migration, MigrationBuilder, ModelBuilder, AddMasterDataModule
-
-### Community 389 - "GetExecutiveDashboardQueryHandler"
-Cohesion: 0.08
-Nodes (23): Farm360.Application.UnitTests.Dashboard, Farm360.Domain.Dashboard.Interfaces, Farm360.Application.Dashboard.DTOs, Farm360.Domain.Dashboard, Farm360.Application.Dashboard.Queries, ExecutiveDashboardDto, FarmSetupStatusDto, FarmSetupStepDto (+15 more)
-
-### Community 390 - "DailyFarmSummaryReportDefinition"
+### Community 388 - "AddMasterDataModule"
 Cohesion: 0.29
-Nodes (6): CancellationToken, IEnumerable, IReadOnlyList, Task, DailyFarmSummaryReportDefinition, DailyFarmSummaryReportRow
+Nodes (3): MigrationBuilder, ModelBuilder, AddMasterDataModule
+
+### Community 389 - "GetFarmSetupStatusQueryTests"
+Cohesion: 0.10
+Nodes (23): FarmSetupStatusDto, CancellationToken, Task, GetFarmSetupStatusQuery, GetFarmSetupStatusQueryHandler, FarmSetupCounts, CancellationToken, FarmSetupCounts (+15 more)
+
+### Community 390 - "ReportParameter"
+Cohesion: 0.10
+Nodes (9): CancellationToken, IEnumerable, IReadOnlyList, Task, DailyFarmSummaryReportDefinition, DailyFarmSummaryReportRow, IReadOnlyList, ReportParameter (+1 more)
 
 ### Community 391 - "MappingProfile.cs"
 Cohesion: 0.29
 Nodes (5): Farm360.Application.Common.Mappings, Profile, Assembly, IMapFrom, MappingProfile
 
-### Community 392 - "HealthCheckSetup"
-Cohesion: 0.18
-Nodes (8): HealthReport, HttpContext, IConfiguration, IEndpointRouteBuilder, IServiceCollection, JsonSerializerOptions, string, HealthCheckSetup
+### Community 392 - "GetFcrAnalyticsQueryHandler"
+Cohesion: 0.24
+Nodes (9): FcrAnalyticsDto, CancellationToken, int, Task, GetFcrAnalyticsQuery, GetFcrAnalyticsQueryHandler, Fact, Task (+1 more)
 
-### Community 393 - ".Text"
-Cohesion: 0.20
-Nodes (9): Color, float, IContainer, IReadOnlyList, List, DocumentPdf, IContainer, IContainer (+1 more)
+### Community 393 - "DocumentPdf"
+Cohesion: 0.19
+Nodes (9): PageDescriptor, Action, Color, float, IContainer, List, DocumentPdf, DocumentTotal (+1 more)
 
 ### Community 394 - "11. Animal Detail"
 Cohesion: 0.25
 Nodes (8): 11. Animal Detail, Actions, Breadcrumb, Inline Editing, Keyboard Shortcuts, Page Layout, Permissions, Purpose
 
 ### Community 395 - "report.models.ts"
-Cohesion: 0.04
-Nodes (48): AccountHeadSummary, IncomeExpenseReportComponent, ReportMode, SummaryCell, Component, ACCOUNTS_PAPER_CSS, addDays(), DatePreset (+40 more)
+Cohesion: 0.03
+Nodes (56): AccountHeadSummary, FullAccountsReport, IncomeExpenseReport, SectionKey, IncomeExpenseReportComponent, ReportMode, SummaryCell, Component (+48 more)
 
 ### Community 396 - ".Handle"
-Cohesion: 0.07
-Nodes (23): Farm360.Contracts.Intelligence, Farm360.Application.Intelligence.Queries.GetProjectionDefaults, AnimalFinancialSnapshotDto, GetAnimalFinancialSnapshotQuery, CancellationToken, int, Task, GetAnimalFinancialSnapshotQueryHandler (+15 more)
+Cohesion: 0.11
+Nodes (18): Farm360.Application.Intelligence.Queries.GetProjectionDefaults, AnimalFinancialSnapshotDto, GetAnimalFinancialSnapshotQuery, CancellationToken, int, Task, GetAnimalFinancialSnapshotQueryHandler, CancellationToken (+10 more)
+
+### Community 397 - "TradeCreditPayablesReceivables"
+Cohesion: 0.29
+Nodes (3): MigrationBuilder, ModelBuilder, TradeCreditPayablesReceivables
 
 ### Community 398 - "IReportDefinition"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (7): ReadOnlyDictionary, IReportDefinition, IReadOnlyList, IReportRegistry, ReportDescriptor, ReportRegistry, IReadOnlyList
 
 ### Community 399 - "IAnimalRepository"
@@ -2441,7 +2432,7 @@ Cohesion: 0.31
 Nodes (3): PartnerSummary, PartnersComponent, Component
 
 ### Community 401 - "ITenantUserRepository"
-Cohesion: 0.36
+Cohesion: 0.41
 Nodes (6): CancellationToken, Guid, IReadOnlyList, Task, TenantUser, ITenantUserRepository
 
 ### Community 402 - "AddShedManagementModule"
@@ -2452,9 +2443,9 @@ Nodes (3): MigrationBuilder, ModelBuilder, AddShedManagementModule
 Cohesion: 0.31
 Nodes (6): CancellationToken, Guid, IEnumerable, IReadOnlyList, Task, FarmScopedReportExecutionService
 
-### Community 406 - "PurchaseReturnListComponent"
-Cohesion: 0.21
-Nodes (3): PurchaseReturnStatus, PurchaseReturnListComponent, Component
+### Community 406 - "BalanceSheetEntry"
+Cohesion: 0.35
+Nodes (5): DateOnly, Guid, BalanceSheetEntry, BalanceSheetEntryType, IBalanceSheetEntryRepository
 
 ### Community 407 - "Farm360 Accounting Policy"
 Cohesion: 0.22
@@ -2468,9 +2459,9 @@ Nodes (3): MortalityListComponent, Component, ViewChild
 Cohesion: 0.25
 Nodes (8): schematics, standalone, style, standalone, standalone, @schematics/angular:component, @schematics/angular:directive, @schematics/angular:pipe
 
-### Community 410 - "DomainException"
+### Community 411 - "FarmFormComponent"
 Cohesion: 0.19
-Nodes (9): string, ConfirmationRequiredException, DomainException, FeedingDomainException, DeceasedAnimalHealthRecordException, FutureVaccinationDateException, HealthDomainException, OverlappingTreatmentException (+1 more)
+Nodes (3): FarmFormComponent, Component, PickedLocation
 
 ### Community 412 - "MonthlyPnlReportComponent"
 Cohesion: 0.22
@@ -2482,7 +2473,7 @@ Nodes (3): TrialBalanceComponent, Component, ViewChild
 
 ### Community 414 - "MessageTranslator"
 Cohesion: 0.05
-Nodes (30): Farm360.Api.Localization, Farm360.Application.Common.Localization, IApplicationBuilder, KeyValuePair, Lazy, ProblemDetails, IServiceCollection, LocalizationSetup (+22 more)
+Nodes (30): IApplicationBuilder, KeyValuePair, Lazy, ProblemDetails, IServiceCollection, LocalizationSetup, HttpContext, ProblemDetailsLocalizer (+22 more)
 
 ### Community 415 - "VetVisitListComponent"
 Cohesion: 0.28
@@ -2501,16 +2492,16 @@ Cohesion: 0.25
 Nodes (7): Added, Changed, Changed, Changelog, Fixed, Refactored & Hardened (Enterprise Architecture Sprint), [Unreleased]
 
 ### Community 420 - "IInvitationRepository"
-Cohesion: 0.30
+Cohesion: 0.34
 Nodes (7): CancellationToken, DateTime, Guid, Invitation, IReadOnlyList, Task, IInvitationRepository
 
-### Community 421 - "AccountingSetupCommands.cs"
-Cohesion: 0.12
-Nodes (28): Method, CancellationToken, Category, Guid, string, Task, CancelFixedAssetDisposalCommand, CancelFixedAssetDisposalCommandHandler (+20 more)
+### Community 421 - "ITransactionalCommand"
+Cohesion: 0.06
+Nodes (58): Method, ITransactionalCommand, CancellationToken, Category, Date, DateOnly, Guid, string (+50 more)
 
 ### Community 422 - "DailyFeedSheetComponent"
-Cohesion: 0.13
-Nodes (3): FeedSheetFed, DailyFeedSheetComponent, Component
+Cohesion: 0.11
+Nodes (5): FeedSheetAnimal, FeedSheetFed, AnimalGroup, DailyFeedSheetComponent, Component
 
 ### Community 423 - "12. Register Animal"
 Cohesion: 0.08
@@ -2584,9 +2575,9 @@ Nodes (7): 22.1 Tenancy Model, 22.2 The Golden Rules of Multi-Tenancy (Never Vio
 Cohesion: 0.50
 Nodes (4): 1.3 Application Layer (CQRS), [NEW] Commands, [NEW] Event Handlers (Auto-Posting — FR-FM-04, FR-FM-05), [NEW] Queries
 
-### Community 441 - "ITenantRepository"
-Cohesion: 0.08
-Nodes (31): Farm360.Application.Tenants.Jobs, Farm360.Application.Subscriptions.DTOs, CancellationToken, Task, AdminExtendTrialCommand, AdminExtendTrialCommandHandler, AdminExtendTrialCommandValidator, CancellationToken (+23 more)
+### Community 441 - "IUnitOfWork"
+Cohesion: 0.03
+Nodes (106): Farm360.Application.Tenants.Jobs, IUnitOfWork, CancellationToken, Guid, Task, CreateFarmCommand, CreateFarmCommandHandler, CancellationToken (+98 more)
 
 ### Community 442 - "ApproveFeedingReconciliationCommandHandler"
 Cohesion: 0.17
@@ -2596,17 +2587,13 @@ Nodes (11): Farm360.Application.Feeding.Commands.FeedingReconciliations, Cancell
 Cohesion: 0.12
 Nodes (18): CancellationToken, DateOnly, From, Guid, IReadOnlyDictionary, IReadOnlyList, IReadOnlySet, List (+10 more)
 
-### Community 444 - ".Handle"
-Cohesion: 0.11
-Nodes (21): Farm360.Infrastructure.Payments, IHttpClientFactory, CancellationToken, Task, IPaymentGatewayService, PaymentSessionRequest, PaymentSessionResult, PaymentValidationResult (+13 more)
+### Community 444 - "SslCommerzGatewayService"
+Cohesion: 0.14
+Nodes (15): Farm360.Infrastructure.Payments, IHttpClientFactory, CancellationToken, Task, IPaymentGatewayService, PaymentSessionRequest, PaymentSessionResult, PaymentValidationResult (+7 more)
 
 ### Community 445 - ".ToDto"
 Cohesion: 0.08
 Nodes (31): AnimalMappings, UpdateAnimalCommand, UpdateAnimalCommandHandler, UpdateAnimalCommandValidator, AnimalDto, AnimalListItemDto, AnimalMovementDto, BreedingRecordDto (+23 more)
-
-### Community 446 - "fattening-plan.component.ts"
-Cohesion: 0.22
-Nodes (9): Lever, LeverKey, Phrase, ChartMark, order(), placeChartMarks(), PlacedMark, shortTaka() (+1 more)
 
 ### Community 447 - "IdentitySeeder"
 Cohesion: 0.22
@@ -2616,9 +2603,9 @@ Nodes (7): Farm360.Identity.Seed, Password, Phone, Guid, string, Task, IdentityS
 Cohesion: 0.17
 Nodes (5): DataTableComponent, Component, Input, Output, ViewChild
 
-### Community 449 - "FarmMapComponent"
-Cohesion: 0.31
-Nodes (4): FarmMapComponent, isValidPoint(), round6(), Component
+### Community 449 - "farm-map.component.ts"
+Cohesion: 0.20
+Nodes (7): EMPTY_CENTER, FarmMapComponent, isValidPoint(), MapLayerKind, round6(), Component, MAP_TILES
 
 ### Community 450 - "AddUnitConversionDescription"
 Cohesion: 0.29
@@ -2628,61 +2615,65 @@ Nodes (3): MigrationBuilder, ModelBuilder, AddUnitConversionDescription
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, BackfillPlannedCostForExistingDailyFeedingEntries
 
-### Community 452 - "IRequestHandler"
-Cohesion: 0.02
-Nodes (142): IRequestHandler, ITenantService, IUnitOfWork, CancellationToken, Task, DeleteFarmCommand, DeleteFarmCommandHandler, CancellationToken (+134 more)
+### Community 452 - "ITenantService"
+Cohesion: 0.03
+Nodes (81): ITenantService, Guid, CreatePenCommand, CreatePenCommandHandler, CreatePenCommandValidator, CancellationToken, Task, DeletePenCommand (+73 more)
 
 ### Community 454 - "architect"
 Cohesion: 0.29
 Nodes (7): extract-i18n, test, builder, options, architect, buildTarget, builder
 
-### Community 455 - ".AddAnimal"
+### Community 455 - "GetExpiringItemsQueryHandler"
+Cohesion: 0.31
+Nodes (8): Farm360.Application.Inventory.Queries.GetExpiringItems, List, ExpiringItemDto, GetExpiringItemsQuery, CancellationToken, List, Task, GetExpiringItemsQueryHandler
+
+### Community 456 - ".Evaluate"
+Cohesion: 0.31
+Nodes (6): IConfiguration, IHostEnvironment, ILogger, IReadOnlyList, string, StartupSecurityChecks
+
+### Community 458 - "GetAnimalFeedingSummaryQueryHandler"
 Cohesion: 0.33
-Nodes (5): DateOnly, Fact, Guid, Task, ManualFeedingTests
+Nodes (8): CancellationToken, Task, AnimalDailyFeedingLogDto, AnimalFeedingPlanBriefDto, AnimalFeedingSummaryDto, GetAnimalFeedingSummaryQuery, GetAnimalFeedingSummaryQueryHandler, GetAnimalFeedingSummaryQueryValidator
 
-### Community 456 - "HerdDailyCostReportDefinition"
-Cohesion: 0.35
-Nodes (8): Result, CancellationToken, IReadOnlyList, Task, DailyAnimalCostScope, HerdDailyCostReportDefinition, HerdDailyCostReportRow, Result
-
-### Community 458 - ".BuildAsync"
-Cohesion: 0.24
-Nodes (8): CancellationToken, Guid, Task, DocumentHeaderBuilder, IDocumentHeaderBuilder, ReportLanguagePreference, InlineData, Theory
-
-### Community 459 - "FixedAssetScheduleReportDefinition"
-Cohesion: 0.38
-Nodes (5): CancellationToken, IReadOnlyList, Task, FixedAssetScheduleReportDefinition, FixedAssetScheduleReportRow
+### Community 459 - "ReportContext"
+Cohesion: 0.07
+Nodes (32): NutritionDayDto, CancellationToken, DateOnly, Dictionary, Func, IReadOnlyDictionary, IReadOnlyList, IRequest (+24 more)
 
 ### Community 460 - "BreadcrumbComponent"
 Cohesion: 0.47
 Nodes (3): BreadcrumbComponent, Component, Input
 
-### Community 461 - "PenRepository"
-Cohesion: 0.39
-Nodes (6): CancellationToken, Guid, IReadOnlyDictionary, IReadOnlyList, Task, PenRepository
+### Community 461 - "BalanceSheetReportDefinition"
+Cohesion: 0.44
+Nodes (6): CancellationToken, Dictionary, IReadOnlyList, Task, BalanceSheetReportDefinition, BalanceSheetReportRow
 
 ### Community 462 - "MarkOneOffFeedingPlans"
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, MarkOneOffFeedingPlans
 
-### Community 463 - ".GenerateAccessTokenAsync"
-Cohesion: 0.13
-Nodes (12): Farm360.Identity.Configuration, IEnumerable, ITokenService, TokenClaimsResult, TokenResult, string, JwtConfiguration, CancellationToken (+4 more)
+### Community 463 - "IApplicationServices.cs"
+Cohesion: 0.10
+Nodes (18): IEnumerable, IAuditLogService, ITokenService, RefreshTokenResult, TenantMembership, TokenClaimsResult, TokenResult, string (+10 more)
 
-### Community 465 - "InvitationRepository"
-Cohesion: 0.39
-Nodes (6): CancellationToken, DateTime, Guid, IReadOnlyList, Task, InvitationRepository
+### Community 465 - "Invitation"
+Cohesion: 0.15
+Nodes (13): DateTime, Guid, TimeSpan, Invitation, InvitationStatus, EntityTypeBuilder, InvitationConfiguration, CancellationToken (+5 more)
 
 ### Community 466 - "LocalizedText"
-Cohesion: 0.05
-Nodes (30): DocumentStrings, CancellationToken, IReadOnlyList, Task, FeedStockValuationReportDefinition, InventoryStockValuationReportRow, Func, ReportColumn (+22 more)
+Cohesion: 0.07
+Nodes (34): string, ReportPermissions, CancellationToken, IReadOnlyList, Task, TrialBalanceReportDefinition, TrialBalanceReportRow, Func (+26 more)
 
 ### Community 467 - "package.json"
 Cohesion: 0.33
 Nodes (5): description, name, private, $schema, version
 
+### Community 468 - ".ValidateAsync"
+Cohesion: 0.24
+Nodes (4): Task, TokenValidatedContext, TokenVersionCheck, TokenValidatedContext
+
 ### Community 469 - "HealthCheckSetup.cs"
-Cohesion: 0.32
-Nodes (8): HealthCheckContext, HealthCheckResult, IHealthCheck, CancellationToken, Task, HangfireStorageHealthCheck, RedisHealthCheck, SqlServerHealthCheck
+Cohesion: 0.05
+Nodes (35): Farm360.Infrastructure.Logging, HealthCheckContext, HealthCheckResult, HealthReport, IHealthCheck, IXmlRepository, LoggerConfiguration, CancellationToken (+27 more)
 
 ### Community 471 - "AddMedicineDosePlansAndWithdrawal"
 Cohesion: 0.29
@@ -2692,17 +2683,17 @@ Nodes (3): MigrationBuilder, ModelBuilder, AddMedicineDosePlansAndWithdrawal
 Cohesion: 0.34
 Nodes (8): CancellationToken, Guid, IResult, ISender, RouteGroupBuilder, Task, BreedEndpoints, UpdateBreedRequest
 
-### Community 473 - "BalanceSheetComponent"
-Cohesion: 0.18
-Nodes (3): BalanceSheetComponent, Component, ViewChild
+### Community 473 - "IncomeStatementComponent"
+Cohesion: 0.20
+Nodes (3): IncomeStatementTotals, IncomeStatementComponent, Component
 
 ### Community 474 - "LivestockExceptions.cs"
 Cohesion: 0.27
 Nodes (11): AnimalStatus, DateOnly, AnimalHasLeftFarmException, AnimalQuarantinedException, InvalidAnimalStateTransitionException, InvalidExitDateException, InvalidSaleDateException, InvalidTapeMeasurementException (+3 more)
 
-### Community 475 - "IRequest"
+### Community 475 - "AbstractValidator"
 Cohesion: 0.02
-Nodes (125): AbstractValidator, Farm360.Application.Inventory.Commands.RecordStockWriteOff, IRequest, CancellationToken, Task, UpdateMyProfileCommand, UpdateMyProfileCommandHandler, UpdateMyProfileCommandValidator (+117 more)
+Nodes (96): AbstractValidator, CreateFarmCommandValidator, CancellationToken, Task, SetFarmLocationCommand, SetFarmLocationCommandHandler, SetFarmLocationCommandValidator, ConfirmDailyFeedingEntryCommandValidator (+88 more)
 
 ### Community 476 - "graphify reference: query, path, explain"
 Cohesion: 0.33
@@ -2788,37 +2779,41 @@ Nodes (6): 5.1 Frontend Session Persistence & Initialization (`provideAppInitial
 Cohesion: 0.15
 Nodes (13): 1.2 Persistence Layer, 1.4 API Layer, 1.5 Angular UI, Current State Assessment, [MODIFY] `Farm360.Persistence/ApplicationDbContext.cs`, [MODIFY] [finance.routes.ts](file:///d:/Personel/Farm%20Management%20System/src/Farm360.Web/src/app/features/finance/finance.routes.ts), [MODIFY] [FinanceEndpoints.cs](file:///d:/Personel/Farm%20Management%20System/src/Farm360.Api/Endpoints/Finance/FinanceEndpoints.cs), [NEW] `Farm360.Domain/Finance/Interfaces/IAnimalCostLedgerRepository.cs` + Implementation (+5 more)
 
+### Community 497 - "formatMoney"
+Cohesion: 0.05
+Nodes (16): InvestorShare, AnimalCostLedgerComponent, Component, ViewChild, BalanceSheetComponent, Component, ViewChild, BatchPnlReportComponent (+8 more)
+
 ### Community 498 - "Sprint 4: Intelligence UI & Breed Integration (Doc 29 Phases 2.5/3)"
 Cohesion: 0.25
 Nodes (8): 4.1 Angular UI — Breed Management, 4.2 Angular UI — Intelligence Panels, Current State Assessment, [NEW] `features/livestock/components/batch-intelligence-panel/`, [NEW] `features/livestock/components/intelligence-panel/`, [NEW] `features/livestock/pages/breed-form/`, [NEW] `features/livestock/pages/breed-list/`, Sprint 4: Intelligence UI & Breed Integration (Doc 29 Phases 2.5/3)
 
 ### Community 499 - "Breed"
-Cohesion: 0.06
-Nodes (24): CancellationToken, Guid, Task, BreedMappings, IEnumerable, GrowthCurve, Breed, CancellationToken (+16 more)
+Cohesion: 0.09
+Nodes (19): BreedMappings, Breed, CancellationToken, Guid, IReadOnlyList, Items, Task, TotalCount (+11 more)
 
-### Community 500 - "SellOrKeepCardComponent"
-Cohesion: 0.17
-Nodes (4): SellOrKeepCardComponent, Component, adgBasisText(), firstWeighingIsArrival()
+### Community 500 - "SecurityMiddlewareTests"
+Cohesion: 0.36
+Nodes (5): InlineData, IReadOnlyList, Theory, FakeCurrentUser, SecurityMiddlewareTests
 
 ### Community 501 - "HealthTaskAuthorizationTests"
 Cohesion: 0.28
 Nodes (7): Fact, Guid, InlineData, string, Task, Theory, HealthTaskAuthorizationTests
 
-### Community 502 - "DemoAnimalSpec"
-Cohesion: 0.25
-Nodes (3): DateOnly, DemoAnimalSpec, DemoFeedingOutcome
+### Community 502 - "PermissionHandler"
+Cohesion: 0.28
+Nodes (6): AuthorizationHandler, AuthorizationHandlerContext, IAuthorizationRequirement, Task, PermissionHandler, PermissionRequirement
 
-### Community 503 - "GetAnimalIntelligenceDataQuery.cs"
-Cohesion: 0.11
-Nodes (22): Guid, WeightRecordedNotification, CancellationToken, ILogger, Task, IntelligenceEventHandlers, CancellationToken, Guid (+14 more)
+### Community 503 - "CreateFeedingRuleSetCommandHandler"
+Cohesion: 0.31
+Nodes (8): CancellationToken, Guid, IReadOnlyList, Task, CreateFeedingRuleSetCommand, CreateFeedingRuleSetCommandHandler, CreateFeedingRuleSetCommandValidator, FeedingRuleLineRequest
 
 ### Community 504 - "ReportExecutionServiceTests"
-Cohesion: 0.36
+Cohesion: 0.33
 Nodes (6): DateTime, Fact, Guid, string, Task, ReportExecutionServiceTests
 
 ### Community 505 - ".RunnerWithTwoTenants"
-Cohesion: 0.33
-Nodes (6): A, B, Runner, Fact, Task, TenantJobIsolationTests
+Cohesion: 0.24
+Nodes (8): A, B, Runner, Fact, Guid, Task, FakeTenantService, TenantJobIsolationTests
 
 ### Community 506 - "GetFeedingRuleSetsQueryHandler"
 Cohesion: 0.52
@@ -2828,17 +2823,21 @@ Nodes (6): CancellationToken, IReadOnlyList, Task, FeedingRuleSetDto, GetFeeding
 Cohesion: 0.18
 Nodes (7): Farm360.Domain.Organizations.Events, BranchCreatedEvent, BranchDeletedEvent, BranchUpdatedEvent, OrganizationCreatedEvent, OrganizationDeactivatedEvent, OrganizationUpdatedEvent
 
-### Community 508 - "InvestorPnLComponent"
-Cohesion: 0.18
-Nodes (5): InvestorShare, InvestorPnLComponent, Component, ViewChild, fiscalYearStart()
+### Community 508 - ".Handle"
+Cohesion: 0.31
+Nodes (6): CancellationToken, Task, Fact, Mock, Task, PurchaseReturnCompletedFinanceHandlerTests
 
-### Community 509 - "SqlServerFixture.cs"
-Cohesion: 0.18
-Nodes (10): FactAttribute, IAsyncLifetime, ICollectionFixture, MsSqlContainer, string, Task, SqlServerAvailability, SqlServerCollection (+2 more)
+### Community 509 - "SqlServerFixture"
+Cohesion: 0.29
+Nodes (7): IAsyncLifetime, ICollectionFixture, MsSqlContainer, string, Task, SqlServerCollection, SqlServerFixture
 
-### Community 512 - "IFileStorageService"
-Cohesion: 0.25
-Nodes (6): IEndpointRouteBuilder, OrganizationEndpoints, CancellationToken, Stream, Task, IFileStorageService
+### Community 511 - "BuySellSharesDialogComponent"
+Cohesion: 0.07
+Nodes (7): CreateFormulaDialogComponent, Component, BuySellSharesDialogComponent, Component, PurchaseReturnStatus, PurchaseReturnListComponent, Component
+
+### Community 512 - ".Handle"
+Cohesion: 0.31
+Nodes (7): CancellationToken, string, Task, GetShareMarketOverviewQuery, GetShareMarketOverviewQueryHandler, ShareDistributionSliceDto, ShareMarketOverviewDto
 
 ### Community 513 - "AddFarmManagementModule"
 Cohesion: 0.29
@@ -2861,7 +2860,7 @@ Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, AddFinancialStatementsSetup
 
 ### Community 518 - "TokenVersionValidator"
-Cohesion: 0.30
+Cohesion: 0.33
 Nodes (6): CancellationToken, Guid, Task, TimeSpan, ITokenVersionValidator, TokenVersionValidator
 
 ### Community 519 - "SetFarmLocationCommandTests"
@@ -2872,17 +2871,17 @@ Nodes (7): Fact, Guid, InlineData, Mock, Task, Theory, SetFarmLocationCommandTes
 Cohesion: 0.40
 Nodes (4): Farm360.Contracts.Envelopes, DateTime, Guid, OutboxMessage
 
-### Community 521 - "AllocateOverheadAcrossTenantsCommandHandler"
-Cohesion: 0.28
-Nodes (6): Farm360.Application.Finance.Jobs, CancellationToken, ILogger, Task, AllocateOverheadAcrossTenantsCommand, AllocateOverheadAcrossTenantsCommandHandler
+### Community 521 - "TradeBillTests"
+Cohesion: 0.44
+Nodes (3): DateOnly, Fact, TradeBillTests
 
 ### Community 522 - "Farm360.Application.UnitTests/UnitTest1.cs"
 Cohesion: 0.40
 Nodes (3): Farm360.Application.UnitTests, Fact, PlaceholderTest
 
-### Community 523 - "IOperationWarnings"
-Cohesion: 0.24
-Nodes (6): HttpContext, Task, IReadOnlyList, List, IOperationWarnings, OperationWarnings
+### Community 523 - "AddCarryLivestockGrowingCostsRule"
+Cohesion: 0.29
+Nodes (3): MigrationBuilder, ModelBuilder, AddCarryLivestockGrowingCostsRule
 
 ### Community 524 - "OpenApiConfiguration.cs"
 Cohesion: 0.40
@@ -3013,8 +3012,8 @@ Cohesion: 0.18
 Nodes (11): 2.1 Domain Layer, 2.2 Application Layer, 2.3 Angular UI, Current State Assessment, [MODIFY] [InventoryItem.cs](file:///d:/Personel/Farm%20Management%20System/src/Farm360.Domain/Inventory/InventoryItem.cs), [NEW] Background Workers, [NEW] Commands, [NEW] `Farm360.Domain/Inventory/Events/StockWriteOffEvent.cs` (+3 more)
 
 ### Community 556 - ".IsUniqueViolation"
-Cohesion: 0.25
-Nodes (8): Exception, DatabaseErrors, CancellationToken, int, string, Task, CreateDailyConsumableEntriesAcrossTenantsCommand, CreateDailyConsumableEntriesAcrossTenantsCommandHandler
+Cohesion: 0.15
+Nodes (14): CancellationToken, Exception, Func, Task, DatabaseErrors, ITenantJobRunner, TenantJobRunner, TenantJobScope (+6 more)
 
 ### Community 557 - "Q: What connects LogoutRequest, RefreshTokenApiRequest, CreatePenRequest to the rest of the system?"
 Cohesion: 0.40
@@ -3033,16 +3032,16 @@ Cohesion: 0.29
 Nodes (5): HttpContext, IConfiguration, IServiceCollection, string, RateLimitingSetup
 
 ### Community 564 - ".GenerateForFarmAsync"
-Cohesion: 0.16
-Nodes (15): Params, WeatherAlertDto, Body, CancellationToken, DateOnly, Guid, IReadOnlyList, string (+7 more)
+Cohesion: 0.21
+Nodes (12): Params, WeatherAlertDto, Body, CancellationToken, DateOnly, Guid, IReadOnlyList, string (+4 more)
 
-### Community 565 - "IncidentStatus"
-Cohesion: 0.14
-Nodes (7): DiseaseIncident, IncidentSeverity, IncidentStatus, IncidentDetailComponent, Component, IncidentListComponent, Component
+### Community 565 - "HealthService"
+Cohesion: 0.02
+Nodes (49): AdministerDoseData, LogTreatmentDialog, Component, MortalityDetailDialog, Component, Inject, Component, Inject (+41 more)
 
-### Community 566 - "Farm360.Domain.Common"
-Cohesion: 0.04
-Nodes (60): Farm360.Domain.Feeding.Interfaces.Repositories, Farm360.Application.Feeding.Commands.AnimalFeedingPlans, Farm360.Application.Feeding.Queries.AnimalFeedingPlans, Farm360.Application.Feeding.Commands.ConsumptionLogs, Farm360.Domain.Feeding, Farm360.Domain.UnitTests.Feeding, Farm360.Application.Feeding.Queries.FeedFormulas, Farm360.Application.Inventory.Units (+52 more)
+### Community 566 - "Farm360.Application.Common.Interfaces"
+Cohesion: 0.05
+Nodes (57): Farm360.Domain.Feeding.Interfaces.Repositories, Farm360.Application.Feeding.Commands.AnimalFeedingPlans, Farm360.Application.Feeding.Queries.AnimalFeedingPlans, Farm360.Application.Feeding.Commands.ConsumptionLogs, Farm360.Domain.Feeding, Farm360.Domain.UnitTests.Feeding, Farm360.Application.Inventory.Units, Farm360.Domain.BusinessRules (+49 more)
 
 ### Community 567 - "SensitiveDataAttribute.cs"
 Cohesion: 0.50
@@ -3242,22 +3241,22 @@ Nodes (4): 8.1 Lockout Policy (Progressive), 8.2 Lockout State Response, 8.3 Adm
 
 ### Community 616 - "ActionableInsight"
 Cohesion: 0.13
-Nodes (14): Farm360.Domain.Intelligence.Enums, ActionableInsightDto, Guid, ActionableInsight, InsightSeverity, InsightType, EntityTypeBuilder, ActionableInsightConfiguration (+6 more)
+Nodes (17): Guid, ActionableInsight, InsightSeverity, InsightType, CancellationToken, Guid, List, Task (+9 more)
 
-### Community 617 - "ShareMarketDashboardComponent"
-Cohesion: 0.36
-Nodes (3): ShareActionType, ShareMarketDashboardComponent, Component
+### Community 617 - "IFarmAccessService"
+Cohesion: 0.46
+Nodes (4): CancellationToken, Guid, Task, IFarmAccessService
 
 ### Community 618 - "DewormingCalendarComponent"
 Cohesion: 0.27
 Nodes (4): DewormingCalendarDto, DewormingCalendarComponent, Component, ViewChild
 
-### Community 620 - ".EnqueueEventAsync"
-Cohesion: 0.40
-Nodes (4): CancellationToken, IAsyncEnumerable, INotification, ValueTask
+### Community 620 - "IntelligenceEventChannel"
+Cohesion: 0.32
+Nodes (6): Channel, CancellationToken, IAsyncEnumerable, INotification, ValueTask, IntelligenceEventChannel
 
 ### Community 621 - ".Compose"
-Cohesion: 0.25
+Cohesion: 0.23
 Nodes (7): ColumnDescriptor, Action, Color, float, IContainer, LetterheadComposer, LetterheadContent
 
 ### Community 624 - "14. Future AI Features"
@@ -3356,17 +3355,17 @@ Nodes (10): IDictionary, IReadOnlyDictionary, IReadOnlyList, string, ReportAlias
 Cohesion: 0.48
 Nodes (5): CancellationToken, Task, GetFinanceAnalyticsQuery, GetFinanceAnalyticsQueryHandler, FinanceAnalyticsDto
 
-### Community 648 - "Farm360.Application.Subscriptions.Commands"
-Cohesion: 0.22
-Nodes (8): Farm360.Application.UnitTests.Subscriptions, Farm360.Application.Subscriptions.Commands, Fact, InlineData, Mock, Task, Theory, SubscriptionCommandHandlerTests
+### Community 648 - "SubscriptionCommandHandlerTests"
+Cohesion: 0.31
+Nodes (6): Fact, InlineData, Mock, Task, Theory, SubscriptionCommandHandlerTests
 
 ### Community 649 - ".Metadata"
 Cohesion: 0.25
 Nodes (4): DocumentMetadata, DocumentMetadata, DocumentMetadata, DocumentMetadata
 
 ### Community 650 - "farm-map.config.ts"
-Cohesion: 0.27
-Nodes (7): MAP_TILES, environment, environment, IMPORTANT: Set this to your live ASP.NET Core API URL, DEFAULT_MAP_TILES, MapTileLayerConfig, MapTilesConfig
+Cohesion: 0.31
+Nodes (6): environment, environment, IMPORTANT: Set this to your live ASP.NET Core API URL, DEFAULT_MAP_TILES, MapTileLayerConfig, MapTilesConfig
 
 ### Community 654 - "PermissionService"
 Cohesion: 0.36
@@ -3376,17 +3375,17 @@ Nodes (7): CancellationToken, Guid, IReadOnlyList, string, Task, TimeSpan, Permi
 Cohesion: 0.29
 Nodes (9): VaccinationProtocolDto, CancellationToken, Task, GetVaccinationProtocolDetailQuery, GetVaccinationProtocolDetailQueryHandler, CancellationToken, Task, GetVaccinationProtocolsQuery (+1 more)
 
-### Community 659 - "GetHealthAnalyticsQueryHandler"
-Cohesion: 0.48
-Nodes (5): CancellationToken, Task, GetHealthAnalyticsQuery, GetHealthAnalyticsQueryHandler, HealthAnalyticsDto
+### Community 659 - "AddAnimalFeedingPlanModule"
+Cohesion: 0.29
+Nodes (3): MigrationBuilder, ModelBuilder, AddAnimalFeedingPlanModule
 
 ### Community 660 - "AnimalExitService"
 Cohesion: 0.16
-Nodes (19): GroupOutcome, CancellationToken, Task, ApplyAnimalExitToFeedingCommand, ApplyAnimalExitToFeedingCommandHandler, ExitedAnimalSkipped, ReprocessExitedAnimalsCommand, ReprocessExitedAnimalsCommandHandler (+11 more)
+Nodes (18): GroupOutcome, CancellationToken, Task, ApplyAnimalExitToFeedingCommand, ApplyAnimalExitToFeedingCommandHandler, ReprocessExitedAnimalsCommand, ReprocessExitedAnimalsCommandHandler, ReprocessExitedAnimalsResult (+10 more)
 
-### Community 661 - "FeedRequirementReportDefinition"
-Cohesion: 0.38
-Nodes (6): CancellationToken, IReadOnlyList, string, Task, FeedRequirementReportDefinition, FeedRequirementReportRow
+### Community 661 - ".Handle"
+Cohesion: 0.43
+Nodes (6): CancellationToken, IReadOnlyList, Task, GetShareTransactionsQuery, GetShareTransactionsQueryHandler, ShareTransactionDto
 
 ### Community 663 - "IDateTimeService"
 Cohesion: 0.13
@@ -3396,49 +3395,49 @@ Nodes (15): ClaimsPrincipal, DateOnly, DateTime, IDateTimeService, Guid, ICurren
 Cohesion: 0.24
 Nodes (6): IEnumerable, Fact, Guid, InlineData, Theory, FeedQuantityRulesTests
 
-### Community 670 - "BreedingRecord"
-Cohesion: 0.24
-Nodes (6): DateOnly, DateTime, Guid, BreedingRecord, EntityTypeBuilder, BreedingRecordConfiguration
+### Community 670 - "Sprint 3: Executive Dashboard & Analytics (F-071 → F-080)"
+Cohesion: 0.29
+Nodes (7): 3.1 Application Layer, 3.2 Angular UI — Install `ng2-charts` + `chart.js`, Current State Assessment, [MODIFY] [executive-dashboard.component.html](file:///d:/Personel/Farm%20Management%20System/src/Farm360.Web/src/app/features/dashboard/pages/executive-dashboard/executive-dashboard.component.html), [NEW] Dashboard Widgets, [NEW] Queries, Sprint 3: Executive Dashboard & Analytics (F-071 → F-080)
 
 ### Community 671 - "HerdRegisterReportDefinition"
-Cohesion: 0.06
-Nodes (39): CancellationToken, Task, AssignAnimalsToBatchCommand, AssignAnimalsToBatchCommandHandler, CancellationToken, Guid, Task, CreateBatchCommand (+31 more)
+Cohesion: 0.10
+Nodes (22): Result, CancellationToken, IReadOnlyList, Task, DailyAnimalCostScope, HerdDailyCostReportDefinition, HerdDailyCostReportRow, Result (+14 more)
 
 ### Community 672 - ".CompletedMonths"
 Cohesion: 0.36
 Nodes (4): DateOnly, AnimalAge, InlineData, Theory
 
-### Community 673 - "HostingSetup"
-Cohesion: 0.36
-Nodes (4): IConfiguration, IHostEnvironment, IServiceCollection, HostingSetup
+### Community 673 - "GetAnimalCostLedgerQueryHandler"
+Cohesion: 0.43
+Nodes (5): CancellationToken, Task, GetAnimalCostLedgerQuery, GetAnimalCostLedgerQueryHandler, AnimalCostLedgerDto
 
-### Community 674 - "AddPurchaseReturns"
+### Community 674 - "AddSubscriptionAndTrialFeatures"
 Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, AddPurchaseReturns
+Nodes (3): MigrationBuilder, ModelBuilder, AddSubscriptionAndTrialFeatures
 
-### Community 675 - "AddBreedExpectedPricePerKg"
+### Community 675 - "AddByProductsValuationRules"
 Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, AddBreedExpectedPricePerKg
+Nodes (3): MigrationBuilder, ModelBuilder, AddByProductsValuationRules
 
-### Community 677 - "AddInventoryModuleEntities"
+### Community 677 - "UpdateFeedingRuleSetModel"
 Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, AddInventoryModuleEntities
+Nodes (3): MigrationBuilder, ModelBuilder, UpdateFeedingRuleSetModel
 
 ### Community 683 - "AddFarmShareMarketTables"
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, AddFarmShareMarketTables
 
-### Community 690 - ".AddInfrastructureServices"
-Cohesion: 0.29
-Nodes (6): IConfiguration, string, CacheConfiguration, IConfiguration, IHostEnvironment, IServiceCollection
+### Community 690 - ".Reason"
+Cohesion: 0.52
+Nodes (4): Bn, CultureInfo, En, SellOrKeepCalculator
 
 ### Community 691 - ".InvokeAsync"
 Cohesion: 0.28
 Nodes (6): HashSet, HttpContext, string, Task, SecurityHeadersMiddleware, UploadsGuardMiddleware
 
-### Community 692 - "FarmBusinessRules"
-Cohesion: 0.07
-Nodes (30): AsyncLocal, IMemoryCache, IOptionsMonitor, IServiceScopeFactory, Guid, IDisposable, IFarmBusinessRulesProvider, NoopScope (+22 more)
+### Community 692 - "FarmBusinessRulesCache"
+Cohesion: 0.14
+Nodes (15): AsyncLocal, IMemoryCache, IOptionsMonitor, IServiceScopeFactory, bool, FarmId, Guid, IDisposable (+7 more)
 
 ### Community 693 - "IntelligenceEndpoints"
 Cohesion: 0.35
@@ -3456,13 +3455,13 @@ Nodes (7): CancellationToken, Task, AnimalSoldEventHandler, CancellationToken, T
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, AddInventoryFieldsToMedicalTreatment
 
-### Community 701 - ".Handle"
-Cohesion: 0.19
-Nodes (23): Farm360.Application.MasterData.DTOs, CountryDto, DistrictDto, DivisionDto, LocationMappingExtensions, UnionDto, UpazilaDto, VillageDto (+15 more)
+### Community 701 - "IRequest"
+Cohesion: 0.10
+Nodes (37): IRequest, InventoryValuationReportDto, CancellationToken, Task, GetInventoryValuationReportQuery, GetInventoryValuationReportQueryHandler, CountryDto, DistrictDto (+29 more)
 
-### Community 702 - "AnimalCostLedgerComponent"
-Cohesion: 0.29
-Nodes (3): AnimalCostLedgerComponent, Component, ViewChild
+### Community 702 - ".EditingARuleSetReplacesItsLines"
+Cohesion: 0.46
+Nodes (3): SqlServerFact, Task, FeedingPersistenceTests
 
 ### Community 703 - "HeaderComponent"
 Cohesion: 0.18
@@ -3472,21 +3471,21 @@ Nodes (3): HeaderComponent, Component, Output
 Cohesion: 0.33
 Nodes (6): DateOnly, Fact, Guid, List, Task, DailyFeedingRoutineTests
 
-### Community 705 - "BatchPnlReportComponent"
-Cohesion: 0.29
-Nodes (3): BatchPnlReportComponent, Component, ViewChild
+### Community 705 - "ResyncAnimalFeedCostsCommand.cs"
+Cohesion: 0.52
+Nodes (5): CancellationToken, Task, ResyncAnimalFeedCostsCommand, ResyncAnimalFeedCostsCommandHandler, ResyncAnimalFeedCostsResult
 
 ### Community 707 - "FarmAccountingSettings"
-Cohesion: 0.18
-Nodes (7): DateOnly, Guid, FarmAccountingSettings, EntityTypeBuilder, BalanceSheetEntryConfiguration, FarmAccountingSettingsConfiguration, FixedAssetConfiguration
+Cohesion: 0.16
+Nodes (9): DateOnly, Guid, FarmAccountingSettings, IFarmAccountingSettingsRepository, EntityTypeBuilder, BalanceSheetEntryConfiguration, FarmAccountingSettingsConfiguration, FixedAssetConfiguration (+1 more)
 
 ### Community 709 - "AddCostSnapshotToDailyFeedingEntry"
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, AddCostSnapshotToDailyFeedingEntry
 
-### Community 710 - "PenConfiguration"
-Cohesion: 0.22
-Nodes (5): Farm360.Persistence.Configurations.Farms, EntityTypeBuilder, PenConfiguration, EntityTypeBuilder, ShedConfiguration
+### Community 710 - ".ProcessEventAsync"
+Cohesion: 0.67
+Nodes (4): CancellationToken, Task, AnimalRegisteredEventHandler, AnimalRegisteredEvent
 
 ### Community 711 - "AddInvestorTables"
 Cohesion: 0.29
@@ -3496,9 +3495,9 @@ Nodes (3): MigrationBuilder, ModelBuilder, AddInvestorTables
 Cohesion: 0.58
 Nodes (3): Fact, Task, ReportRendererTests
 
-### Community 715 - "TenantJobRunner.cs"
-Cohesion: 0.39
-Nodes (6): CancellationToken, Func, Task, ITenantJobRunner, TenantJobRunner, TenantJobScope
+### Community 715 - "MilkWithdrawalComponent"
+Cohesion: 0.29
+Nodes (3): MilkWithdrawalComponent, Component, ViewChild
 
 ### Community 716 - "AddUnitsOfMeasure"
 Cohesion: 0.29
@@ -3509,12 +3508,12 @@ Cohesion: 0.29
 Nodes (6): Assembly, Endpoint, Fact, IServiceCollection, List, EndpointRoutingTests
 
 ### Community 718 - "billing.component.ts"
-Cohesion: 0.06
-Nodes (25): AmbientBackgroundComponent, Component, MenuItem, SidebarComponent, Component, Input, CheckoutSession, InitiateCheckoutRequest (+17 more)
+Cohesion: 0.09
+Nodes (17): CheckoutSession, InitiateCheckoutRequest, StartTrialRequest, SubscribeRequest, SubscriptionCatalog, SubscriptionPlan, TenantSubscriptionRecord, TenantSubscriptionStatus (+9 more)
 
-### Community 719 - "Farm360.Application.Common.Phones"
-Cohesion: 0.20
-Nodes (3): Farm360.Application.UnitTests.Common, Farm360.Application.Common.Time, Farm360.Application.Common.Phones
+### Community 719 - ".Handle"
+Cohesion: 0.53
+Nodes (5): BatchDto, CancellationToken, Task, GetBatchDetailsQuery, GetBatchDetailsQueryHandler
 
 ### Community 721 - "DemoAccountService"
 Cohesion: 0.50
@@ -3525,8 +3524,8 @@ Cohesion: 0.28
 Nodes (6): permId, roleId, Dictionary, Guid, IReadOnlySet, List
 
 ### Community 723 - "VaccinationEvent"
-Cohesion: 0.08
-Nodes (15): DateOnly, Guid, IEnumerable, IReadOnlyDictionary, IReadOnlyList, HealthTaskScheduling, DateOnly, DoseResolution (+7 more)
+Cohesion: 0.09
+Nodes (14): DateOnly, Guid, IEnumerable, IReadOnlyDictionary, IReadOnlyList, HealthTaskScheduling, DateOnly, WithdrawalDays (+6 more)
 
 ### Community 724 - "AddAutomatedFieldsToFinancialTransactions"
 Cohesion: 0.29
@@ -3534,7 +3533,7 @@ Nodes (3): MigrationBuilder, ModelBuilder, AddAutomatedFieldsToFinancialTransact
 
 ### Community 725 - "Farm360.Persistence.Migrations"
 Cohesion: 0.10
-Nodes (11): Farm360.Persistence.Migrations, MigrationBuilder, ModelBuilder, AddSubscriptionAndTrialFeatures, MigrationBuilder, string, ModelBuilder, FilterOverheadAllocationUniqueIndexToLiveRows (+3 more)
+Nodes (11): Farm360.Persistence.Migrations, MigrationBuilder, ModelBuilder, AddPurchaseReturns, MigrationBuilder, string, ModelBuilder, FilterOverheadAllocationUniqueIndexToLiveRows (+3 more)
 
 ### Community 726 - "AddPenManagementModule"
 Cohesion: 0.29
@@ -3544,13 +3543,13 @@ Nodes (3): MigrationBuilder, ModelBuilder, AddPenManagementModule
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, AddRuleLineIdToDailyFeedingEntry
 
-### Community 729 - ".Handle"
-Cohesion: 0.31
-Nodes (6): CancellationToken, Task, ManualFeedingResult, RecordManualFeedingCommand, RecordManualFeedingCommandHandler, RecordManualFeedingCommandValidator
+### Community 729 - ".Evaluate"
+Cohesion: 0.40
+Nodes (3): DateOnly, Withdrawal, TreatmentWithdrawalTests
 
-### Community 730 - "AnimalExitReversedEvent"
-Cohesion: 0.28
-Nodes (7): CancellationToken, Task, AnimalExitReversedFeedingHandler, CancellationToken, Task, AnimalExitReversedOverheadHandler, AnimalExitReversedEvent
+### Community 730 - ".Handle"
+Cohesion: 0.19
+Nodes (10): CancellationToken, Task, AnimalExitReversedFeedingHandler, CancellationToken, Task, AnimalExitReversedOverheadHandler, CancellationToken, Task (+2 more)
 
 ### Community 731 - "AddProjectionScenarios"
 Cohesion: 0.29
@@ -3569,8 +3568,8 @@ Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, AddDailyConsumables
 
 ### Community 735 - ".InvokeAsync"
-Cohesion: 0.33
-Nodes (3): HttpRequest, HttpContext, Task
+Cohesion: 0.29
+Nodes (5): HttpRequest, HttpContext, string, Task, DemoUserGuardMiddleware
 
 ### Community 736 - "AddOrganizationModule"
 Cohesion: 0.29
@@ -3587,6 +3586,10 @@ Nodes (7): CancellationToken, Guid, IEndpointRouteBuilder, IResult, ISender, Tas
 ### Community 739 - "ReplaceLocationFieldsWithMovementTable"
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, ReplaceLocationFieldsWithMovementTable
+
+### Community 740 - "FinanceDashboardComponent"
+Cohesion: 0.24
+Nodes (3): MonthlyCashFlowPoint, FinanceDashboardComponent, Component
 
 ### Community 741 - "Round2TenantRulesInvitationsConcurrency"
 Cohesion: 0.29
@@ -3609,8 +3612,8 @@ Cohesion: 0.50
 Nodes (3): Sheet: Daily Projection, Sheet: Inputs, Sheet: Summary
 
 ### Community 746 - ".SetFullNameAsync"
-Cohesion: 0.33
-Nodes (7): CancellationToken, Guid, IdentityResult, string, Task, UserProfileService, UserManager
+Cohesion: 0.18
+Nodes (12): CancellationToken, Guid, Task, IUserProfileService, UserProfileDetails, CancellationToken, Guid, IdentityResult (+4 more)
 
 ### Community 747 - "ExpiringItemsPanel"
 Cohesion: 0.40
@@ -3632,21 +3635,13 @@ Nodes (3): MigrationBuilder, ModelBuilder, AddMoneyAccountsAndPartnerFunding
 Cohesion: 0.12
 Nodes (9): Farm360.Identity.Migrations.Identity, ModelSnapshot, MigrationBuilder, ModelBuilder, InitialIdentity, ModelBuilder, IdentityDbContextModelSnapshot, ModelBuilder (+1 more)
 
-### Community 753 - ".EvaluateAnimalPerformanceAsync"
-Cohesion: 0.22
-Nodes (7): CancellationToken, Guid, Task, CancellationToken, Guid, List, Task
-
-### Community 754 - "RecordVaccinationAdministrationCommand.cs"
-Cohesion: 0.43
-Nodes (5): CancellationToken, Task, RecordVaccinationAdministrationCommand, RecordVaccinationAdministrationCommandHandler, RecordVaccinationAdministrationCommandValidator
-
 ### Community 755 - "VaccinationComplianceReportDefinition"
 Cohesion: 0.15
 Nodes (14): CancellationToken, DateOnly, IEnumerable, int, IReadOnlyList, Task, VaccinationComplianceReportDefinition, VaccinationComplianceReportRow (+6 more)
 
-### Community 756 - "TradeCreditPayablesReceivables"
-Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, TradeCreditPayablesReceivables
+### Community 756 - "HealthFilterBarComponent"
+Cohesion: 0.33
+Nodes (4): HealthFilterBarComponent, Component, Input, Output
 
 ### Community 757 - ".PurgeInTransactionAsync"
 Cohesion: 0.21
@@ -3660,9 +3655,9 @@ Nodes (4): VaccinationProtocolDto, Component, ViewChild, VaccinationProtocolList
 Cohesion: 0.23
 Nodes (12): CancellationToken, DateOnly, Guid, int, IReadOnlyList, string, Task, CreateDailyFeedingEntriesCommand (+4 more)
 
-### Community 760 - "AddCarryLivestockGrowingCostsRule"
-Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, AddCarryLivestockGrowingCostsRule
+### Community 760 - "PublicLinkBuilder"
+Cohesion: 0.40
+Nodes (3): IPublicLinkBuilder, string, PublicLinkBuilder
 
 ### Community 761 - "CashFlowStatementReportDefinition"
 Cohesion: 0.53
@@ -3672,125 +3667,85 @@ Nodes (5): CancellationToken, IReadOnlyList, Task, CashFlowReportRow, CashFlowSt
 Cohesion: 0.50
 Nodes (4): DateOnly, IEnumerable, DepreciationBasis, DepreciationCalculator
 
-### Community 763 - "GetDiseaseIncidentDetailQuery.cs"
-Cohesion: 0.39
-Nodes (6): Farm360.Application.Health.Queries.DiseaseIncidents, DiseaseIncidentDetailDto, CancellationToken, Task, GetDiseaseIncidentDetailQuery, GetDiseaseIncidentDetailQueryHandler
-
-### Community 764 - "RecordMatingCommand.cs"
-Cohesion: 0.43
-Nodes (5): CancellationToken, Task, RecordMatingCommand, RecordMatingCommandHandler, RecordMatingCommandValidator
-
-### Community 765 - ".CreateTenantForUserAsync"
-Cohesion: 0.48
-Nodes (4): CancellationToken, Guid, Task, TenantMembershipService
+### Community 764 - "Farm360.Domain.Livestock"
+Cohesion: 0.06
+Nodes (21): Farm360.Domain.Livestock.Repositories, Farm360.Application.Livestock, Farm360.Application.Livestock.Commands, Farm360.Contracts.Intelligence, Farm360.Application.Intelligence.SellOrKeep, Farm360.Application.Livestock.DTOs, Farm360.Persistence.Repositories.Livestock, Farm360.Application.Livestock.Queries (+13 more)
 
 ### Community 766 - "WidenFeedQuantityAndCostPrecision"
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, WidenFeedQuantityAndCostPrecision
 
 ### Community 767 - "finance.model.ts"
-Cohesion: 0.02
-Nodes (142): BuySellSharesDialogData, ConfigureSharesDialogData, EditTransactionDialogComponent, Component, InvestorTransactionDialogData, MoneyAccountDialogComponent, Component, TradeBillDialogData (+134 more)
+Cohesion: 0.01
+Nodes (148): BuySellSharesDialogData, ShareActionType, ConfigureSharesDialogData, EditTransactionDialogComponent, Component, InvestorTransactionDialogData, MoneyAccountDialogComponent, Component (+140 more)
 
 ### Community 769 - "FarmLocationEndpointTests"
-Cohesion: 0.24
+Cohesion: 0.28
 Nodes (6): Fact, InlineData, string, Task, Theory, FarmLocationEndpointTests
 
 ### Community 771 - "RecordWeightEndpointTests"
 Cohesion: 0.38
 Nodes (4): Fact, JsonSerializerOptions, string, RecordWeightEndpointTests
 
-### Community 772 - "10_Farm360_UI_Blueprint.md"
-Cohesion: 0.25
-Nodes (7): 9. Farm Dashboard, Breadcrumb, Farm360 AI — Complete UI Blueprint, PART III — DASHBOARD, Purpose, Table of Contents, Widgets
-
 ### Community 773 - "MoneyAccount"
 Cohesion: 0.06
-Nodes (35): CancellationToken, Task, CreateInvestorCommand, CreateInvestorCommandHandler, CancellationToken, DateOnly, Dictionary, Guid (+27 more)
+Nodes (34): IReadOnlyList, List, IOperationWarnings, OperationWarnings, CancellationToken, DateOnly, Dictionary, Guid (+26 more)
 
-### Community 774 - ".GetAsync"
-Cohesion: 0.39
-Nodes (5): CancellationToken, Guid, Task, IUserProfileService, UserProfileDetails
+### Community 774 - "BatchList"
+Cohesion: 0.33
+Nodes (3): BatchList, Component, ViewChild
 
-### Community 776 - ".Configure"
-Cohesion: 0.29
-Nodes (5): Farm360.Infrastructure.Logging, LoggerConfiguration, IConfiguration, IHostEnvironment, SerilogConfiguration
+### Community 776 - ".CashPostingSavedWithoutAnAccountLandsInTheFarmsDefaultAccount"
+Cohesion: 0.47
+Nodes (4): SqlServerFact, string, Task, MoneyAccountMigrationTests
 
 ### Community 777 - "BulkSmsBdSmsService"
-Cohesion: 0.36
-Nodes (4): CancellationToken, string, Task, BulkSmsBdSmsService
+Cohesion: 0.20
+Nodes (8): ISmsService, CancellationToken, string, Task, BulkSmsBdSmsService, CancellationToken, Task, LoggingSmsService
 
-### Community 778 - "Farm360.Infrastructure.Caching"
-Cohesion: 0.33
-Nodes (3): Farm360.Infrastructure.Caching, Guid, CacheKeyBuilder
+### Community 778 - "farm360-web"
+Cohesion: 0.40
+Nodes (5): prefix, projectType, root, sourceRoot, farm360-web
 
 ### Community 779 - "MakeVetVisitTenantScoped"
 Cohesion: 0.29
 Nodes (3): MigrationBuilder, ModelBuilder, MakeVetVisitTenantScoped
 
-### Community 780 - "IAnimalCostLedgerRepository"
-Cohesion: 0.10
-Nodes (26): CancellationToken, Task, ResyncAnimalFeedCostsCommand, ResyncAnimalFeedCostsCommandHandler, ResyncAnimalFeedCostsResult, AnimalFeedCostSync, CancellationToken, ILogger (+18 more)
-
-### Community 781 - "GetConsolidatedPnLReportQueryHandler"
-Cohesion: 0.36
-Nodes (6): CancellationToken, Task, GetConsolidatedPnLReportQuery, GetConsolidatedPnLReportQueryHandler, ConsolidatedPnLReportDto, FarmPnLSnapshotDto
+### Community 780 - ".ProcessEventAsync"
+Cohesion: 0.52
+Nodes (5): CancellationToken, ILogger, Task, AnimalAcquisitionPriceUpdatedEventHandler, AnimalAcquisitionPriceUpdatedEvent
 
 ### Community 782 - "CancellationToken"
 Cohesion: 0.17
 Nodes (13): Farm360.Application.Health.Queries.Dashboard, HealthDashboardDto, CancellationToken, Task, GetHealthDashboardQuery, GetHealthDashboardQueryHandler, CancellationToken, Guid (+5 more)
 
 ### Community 783 - "PagedResult"
-Cohesion: 0.04
-Nodes (72): Farm360.Application.Health.Queries.Deworming, IReadOnlyList, PagedResult, DewormingCalendarEventDto, DiseaseIncidentDto, MedicalTreatmentDto, MortalityRecordDto, VetVisitDto (+64 more)
+Cohesion: 0.05
+Nodes (62): Farm360.Application.Health.Queries.Deworming, IReadOnlyList, PagedResult, DewormingCalendarEventDto, DiseaseIncidentDto, MedicalTreatmentDto, MortalityRecordDto, VaccinationEventDto (+54 more)
 
 ### Community 784 - "FinanceEndpoints"
 Cohesion: 0.60
 Nodes (3): IEndpointRouteBuilder, string, FinanceEndpoints
 
-### Community 785 - "GetPenByIdQueryHandler"
-Cohesion: 0.53
-Nodes (5): PenDto, CancellationToken, Task, GetPenByIdQuery, GetPenByIdQueryHandler
-
 ### Community 786 - "GetCurrentUserQuery.cs"
 Cohesion: 0.52
 Nodes (5): CancellationToken, Task, GetCurrentUserQuery, GetCurrentUserQueryHandler, UserProfileDto
 
-### Community 787 - "GetPensByShedQueryHandler"
-Cohesion: 0.52
-Nodes (6): PenListDto, CancellationToken, IReadOnlyList, Task, GetPensByShedQuery, GetPensByShedQueryHandler
-
-### Community 788 - "ReverseAnimalExitCommand.cs"
-Cohesion: 0.46
-Nodes (6): CancellationToken, Task, ReverseAnimalExitCommand, ReverseAnimalExitCommandHandler, ReverseAnimalExitCommandValidator, ReverseAnimalExitResult
-
-### Community 789 - "ContextSelectorComponent"
-Cohesion: 0.33
-Nodes (3): ContextSelectorComponent, Component, Input
-
-### Community 790 - "IReportRenderer"
-Cohesion: 0.25
-Nodes (6): CancellationToken, Task, IReportRenderer, CancellationToken, Task, QuestPdfReportRenderer
+### Community 787 - "UpdateMyProfileCommand.cs"
+Cohesion: 0.43
+Nodes (5): CancellationToken, Task, UpdateMyProfileCommand, UpdateMyProfileCommandHandler, UpdateMyProfileCommandValidator
 
 ### Community 792 - "TeamQueries.cs"
 Cohesion: 0.27
 Nodes (15): CancellationToken, IReadOnlyList, Task, GetAssignableRolesQuery, GetAssignableRolesQueryHandler, GetInvitationsQuery, GetInvitationsQueryHandler, GetMembersQuery (+7 more)
 
 ### Community 793 - ".IsMortality"
-Cohesion: 0.43
-Nodes (3): DateOnly, MortalityMath, MortalityRateTests
+Cohesion: 0.31
+Nodes (4): MortalityMath, Guid, CashFlowStatementTests, MortalityRateTests
 
 ### Community 794 - ".GetFarmWeather"
 Cohesion: 0.22
 Nodes (7): CancellationToken, Guid, IEndpointRouteBuilder, IResult, ISender, Task, WeatherEndpoints
-
-### Community 795 - ".LoadAsync"
-Cohesion: 0.33
-Nodes (5): CancellationToken, DateOnly, Guid, Task, LivestockCarriedCostSource
-
-### Community 796 - "AddFinanceModule"
-Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, AddFinanceModule
 
 ### Community 797 - "IVaccinationRepository"
 Cohesion: 0.20
@@ -3800,17 +3755,9 @@ Nodes (9): AnimalTag, DateOnly, Event, IEnumerable, IReadOnlyList, ProtocolTitle
 Cohesion: 0.18
 Nodes (10): RecordWeightCommand, RecordWeightCommandHandler, RecordWeightCommandValidator, DateOnly, Fact, InlineData, IPublisher, Task (+2 more)
 
-### Community 800 - "AddInventoryToHealthEvents"
-Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, AddInventoryToHealthEvents
-
 ### Community 802 - "FarmAccessService"
 Cohesion: 0.54
 Nodes (5): CancellationToken, Dictionary, Guid, Task, FarmAccessService
-
-### Community 804 - "RedisXmlRepository"
-Cohesion: 0.40
-Nodes (4): IXmlRepository, IReadOnlyCollection, RedisXmlRepository, XElement
 
 ### Community 805 - "FixedFarmClock"
 Cohesion: 0.43
@@ -3824,81 +3771,33 @@ Nodes (5): DateTime, Guid, FeedConsumptionLoggedEvent, FeedFormulaCreatedEvent, 
 Cohesion: 0.60
 Nodes (5): DateTime, Guid, LowStockAlertEvent, StockDeductedEvent, StockReceivedEvent
 
-### Community 809 - "Sprint 3: Executive Dashboard & Analytics (F-071 → F-080)"
-Cohesion: 0.29
-Nodes (7): 3.1 Application Layer, 3.2 Angular UI — Install `ng2-charts` + `chart.js`, Current State Assessment, [MODIFY] [executive-dashboard.component.html](file:///d:/Personel/Farm%20Management%20System/src/Farm360.Web/src/app/features/dashboard/pages/executive-dashboard/executive-dashboard.component.html), [NEW] Dashboard Widgets, [NEW] Queries, Sprint 3: Executive Dashboard & Analytics (F-071 → F-080)
-
-### Community 812 - "AddLivestockPenAndSaleFields"
-Cohesion: 0.29
-Nodes (3): MigrationBuilder, ModelBuilder, AddLivestockPenAndSaleFields
-
-### Community 814 - "BaseValueObject"
-Cohesion: 0.38
-Nodes (3): IEquatable, IEnumerable, BaseValueObject
+### Community 812 - "Migration"
+Cohesion: 0.25
+Nodes (4): Migration, MigrationBuilder, ModelBuilder, AddLivestockPenAndSaleFields
 
 ### Community 819 - "DocumentHeader"
-Cohesion: 0.22
-Nodes (5): PageDescriptor, DateOnly, DocumentHeader, Action, IDocumentContainer
-
-### Community 820 - "MessagingOptions.cs"
-Cohesion: 0.53
-Nodes (5): string, BulkSmsBdOptions, EmailOptions, SmsOptions, SmtpOptions
+Cohesion: 0.23
+Nodes (6): DateOnly, DocumentHeader, IReadOnlyList, IDocumentContainer, List, SaleInvoicePdf
 
 ### Community 821 - ".HandleExceptionAsync"
 Cohesion: 0.43
 Nodes (5): Exception, HttpContext, JsonSerializerOptions, Task, GlobalExceptionMiddleware
 
-### Community 825 - "TenantJobSummary"
-Cohesion: 0.57
-Nodes (5): TenantJobSummary, GenerateHealthRemindersCommand, GenerateHealthRemindersCommandHandler, GenerateWeatherAlertsCommand, GenerateWeatherAlertsCommandHandler
-
 ### Community 826 - "Farm360.Identity.Services"
-Cohesion: 0.17
-Nodes (7): Farm360.Identity.DependencyInjection, Farm360.Identity.Context, Farm360.Identity.Entities, Farm360.Identity.Services, IConfiguration, IServiceCollection, IdentityServiceExtensions
-
-### Community 827 - "ConfirmPregnancyCommand.cs"
-Cohesion: 0.43
-Nodes (5): CancellationToken, Task, ConfirmPregnancyCommand, ConfirmPregnancyCommandHandler, ConfirmPregnancyCommandValidator
+Cohesion: 0.15
+Nodes (8): Farm360.Identity.DependencyInjection, Farm360.Identity.Context, Farm360.Identity.Entities, Farm360.Identity.Services, Farm360.Identity.Configuration, IConfiguration, IServiceCollection, IdentityServiceExtensions
 
 ### Community 828 - "Farm360.Infrastructure.Messaging"
-Cohesion: 0.14
-Nodes (10): Farm360.Infrastructure.Messaging, CancellationToken, Task, LoggingEmailService, CancellationToken, Task, LoggingSmsService, CancellationToken (+2 more)
+Cohesion: 0.13
+Nodes (13): Farm360.Infrastructure.Messaging, IEmailService, CancellationToken, Task, LoggingEmailService, string, BulkSmsBdOptions, EmailOptions (+5 more)
 
 ### Community 829 - "GetBreakEvenCalculatorQueryHandler"
 Cohesion: 0.43
 Nodes (5): CancellationToken, Task, GetBreakEvenCalculatorQuery, GetBreakEvenCalculatorQueryHandler, BreakEvenCalculatorDto
 
-### Community 830 - "RecordCalvingCommand.cs"
-Cohesion: 0.43
-Nodes (5): CancellationToken, Task, RecordCalvingCommand, RecordCalvingCommandHandler, RecordCalvingCommandValidator
-
 ### Community 831 - "weather-card.component.ts"
 Cohesion: 0.13
 Nodes (24): ARC, arcPath(), arcPoint(), DaylightArcComponent, Component, State, Component, WeatherGlyphComponent (+16 more)
-
-### Community 833 - ".GetTagsAsync"
-Cohesion: 0.29
-Nodes (6): CancellationToken, Guid, IReadOnlyCollection, IReadOnlyDictionary, Task, AnimalTagNames
-
-### Community 834 - "MainLayoutComponent"
-Cohesion: 0.29
-Nodes (3): MainLayoutComponent, Component, ViewChild
-
-### Community 835 - "PasswordPolicy"
-Cohesion: 0.40
-Nodes (4): IRuleBuilderOptions, int, IRuleBuilder, PasswordPolicy
-
-### Community 841 - "styles"
-Cohesion: 0.50
-Nodes (4): node_modules/leaflet/dist/leaflet.css, src/styles/glass.scss, src/styles.scss, styles
-
-### Community 842 - "WeatherThresholds"
-Cohesion: 0.50
-Nodes (3): double, int, WeatherThresholds
-
-### Community 843 - "PurchaseOrderFulfilledEvent"
-Cohesion: 0.67
-Nodes (3): DateTime, Guid, PurchaseOrderFulfilledEvent
 
 ### Community 844 - "PurchaseReturnCompletedEvent"
 Cohesion: 0.67
@@ -3910,31 +3809,31 @@ Nodes (3): DateTime, Guid, StockWriteOffEvent
 
 ### Community 846 - "Farm360.Application.Reporting.Model"
 Cohesion: 0.04
-Nodes (43): Farm360.Domain.Reporting, Farm360.Application.Reporting.Definitions.Health, Farm360.Application.Reporting.Model, Farm360.Application.Reporting.Definitions.Livestock, Farm360.Application.Analytics.Services, Farm360.Application.Feeding.Queries.Nutrition, Farm360.Application.Reporting.Registry, Farm360.Application.DependencyInjection (+35 more)
+Nodes (36): Farm360.Domain.Reporting, Farm360.Application.Reporting.Definitions.Health, Farm360.Application.Reporting.Model, Farm360.Application.Reporting.Definitions.Livestock, Farm360.Application.Analytics.Services, Farm360.Persistence.Repositories.Reporting, Farm360.Application.Feeding.Queries.Nutrition, Farm360.Application.Reporting.Registry (+28 more)
 
 ## Ambiguous Edges - Review These
 - `Health & Mortality Analytics Widget` → `Health Dashboard Page`  [AMBIGUOUS]
   src/Farm360.Web/src/app/features/health/components/health-dashboard/health-dashboard.html · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **2206 isolated node(s):** `InvitationTokenRequest`, `LogoutRequest`, `RefreshTokenApiRequest`, `ChangeMemberRoleRequest`, `ChangeMemberBranchRequest` (+2201 more)
+- **2205 isolated node(s):** `InvitationTokenRequest`, `LogoutRequest`, `RefreshTokenApiRequest`, `ChangeMemberRoleRequest`, `ChangeMemberBranchRequest` (+2200 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **77 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **76 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Health & Mortality Analytics Widget` and `Health Dashboard Page`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `Farm360.Application.Common.Interfaces` connect `Farm360.Application.Common.Interfaces` to `IFileStorageService`, `Farm360.Persistence.Context`, `WithdrawalStatus.cs`, `RecordMatingCommand.cs`, `GetExecutiveDashboardQueryHandler`, `.GetAsync`, `GetFinanceAnalyticsQueryHandler`, `Farm360.Domain.Finance`, `AllocateOverheadAcrossTenantsCommandHandler`, `SellOrKeepAdvice`, `IOperationWarnings`, `MasterDataEntry`, `Farm360.Infrastructure.Caching`, `CancellationToken`, `Farm360.Domain.Livestock`, `Farm360.Application.Subscriptions.Commands`, `GetCurrentUserQuery.cs`, `ReverseAnimalExitCommand.cs`, `IBranchRepository`, `IDateTimeService`, `Task`, `TeamQueries.cs`, `HerdRegisterReportDefinition`, `ITenantSubscriptionRepository`, `MoneyAccountCommands.cs`, `IdentityDbContext`, `Farm360.Application.Common.Exceptions`, `AccountingSetupCommands.cs`, `SignalRServices.cs`, `GetHealthTrendsQuery.cs`, `BusinessRulesSettings.cs`, `NotificationFeatures.cs`, `FarmListDto`, `Program.cs`, `.Create`, `FarmClock`, `PermissionServiceTests`, `FarmBusinessRules`, `LookupDto`, `Farm360.Domain.Common`, `ITenantRepository`, `Farm360.Identity.Services`, `ConfirmPregnancyCommand.cs`, `.Handle`, `.Handle`, `RecordCalvingCommand.cs`, `Farm360.Infrastructure.Messaging`, `IRequestHandler`, `PasswordCommands.cs`, `TenantJobRunner.cs`, `.Handle`, `Farm360.Application.Reporting.Model`, `Farm360.Application.Common.Phones`, `IAnimalOverheadAllocationRepository`, `LivestockCarriedCostService`, `DemoTenantPurger.cs`, `.GenerateAccessTokenAsync`, `Task`, `IAnimalFeedingPlanRepository`, `IRequest`, `InvitationCommands.cs`, `.Validate`, `ITradeBillRepository`, `UserAccountService`, `IFeedFormulaRepository`, `IShedRepository`, `RecordVaccinationAdministrationCommand.cs`, `GetAnimalIntelligenceDataQuery.cs`, `Notification`, `DemoTenantManager`, `.Resolve`, `SqlServerFixture.cs`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
-- **Why does `Farm360.Persistence.Context` connect `Farm360.Persistence.Context` to `AddFarmManagementModule`, `Migration`, `AddAnimalFeedAllocations`, `AddFinancialStatementsSetup`, `Farm360.Domain.Finance`, `MasterDataEntry`, `MakeVetVisitTenantScoped`, `Farm360.Domain.Livestock`, `Farm360.Application.Common.Interfaces`, `AddShedManagementModule`, `Farm360.Application.Intelligence.Interfaces`, `AnimalFeedingPlan`, `AddFinanceModule`, `AddInventoryToHealthEvents`, `AddPurchaseReturns`, `AddBreedExpectedPricePerKg`, `Farm360.Application.Common.Exceptions`, `AddInventoryModuleEntities`, `FeedFormula`, `AddFarmShareMarketTables`, `AddLivestockPenAndSaleFields`, `Program.cs`, `LinkInventoryItemsToUnits`, `Farm360.Domain.Common`, `AddInventoryFieldsToMedicalTreatment`, `AddReportRuns`, `Livestock_AddAnimalAggregate`, `ApplicationDbContext`, `AddUnitConversionDescription`, `BackfillPlannedCostForExistingDailyFeedingEntries`, `Farm360.Persistence.Migrations.ApplicationDb`, `AddCostSnapshotToDailyFeedingEntry`, `Farm360.Persistence.Migrations.Application`, `AddInvestorTables`, `ProjectionScenario`, `AddUnitsOfMeasure`, `MarkOneOffFeedingPlans`, `AddAutomatedFieldsToFinancialTransactions`, `HealthCheckSetup.cs`, `AddPenManagementModule`, `Farm360.Persistence.Migrations`, `AddRuleLineIdToDailyFeedingEntry`, `AddMedicineDosePlansAndWithdrawal`, `AddProjectionScenarios`, `AddBranchManagementFeatures`, `AddHealthScheduleRemindersAndNotifications`, `AddDailyConsumables`, `AddOrganizationModule`, `ReplaceLocationFieldsWithMovementTable`, `Round2TenantRulesInvitationsConcurrency`, `AccountingDoubleEntrySettlement`, `AddAnimalOverheadAllocations`, `AddManualVetLedgerPostingMarker`, `AddTapeMeasureWeight`, `AddMoneyAccountsAndPartnerFunding`, `InitialIdentity`, `TradeCreditPayablesReceivables`, `AddCarryLivestockGrowingCostsRule`, `SqlServerFixture.cs`, `WidenFeedQuantityAndCostPrecision`?**
+- **Why does `Farm360.Application.Common.Interfaces` connect `Farm360.Application.Common.Interfaces` to `Farm360.Application.Intelligence.Interfaces`, `DoseAndWithdrawalTests`, `MoneyAccount`, `Farm360.Domain.Finance`, `SellOrKeepAdvice`, `CancellationToken`, `Farm360.Domain.Health.Interfaces.Repositories`, `Farm360.Persistence.Context`, `GetCurrentUserQuery.cs`, `UpdateMyProfileCommand.cs`, `BaseValueObject`, `IDateTimeService`, `TeamQueries.cs`, `MoneyAccountCommands.cs`, `IdentityDbContext`, `Farm360.Domain.Common`, `ITransactionalCommand`, `INotificationService`, `GetHealthTrendsQuery.cs`, `BusinessRulesSettings.cs`, `FarmClock`, `Farm360.Domain.Farms.Repositories`, `Program.cs`, `.Create`, `ApplicationDbContext.cs`, `UnitRequests.cs`, `PermissionServiceTests`, `IRequestHandler`, `InventoryItem`, `IUnitOfWork`, `Farm360.Identity.Services`, `SslCommerzGatewayService`, `IRequest`, `Farm360.Infrastructure.Messaging`, `ResyncAnimalFeedCostsCommand.cs`, `PasswordCommands.cs`, `GetAnimalFeedingSummaryQueryHandler`, `Farm360.Application.Reporting.Model`, `IApplicationServices.cs`, `LivestockCarriedCostTests`, `Farm360.Application.IntegrationTests.Infrastructure`, `DemoTenantPurger.cs`, `.Validate`, `UserAccountService`, `IFarmAccessService`, `.SetFullNameAsync`, `IFeedFormulaRepository`, `GetHealthTasksQuery.cs`, `DocumentHeaderAndLetterheadTests`, `IShedRepository`, `HealthTaskCommands.cs`, `Notification`, `.ResolveTenantContextAsync`, `Farm360.Domain.Livestock`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+- **Why does `Farm360.Persistence.Context` connect `Farm360.Persistence.Context` to `AddFarmManagementModule`, `Farm360.Application.Intelligence.Interfaces`, `AddMasterDataModule`, `AddAnimalFeedAllocations`, `AddFinancialStatementsSetup`, `Farm360.Domain.Finance`, `MakeVetVisitTenantScoped`, `AddCarryLivestockGrowingCostsRule`, `TradeCreditPayablesReceivables`, `Farm360.Domain.Health.Interfaces.Repositories`, `AddShedManagementModule`, `AddAnimalFeedingPlanModule`, `AddSubscriptionAndTrialFeatures`, `AddByProductsValuationRules`, `Farm360.Domain.Common`, `UpdateFeedingRuleSetModel`, `FeedIngredient`, `AddFarmShareMarketTables`, `Migration`, `Farm360.Domain.Farms.Repositories`, `ApplicationDbContext.cs`, `LinkInventoryItemsToUnits`, `Program.cs`, `Farm360.Application.Common.Interfaces`, `AddInventoryFieldsToMedicalTreatment`, `AddReportRuns`, `Livestock_AddAnimalAggregate`, `ApplicationDbContext`, `AddUnitConversionDescription`, `BackfillPlannedCostForExistingDailyFeedingEntries`, `Farm360.Persistence.Migrations.ApplicationDb`, `AddCostSnapshotToDailyFeedingEntry`, `Farm360.Persistence.Migrations.Application`, `AddInvestorTables`, `ProjectionScenario`, `AddUnitsOfMeasure`, `MarkOneOffFeedingPlans`, `Farm360.Application.Reporting.Model`, `Farm360.Application.IntegrationTests.Infrastructure`, `AddAutomatedFieldsToFinancialTransactions`, `HealthCheckSetup.cs`, `AddPenManagementModule`, `Farm360.Persistence.Migrations`, `AddRuleLineIdToDailyFeedingEntry`, `AddMedicineDosePlansAndWithdrawal`, `AddProjectionScenarios`, `AddBranchManagementFeatures`, `AddHealthScheduleRemindersAndNotifications`, `AddDailyConsumables`, `AddOrganizationModule`, `ReplaceLocationFieldsWithMovementTable`, `Round2TenantRulesInvitationsConcurrency`, `AccountingDoubleEntrySettlement`, `AddAnimalOverheadAllocations`, `AddManualVetLedgerPostingMarker`, `AddTapeMeasureWeight`, `AddMoneyAccountsAndPartnerFunding`, `InitialIdentity`, `Farm360.Domain.Livestock`, `WidenFeedQuantityAndCostPrecision`?**
   _High betweenness centrality (0.077) - this node is a cross-community bridge._
-- **Why does `ApplicationDbContext` connect `ApplicationDbContext` to `AnimalOverheadAllocationRepository`, `FinancialTransactionRepository`, `Role`, `FinancialTransaction`, `MoneyAccount`, `MasterDataEntry`, `GetExecutiveDashboardQueryHandler`, `SqlServerFixture.cs`, `Farm360.Application.Common.Interfaces`, `AnimalFeedAllocation`, `AnimalBatch`, `TenantUser`, `ConsumableUsagePlan`, `Farm`, `TradeBill`, `PurchaseReturn`, `InventoryItem`, `ReportRun`, `AnimalFeedingPlan`, `TenantSubscriptionRecord`, `.LoadAsync`, `VetVisit`, `PurchaseOrder`, `BreedingRecord`, `FixedAsset`, `Tenant`, `AnalyticsQueryService`, `TenantRepository`, `AnimalOverheadAllocation`, `IEntityTypeConfiguration`, `FeedFormula`, `FeedingRuleSet`, `UnitConversion`, `MeasureUnit`, `Animal`, `.For`, `Invitation`, `Organization`, `VaccinationProtocol`, `BalanceSheetEntry`, `IRequestHandler`, `FeedingCycleReconciliation`, `FarmAccountingSettings`, `DailyFeedingEntry`, `MoneyAccountsAndPartnersTests`, `LoanRecord`, `ProjectionScenario`, `DiseaseIncident`, `PenRepository`, `Shed`, `VaccinationEvent`, `MedicalTreatment`, `Branch`, `ExecutiveDashboardRepository`, `AuditableEntity`, `AnimalPhoto`, `Pen`, `ActionableInsight`, `Breed`, `AnimalCostLedger`, `TenantBusinessSettings`, `Notification`, `MortalityRecord`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
+- **Why does `ApplicationDbContext` connect `ApplicationDbContext` to `AnimalOverheadAllocationRepository`, `FinancialTransactionRepository`, `Role`, `FinancialTransaction`, `MoneyAccount`, `MasterDataEntry`, `GetFarmSetupStatusQueryTests`, `SqlServerFixture`, `AnimalFeedAllocation`, `AnimalBatch`, `TenantUser`, `ConsumableUsagePlan`, `Farm`, `BalanceSheetEntry`, `TradeBill`, `PurchaseReturn`, `StockTransaction`, `AnimalFeedingPlan`, `ReportRun`, `TenantSubscriptionRecord`, `VetVisit`, `PurchaseOrder`, `Tenant`, `FeedFormula`, `FixedAsset`, `Investor`, `AnalyticsQueryService`, `TenantRepository`, `AnimalOverheadAllocation`, `IAggregateRoot`, `FeedIngredient`, `ApplicationDbContext.cs`, `FeedingRuleSet`, `InventoryItem`, `Animal`, `IUnitOfWork`, `.For`, `VaccinationProtocol`, `FarmAccountingSettings`, `ITenantService`, `IEntityTypeConfiguration`, `LoanRecord`, `DailyFeedingEntry`, `ProjectionScenario`, `DiseaseIncident`, `LivestockCarriedCostTests`, `Invitation`, `VaccinationEvent`, `Branch`, `ExecutiveDashboardRepository`, `AuditableEntity`, `BaseEntity`, `ActionableInsight`, `MedicalTreatment`, `Pen`, `IShedRepository`, `Breed`, `AnimalCostLedger`, `TenantBusinessSettings`, `Notification`, `MortalityRecord`?**
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **What connects `InvitationTokenRequest`, `LogoutRequest`, `RefreshTokenApiRequest` to the rest of the system?**
-  _2206 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2205 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `animal-detail.component.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.01466567238379319 - nodes in this community are weakly interconnected._
-- **Should `Farm360.Persistence.Context` be split into smaller, more focused modules?**
-  _Cohesion score 0.09243697478991597 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.012762534632228081 - nodes in this community are weakly interconnected._
+- **Should `Farm360.Application.Intelligence.Interfaces` be split into smaller, more focused modules?**
+  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
