@@ -82,7 +82,15 @@
 }
 
 /* ── Glass look: a floating frosted panel with a glossy gradient pill for the open section ── */
-.sidebar-logo-tile { display: inline-flex; align-items: center; justify-content: center; }
+.sidebar-logo-img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px -6px rgba(124, 58, 237, 0.55);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sidebar-logo:hover .sidebar-logo-img { transform: rotate(-6deg) scale(1.06); }
 
 :host-context(.glass) {
   .sidebar-panel {
@@ -98,15 +106,7 @@
 
   .sidebar-logo, .sidebar-bottom { border-color: transparent !important; }
 
-  .sidebar-logo-tile {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    color: #fff;
-    background: var(--glass-gradient);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--glass-glow);
-    .mat-icon { width: 22px; height: 22px; font-size: 22px; }
-  }
+  .sidebar-logo-img { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--glass-glow); }
 
   .sidebar-nav-item {
     border-radius: 14px !important;

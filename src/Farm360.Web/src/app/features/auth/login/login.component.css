@@ -73,18 +73,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-  border-radius: var(--radius-lg);
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
   margin-bottom: var(--space-4);
   box-shadow: var(--shadow-glow);
 }
 
-.login-logo .material-icons {
-  font-size: 28px;
-  color: #fff;
-}
 
 .login-title {
   font-size: var(--font-size-2xl);

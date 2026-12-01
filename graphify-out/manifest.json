@@ -5100,13 +5100,13 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/layout/sidebar/sidebar.component.html": {
-    "mtime": 1796093777.3342972,
-    "ast_hash": "e07976df2d0e88dcea89edf84c6ec235",
+    "mtime": 1796095369.7207937,
+    "ast_hash": "c32d0ce003f92cb4515a6a6b26cae810",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/auth/login/login.component.html": {
-    "mtime": 1795754164.7972512,
-    "ast_hash": "cd1c24702b1c2294408227a7f32628c7",
+    "mtime": 1796095369.7345335,
+    "ast_hash": "2620a721653465a55f59c799fe6371d3",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/auth/register/register.component.html": {
@@ -5410,8 +5410,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/index.html": {
-    "mtime": 1796093758.495741,
-    "ast_hash": "4dd0708e04fd3e733e0c30cf566b1d94",
+    "mtime": 1796095369.7199605,
+    "ast_hash": "1597ce392d0db4037e3bc53135a46eb6",
     "semantic_hash": ""
   },
   "src/Farm360.Application/Common/Interfaces/IFarmBusinessRulesProvider.cs": {
@@ -8542,6 +8542,11 @@
   "src/Farm360.Web/src/app/core/services/appearance.service.ts": {
     "mtime": 1796093689.2308931,
     "ast_hash": "13a330b646ccf865193acfe579d1adef",
+    "semantic_hash": ""
+  },
+  "src/Farm360.Web/src/assets/logo.svg": {
+    "mtime": 1796095369.642208,
+    "ast_hash": "6895881d5753eeb6311c6f22100e0c05",
     "semantic_hash": ""
   }
 }
