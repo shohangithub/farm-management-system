@@ -2,6 +2,8 @@
 // This Sass mixin will define CSS variables that are used for styling Angular Material
 // components according to the Material 3 design spec.
 @use '@angular/material' as mat;
+// Glass look (html.glass): frosted panels, glossy buttons, motion.
+@use 'styles/glass';
 
 @tailwind base;
 @tailwind components;

@@ -26,7 +26,11 @@
           document.documentElement.classList.remove('dark');
           document.documentElement.style.colorScheme = 'light';
         }
-      } catch (e) {}
+        // Glass look is the default; "classic" turns it off (AppearanceService).
+        if (localStorage.getItem('farm360-look') !== 'classic') document.documentElement.classList.add('glass');
+      } catch (e) {
+        document.documentElement.classList.add('glass');
+      }
     })();
   </script>
 </head>

@@ -128,6 +128,10 @@
         <mat-icon class="text-gray-400">{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
         <span>{{ (isDarkMode() ? 'Light Mode' : 'Dark Mode') | t }}</span>
       </button>
+      <button mat-menu-item (click)="appearance.toggleGlass()" class="text-sm text-gray-700 dark:text-gray-300">
+        <mat-icon class="text-gray-400">{{ appearance.glass() ? 'crop_square' : 'blur_on' }}</mat-icon>
+        <span>{{ (appearance.glass() ? 'Classic look' : 'Glass look') | t }}</span>
+      </button>
 
       <!-- Mobile Only Context Options -->
       <mat-divider class="dark:border-gray-800/50 md:hidden"></mat-divider>

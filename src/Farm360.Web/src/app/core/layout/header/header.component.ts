@@ -19,6 +19,7 @@ import { WorkingContextService } from '../../services/working-context.service';
 import { ContextSelectorDialogComponent } from '../context-selector/context-selector-dialog.component';
 
 import { I18nService } from '../../i18n/i18n.service';
+import { AppearanceService } from '../../services/appearance.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 @Component({
   selector: 'app-header',
@@ -82,6 +83,7 @@ export class HeaderComponent implements OnInit {
 
   private authService = inject(AuthService);
   readonly i18n = inject(I18nService);
+  readonly appearance = inject(AppearanceService);
   private dialog = inject(MatDialog);
   readonly signalRService = inject(IntelligenceSignalRService);
   /** Stored notifications (daily health reminders), merged with the live insights in the bell. */

@@ -1,0 +1,318 @@
+/* ============================================================
+   Farm360 — Glass look (html.glass)
+   Frosted, glossy panels floating over the ambient background (AmbientBackgroundComponent).
+   Works by restyling the shared building blocks — white cards, inner tiles, Material overlays,
+   buttons and fields — so every page picks it up without touching its template.
+   Switched in the account menu (AppearanceService); print always gets the plain look.
+   ============================================================ */
+
+@media screen {
+
+  /* ── Tokens ──────────────────────────────────────────────── */
+  html.glass {
+    --glass-bg: rgba(255, 255, 255, 0.48);
+    --glass-bg-soft: rgba(255, 255, 255, 0.38);
+    --glass-bg-strong: rgba(255, 255, 255, 0.80);
+    --glass-border: rgba(255, 255, 255, 0.78);
+    --glass-hl: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    --glass-shadow: 0 12px 32px -14px rgba(76, 29, 149, 0.22), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+    --glass-shadow-hover: 0 22px 44px -16px rgba(76, 29, 149, 0.32), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+    --glass-blur: blur(22px) saturate(170%);
+    --glass-blur-strong: blur(30px) saturate(190%);
+    --glass-hover: rgba(255, 255, 255, 0.55);
+    --glass-gradient: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 40%, #c026d3 100%);
+    --glass-glow: 0 10px 24px -10px rgba(124, 58, 237, 0.65);
+  }
+
+  html.glass.dark {
+    --glass-bg: rgba(24, 26, 48, 0.52);
+    --glass-bg-soft: rgba(255, 255, 255, 0.045);
+    --glass-bg-strong: rgba(22, 24, 44, 0.86);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --glass-hl: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    --glass-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.75), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+    --glass-shadow-hover: 0 26px 54px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(167, 139, 250, 0.18);
+    --glass-hover: rgba(255, 255, 255, 0.07);
+    --glass-glow: 0 10px 28px -10px rgba(167, 139, 250, 0.55);
+  }
+
+  /* ── Shell: everything transparent so the ambient backdrop shows ─ */
+  html.glass.glass {
+    body { background: transparent; }
+
+    .mat-drawer-container,
+    mat-sidenav-container,
+    mat-sidenav-content,
+    .mat-drawer-content {
+      background: transparent !important;
+    }
+
+    mat-sidenav.mat-drawer,
+    .mat-drawer.mat-sidenav {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .mat-drawer-backdrop.mat-drawer-shown {
+      background: rgba(15, 10, 40, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Top bar floats as a glass strip */
+    app-header .mat-toolbar {
+      margin: 12px 12px 0;
+      width: auto;
+      border-radius: 20px;
+      border: 1px solid var(--glass-border) !important;
+      background: var(--glass-bg) !important;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-hl), var(--glass-shadow);
+    }
+
+    /* Search pill */
+    app-global-search input {
+      border-radius: 9999px !important;
+      background: var(--glass-bg-soft) !important;
+      border-color: var(--glass-border) !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      &:focus { background: var(--glass-bg-strong) !important; }
+    }
+
+    /* Page titles: a quiet ink-to-violet gradient */
+    app-page-header h1 {
+      background: linear-gradient(90deg, #111827 0%, #4c1d95 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+    }
+    &.dark app-page-header h1 {
+      background-image: linear-gradient(90deg, #ffffff 0%, #c4b5fd 100%);
+    }
+
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.25); }
+    &.dark ::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.25); }
+  }
+
+  /* ── Page content ────────────────────────────────────────── */
+  html.glass main {
+    /* White surfaces turn to frosted glass (dark mode reads the dark tokens). */
+    /* (Round knobs, dots and avatars keep their solid white.) */
+    :is(.bg-white, .bg-surface-light):not(.rounded-full) {
+      background-color: var(--glass-bg) !important;
+    }
+
+    /* Cards and panels: blur, bright edge, soft violet shadow */
+    :is(.bg-white, .bg-surface-light):is(.rounded-xl, .rounded-2xl, .rounded-3xl, section, .shadow-sm, .shadow, .shadow-md, .shadow-lg) {
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-color: var(--glass-border) !important;
+      box-shadow: var(--glass-hl), var(--glass-shadow) !important;
+    }
+
+    /* Sticky headers stay readable over scrolling rows */
+    :is(.sticky, thead, th).bg-white,
+    thead :is(.bg-white, .bg-gray-50) {
+      background-color: var(--glass-bg-strong) !important;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+    }
+
+    /* Inner tiles */
+    .bg-gray-50,
+    .bg-gray-50\/50,
+    .bg-gray-50\/60,
+    .bg-gray-50\/70,
+    .bg-gray-50\/80,
+    .bg-slate-50 {
+      background-color: var(--glass-bg-soft) !important;
+    }
+
+    /* Clickable cards lift and brighten */
+    :is(a, button, [role='button'], [routerlink]):is(.bg-white, .bg-surface-light):is(.rounded-xl, .rounded-2xl, .rounded-3xl) {
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--glass-hl), var(--glass-shadow-hover) !important;
+      }
+      &:active { transform: translateY(-1px) scale(0.99); }
+    }
+
+    /* Row hover in plain tables */
+    tbody tr:hover > td { background-color: var(--glass-hover); }
+
+    /* Entrance: the page glides in, its cards rise one after another */
+    router-outlet + * {
+      animation: glass-page-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    :is(section, .rounded-2xl, .rounded-3xl):is(.bg-white, .shadow-sm) {
+      animation: glass-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      &:nth-child(2) { animation-delay: 0.05s; }
+      &:nth-child(3) { animation-delay: 0.1s; }
+      &:nth-child(4) { animation-delay: 0.15s; }
+      &:nth-child(5) { animation-delay: 0.2s; }
+      &:nth-child(6) { animation-delay: 0.25s; }
+      &:nth-child(n + 7) { animation-delay: 0.3s; }
+    }
+  }
+
+  /* ── Buttons: glossy violet gradient with a lit top edge ─── */
+  html.glass {
+    .mat-mdc-unelevated-button.mat-primary,
+    .mat-mdc-raised-button.mat-primary,
+    .mat-mdc-unelevated-button.\!bg-primary-600,
+    main :is(button, a).bg-primary-600,
+    .cdk-overlay-container :is(button, a).bg-primary-600 {
+      background-image: var(--glass-gradient) !important;
+      background-color: #7c3aed !important;
+      color: #fff !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--glass-glow) !important;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease !important;
+      &:hover:not(:disabled) { filter: brightness(1.08) saturate(1.1); transform: translateY(-1px); }
+      &:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+      &:disabled { filter: grayscale(0.4); opacity: 0.6; }
+    }
+
+    .mat-mdc-outlined-button:not(:disabled) {
+      background: var(--glass-bg-soft) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-color: var(--glass-border) !important;
+      box-shadow: var(--glass-hl);
+    }
+
+    /* Form fields: rounded, softly filled */
+    .mat-mdc-form-field {
+      --mdc-outlined-text-field-container-shape: 12px;
+      --mat-form-field-outlined-container-shape: 12px;
+    }
+    main .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+      background: var(--glass-bg-soft);
+      border-radius: 12px;
+    }
+
+    .mat-mdc-table,
+    .mat-mdc-paginator {
+      background: transparent !important;
+    }
+  }
+
+  /* ── Overlays: menus, selects, dialogs, tooltips ──────────── */
+  html.glass.glass {
+    .mat-mdc-menu-panel,
+    .mat-mdc-select-panel,
+    .mat-mdc-autocomplete-panel {
+      background: var(--glass-bg-strong) !important;
+      backdrop-filter: var(--glass-blur-strong);
+      -webkit-backdrop-filter: var(--glass-blur-strong);
+      border: 1px solid var(--glass-border) !important;
+      border-radius: 16px !important;
+      box-shadow: var(--glass-hl), 0 24px 48px -14px rgba(30, 20, 80, 0.3) !important;
+    }
+
+    .mat-mdc-dialog-container .mdc-dialog__surface,
+    .mat-mdc-dialog-surface {
+      background: var(--glass-bg-strong) !important;
+      backdrop-filter: var(--glass-blur-strong);
+      -webkit-backdrop-filter: var(--glass-blur-strong);
+      border: 1px solid var(--glass-border) !important;
+      border-radius: 24px !important;
+      box-shadow: var(--glass-hl), 0 32px 64px -20px rgba(30, 20, 80, 0.4) !important;
+    }
+
+    .cdk-overlay-dark-backdrop.cdk-overlay-backdrop-showing {
+      background: rgba(15, 10, 40, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .mat-mdc-tooltip .mdc-tooltip__surface {
+      background: rgba(17, 14, 38, 0.82) !important;
+      backdrop-filter: blur(12px);
+      border-radius: 10px;
+    }
+  }
+
+  /* ── Phone dock (main layout, glass look) ───────────────── */
+  html.glass .glass-dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    gap: 2px;
+    padding: 6px;
+    width: min(440px, calc(100vw - 24px));
+    border-radius: 24px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur-strong);
+    -webkit-backdrop-filter: var(--glass-blur-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-hl), 0 18px 40px -12px rgba(30, 20, 80, 0.35);
+    animation: glass-dock-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+    .glass-dock-item {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      color: #64748b;
+      font: 600 10.5px/1.2 var(--font-family);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+
+      .mat-icon { width: 22px; height: 22px; font-size: 22px; }
+      span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      &:active { transform: scale(0.94); }
+      &:focus-visible { outline: 2px solid #7c3aed; outline-offset: 1px; }
+      &.is-active {
+        color: #fff;
+        background: var(--glass-gradient);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--glass-glow);
+      }
+    }
+  }
+  html.glass.dark .glass-dock .glass-dock-item:not(.is-active) { color: #94a3b8; }
+
+  @keyframes glass-dock-in {
+    from { opacity: 0; transform: translate(-50%, 24px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  @keyframes glass-page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes glass-rise {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Phones: lighter blur keeps scrolling smooth */
+  @media (max-width: 768px) {
+    html.glass {
+      --glass-blur: blur(14px) saturate(160%);
+      --glass-blur-strong: blur(18px) saturate(170%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.glass main router-outlet + *,
+    html.glass main :is(section, .rounded-2xl, .rounded-3xl) {
+      animation: none !important;
+    }
+    html.glass main :is(a, button):hover { transform: none !important; }
+  }
+}

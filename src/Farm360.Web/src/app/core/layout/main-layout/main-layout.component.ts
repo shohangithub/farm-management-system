@@ -13,6 +13,8 @@ import { AuthService } from '../../services/auth.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 
 import { WorkingContextService } from '../../services/working-context.service';
+import { AppearanceService } from '../../services/appearance.service';
+import { AmbientBackgroundComponent } from '../ambient-background/ambient-background.component';
 @Component({
   selector: 'app-main-layout',
   standalone: true,
@@ -24,7 +26,8 @@ import { WorkingContextService } from '../../services/working-context.service';
     MatIconModule,
     SidebarComponent, 
     HeaderComponent,
-    TranslatePipe
+    TranslatePipe,
+    AmbientBackgroundComponent
   ],
   templateUrl: './main-layout.component.html'
 })
@@ -34,6 +37,15 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
   public subscriptionService = inject(SubscriptionService);
   private authService = inject(AuthService);
   readonly workingContext = inject(WorkingContextService);
+  readonly appearance = inject(AppearanceService);
+
+  /** Phone dock (glass look): the sections people open most. */
+  readonly dockItems = [
+    { icon: 'dashboard', label: 'Dashboard', route: '/dashboard' },
+    { icon: 'pets', label: 'Livestock', route: '/livestock' },
+    { icon: 'healing', label: 'Health', route: '/health' },
+    { icon: 'restaurant_menu', label: 'Feeding', route: '/feeding' },
+  ];
 
   /** Signed in with the shared, read-only demo account. */
   readonly isDemoUser = computed(() => this.authService.currentUserSignal()?.isDemo === true);
