@@ -39,9 +39,13 @@ import { DoseBand, DoseMethod, bandsProblem, formatDoseAmount, hasDosePlan, hasW
         <div>
           <h2 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2 m-0">
             <mat-icon class="!text-[20px] !w-[20px] !h-[20px] text-gray-500">list_alt</mat-icon>
-            {{ (isEditMode ? 'Edit Vaccination Protocol' : 'Create Vaccination Protocol') | t }}
+            @if (form.get('isDeworming')?.value) {
+              {{ (isEditMode ? 'Edit Deworming Protocol' : 'Create Deworming Protocol') | t }}
+            } @else {
+              {{ (isEditMode ? 'Edit Vaccination Protocol' : 'Create Vaccination Protocol') | t }}
+            }
           </h2>
-          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 mb-0">{{ 'Define standardized vaccination schedule by target age' | t }}</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 mb-0">{{ (form.get('isDeworming')?.value ? 'Define the deworming schedule by target age' : 'Define standardized vaccination schedule by target age') | t }}</p>
         </div>
         <button mat-dialog-close type="button" class="p-2 -mr-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" [attr.aria-label]="'Close' | t">
           <mat-icon class="!text-[20px] !w-[20px] !h-[20px]">close</mat-icon>
@@ -151,15 +155,15 @@ import { DoseBand, DoseMethod, bandsProblem, formatDoseAmount, hasDosePlan, hasW
                   </div>
 
                   <div class="space-y-1">
-                    <label class="block text-[11px] font-semibold text-gray-500">{{ 'Target Age (Days)' | t }} <span class="text-red-500">*</span></label>
-                    <input type="number" formControlName="targetAgeDays" min="0" placeholder="30"
+                    <label class="block text-[11px] font-semibold text-gray-500" [title]="'Counted from the start date you pick when you apply the protocol (or the purchase date for automatic start). 0 = that same day.' | t">{{ 'Day (after start)' | t }} <span class="text-red-500">*</span></label>
+                    <input type="number" formControlName="targetAgeDays" min="0" placeholder="0"
                            class="block w-full px-2.5 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500">
                     <p *ngIf="step.get('targetAgeDays')?.touched && step.get('targetAgeDays')?.hasError('required')" class="text-xs text-red-600 dark:text-red-400 mt-1">{{ 'This field is required.' | t }}</p>
                     <p *ngIf="step.get('targetAgeDays')?.touched && step.get('targetAgeDays')?.hasError('min')" class="text-xs text-red-600 dark:text-red-400 mt-1">{{ 'Must be at least {min}.' | t: { min: 0 } }}</p>
                   </div>
 
                   <div class="space-y-1">
-                    <label class="block text-[11px] font-semibold text-gray-500">{{ 'Repeat every (days)' | t }}</label>
+                    <label class="block text-[11px] font-semibold text-gray-500" [title]="'After each dose is given (or skipped), the next one is due this many days later. Empty = once only.' | t">{{ 'Repeat every (days)' | t }}</label>
                     <input type="number" formControlName="repeatEveryDays" min="1" step="1" [placeholder]="'No repeat' | t"
                            class="block w-full px-2.5 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500">
                     <p *ngIf="step.get('repeatEveryDays')?.touched && step.get('repeatEveryDays')?.hasError('min')" class="text-xs text-red-600 dark:text-red-400 mt-1">{{ 'Must be at least {min}.' | t: { min: 1 } }}</p>
@@ -381,7 +385,9 @@ export class CreateProtocolDialogComponent {
   speciesOptions = Object.entries(SPECIES_LABELS).map(([k, v]) => ({ value: k, label: v }));
 
   constructor(@Optional() @Inject(MAT_DIALOG_DATA) public data: any) {
-    this.isEditMode = !!data;
+    // Edit only when an existing protocol (with an id) is passed. Other data — e.g. the Deworming
+    // calendar's "Schedule Deworming" — only pre-fills a NEW protocol.
+    this.isEditMode = !!data?.id;
     if (this.isEditMode) {
       this.protocolId = data.id;
     }
@@ -397,7 +403,7 @@ export class CreateProtocolDialogComponent {
       steps: this.fb.array([])
     });
     
-    if (this.isEditMode && data.steps?.length > 0) {
+    if (data?.steps?.length > 0) {
       data.steps.forEach((step: any) => {
         this.steps.push(this.stepGroup(step));
         if (step.inventoryItemId) this.loadItemUnits(step.inventoryItemId);
@@ -697,10 +703,11 @@ export class CreateProtocolDialogComponent {
       });
     } else {
       this.healthService.createVaccinationProtocol(request).subscribe({
-        next: () => {
+        next: (created) => {
           this.isSubmitting.set(false);
           this.notify.success(this.i18n.t('Protocol created successfully!'));
-          this.dialogRef.close(true);
+          // The new protocol's id and title, so the caller can go straight on to "Apply to animals".
+          this.dialogRef.close({ id: created?.id, title: request.title });
         },
         error: (err) => {
           const parsedMsg = parseApiError(err, 'Failed to create protocol.');

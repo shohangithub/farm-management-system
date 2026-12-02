@@ -14,6 +14,8 @@ import { of } from 'rxjs';
 import { WorkingContextService } from '../../../../core/services/working-context.service';
 import { MatDialog } from '@angular/material/dialog';
 import { CreateProtocolDialogComponent } from '../../components/dialogs/create-protocol-dialog/create-protocol-dialog.component';
+import { AssignProtocolDialog } from '../../components/dialogs/assign-protocol-dialog/assign-protocol-dialog.component';
+import { VaccinationProtocolDto } from '../../models/health.models';
 import { PdfExportService } from '../../../../shared/services/pdf-export.service';
 import { toLocalIsoDate } from '../../../../shared/utils/local-date';
 import { ErrorStateComponent } from '../../../../shared/components/error-state/error-state.component';
@@ -50,6 +52,36 @@ import { AdministerDoseDialogComponent, doseLabel } from '../../components/dialo
 
 <app-health-nav></app-health-nav>
 
+<!-- Deworming protocols: a protocol only fills this calendar once it is applied to animals -->
+@if (dewormingProtocols().length) {
+  <section class="mb-5 bg-white dark:bg-gray-800/80 rounded-2xl border border-gray-200/70 dark:border-gray-700/60 shadow-sm p-4" aria-labelledby="dw-protocols-heading">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="dw-protocols-heading" class="m-0 text-sm font-bold text-gray-900 dark:text-white">{{ 'Your deworming protocols' | t }}</h2>
+      <p class="m-0 text-xs text-gray-500 dark:text-gray-400">{{ 'Apply a protocol to animals to put its doses on this calendar.' | t }}</p>
+    </div>
+    <ul class="m-0 mt-3 p-0 list-none grid grid-cols-1 md:grid-cols-2 gap-2">
+      @for (p of dewormingProtocols(); track p.id) {
+        <li class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-700/60">
+          <span class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-300" aria-hidden="true">
+            <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">pest_control</mat-icon>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="m-0 text-sm font-semibold text-gray-900 dark:text-white truncate">{{ p.title }}</p>
+            <p class="m-0 text-xs text-gray-500 dark:text-gray-400">
+              {{ (p.steps.length === 1 ? '{n} dose' : '{n} doses') | t: { n: p.steps.length } }}
+              @if (repeatDays(p); as d) { · {{ 'repeats every {days} days' | t: { days: d } }} }
+            </p>
+          </div>
+          <button type="button" *hasPermission="'health.create'" (click)="applyProtocol(p)"
+            class="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white shadow-sm">
+            <mat-icon class="!text-[17px] !w-[17px] !h-[17px]" aria-hidden="true">group_add</mat-icon> {{ 'Apply to animals' | t }}
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
 <div class="relative min-h-[200px]">
   <app-loading *ngIf="isLoading()" [overlay]="true"></app-loading>
   <app-error-state *ngIf="!isLoading() && loadError()" class="block" [message]="loadError()!" (retry)="retryLoad()"></app-error-state>
@@ -58,7 +90,7 @@ import { AdministerDoseDialogComponent, doseLabel } from '../../components/dialo
     <app-empty-state
       icon="event_note"
       [title]="'No deworming planned' | t"
-      [description]="'Create a deworming protocol, then apply it to your animals.' | t"
+      [description]="(dewormingProtocols().length ? 'Apply one of your deworming protocols above to your animals, and its doses show up here.' : 'Create a deworming protocol, then apply it to your animals.') | t"
       [actionLabel]="('health.create' | can) ? ('Schedule Deworming' | t) : undefined"
       (action)="openScheduleDialog()">
     </app-empty-state>
@@ -210,9 +242,39 @@ export class DewormingCalendarComponent {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      // A new protocol is not yet applied to any animal: tell the user where to do that.
-      if (result) this.notify.success(this.i18n.t('Deworming protocol saved. Open Protocols and apply it to your animals.'));
+      if (!result) return;
+      this.loadProtocols();
+      // Step 2 straight away: a new protocol fills the calendar only once it is applied to animals.
+      if (result.id) {
+        this.applyProtocol({ id: result.id, title: result.title } as VaccinationProtocolDto);
+      }
     });
+  }
+
+  /** Pick animals and a start date for a deworming protocol; the calendar then shows its doses. */
+  applyProtocol(protocol: VaccinationProtocolDto): void {
+    this.dialog.open(AssignProtocolDialog, { maxWidth: '95vw', width: '720px', disableClose: true, data: { protocol } })
+      .afterClosed().subscribe(assigned => {
+        if (assigned) this.loadEvents();
+      });
+  }
+
+  // ── Deworming protocols (shown above the calendar with "Apply to animals") ─────────────────────
+  private readonly protocolsTrigger = signal(0);
+  private readonly protocolsResult = toSignal(
+    toObservable(this.protocolsTrigger).pipe(
+      switchMap(() => this.healthService.getVaccinationProtocols({ pageSize: 100 }).pipe(
+        catchError(() => of({ items: [] as VaccinationProtocolDto[], totalCount: 0 }))))),
+    { initialValue: { items: [] as VaccinationProtocolDto[], totalCount: 0 } });
+
+  readonly dewormingProtocols = computed(() =>
+    (this.protocolsResult().items ?? []).filter(p => p.isDeworming && p.isActive !== false));
+
+  loadProtocols(): void { this.protocolsTrigger.update(v => v + 1); }
+
+  repeatDays(p: VaccinationProtocolDto): number | null {
+    const d = p.steps.map(s => s.repeatEveryDays).find(x => !!x);
+    return d ?? null;
   }
 
   async exportPdf(): Promise<void> {

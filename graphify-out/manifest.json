@@ -3355,8 +3355,8 @@
     "semantic_hash": "9a4f47ccda502c03e052815db48d8512"
   },
   "src/Farm360.Web/src/app/features/health/components/dialogs/create-protocol-dialog/create-protocol-dialog.component.ts": {
-    "mtime": 1795935914.178741,
-    "ast_hash": "46b210f3436435c6fa02176b2e2ff72a",
+    "mtime": 1796185025.3923588,
+    "ast_hash": "2ef5db1136c522d3ecc9eb511c31af66",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/components/dialogs/log-treatment-dialog/log-treatment-dialog.component.ts": {
@@ -3425,8 +3425,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/deworming-calendar/deworming-calendar.component.ts": {
-    "mtime": 1795936158.0212564,
-    "ast_hash": "404be520b38bd5d40d1eb495581f07d5",
+    "mtime": 1796185025.3923588,
+    "ast_hash": "25be7a6098698528b7dec3fbaf2961e4",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/features/health/pages/health-dashboard/health-dashboard.component.ts": {
@@ -7465,8 +7465,8 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/health.ts": {
-    "mtime": 1795936287.3164797,
-    "ast_hash": "4ef12ae79b65bfc837053feaee92db3c",
+    "mtime": 1796185033.2475555,
+    "ast_hash": "2d35207d17fcc49551600111d2c595bd",
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/i18n/bn/index.ts": {
@@ -8535,7 +8535,7 @@
     "semantic_hash": ""
   },
   "src/Farm360.Web/src/app/core/layout/ambient-background/ambient-background.component.ts": {
-    "mtime": 1796094770.657941,
+    "mtime": 1796102437.766407,
     "ast_hash": "89f46268f76aa372f2e70728c3b1bf5d",
     "semantic_hash": ""
   },
